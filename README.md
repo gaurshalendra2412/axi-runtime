@@ -301,3 +301,9 @@ This repository holds AXI's host side in Python, which is what every measurement
 * The code, tests and measurements in this repository implement and check his framework. They were written by **Shalendra Gaur**, working with an AI coding assistant (Claude). The assistant is a tool here: it is not an author and it owns nothing in this work. Shalendra Gaur is responsible for the code, the tests and every claim made from them.
 * The mappings from Rajnish's writing to code (`docs/RAJNISH_CONCEPT_MAP.md`) are readings we propose. They are his to accept or reject, and a row he rejects is removed.
 * Prior work we build on is cited, not claimed: double-pushout graph rewriting (Ehrig, Pfender and Schneider, 1973), adhesive categories (Lack and Sobocinski, 2004), grammar-constrained decoding (for example Outlines, Willard and Louf, 2023) and paged KV caches (vLLM). More in [`docs/CREDITS.md`](docs/CREDITS.md).
+
+## License
+
+This repository, with its code, tests, measurements and documents, is licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0), the same license as the AXI technical report on Zenodo. The licensors are Rajnish Choubey and Shalendra Gaur. Credit line: "Architecture by Rajnish Choubey; tests by Shalendra Gaur". The full notice is in [`LICENSE`](LICENSE).
+
+For a company that runs the model: Rajnish Choubey's tensor-level AXI framework, built for the host company's own stack with Rajnish Choubey and Shalendra Gaur, so that AXI works for that company as it does in these tests. The tensor-level framework is delivered to host companies separately, by agreement with the licensors.
