@@ -1,0 +1,17 @@
+Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+
+Copyright (c) 2026 Rajnish Choubey and Shalendra Gaur
+Licensors: Rajnish Choubey and Shalendra Gaur
+
+This repository (the code, the tests, the measurements and the documents in
+it) is licensed under the Creative Commons Attribution-NoDerivatives 4.0
+International license, the same license as the AXI technical report on Zenodo.
+
+  Summary:     https://creativecommons.org/licenses/by-nd/4.0/
+  Legal text:  https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+Attribution: "Architecture by Rajnish Choubey; tests by Shalendra Gaur",
+with a link to https://github.com/gaurshalendra2412/axi-runtime
+
+The tensor-level AXI framework is Rajnish Choubey's own work. It is delivered
+to host companies separately, by agreement with the licensors.
