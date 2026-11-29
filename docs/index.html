@@ -131,6 +131,7 @@ footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; border-top: 1
 cd axi-runtime/python
 python3 quickstart_replay.py</pre>
 <p>It replays the saved real replies of the 4,000-step Gemini 3.8 Flash run through the repository's own code and recomputes the held state step by step. Prefer a browser? <a href="https://colab.research.google.com/github/gaurshalendra2412/axi-runtime/blob/main/python/colab/axi_try_it.ipynb">Open the notebook in Colab</a>. With your own Gemini key, a free one is enough, <code>live_check.py</code> runs the same harness live. Details: <a href="https://github.com/gaurshalendra2412/axi-runtime/blob/main/docs/TRY_IT.md">TRY_IT.md</a>.</p>
+<p>Want to see a run turn by turn? <a href="trace-explorer.html">AXI Trace Explorer</a> takes the whole saved 1,500-step run on Gemini 3.8 Flash and lets you drag a slider through it, the kept chat next to AXI: prompt tokens, seconds, and whether the held state was exact at that turn, with the command that re-checks every figure.</p>
 
 <h2>What was measured</h2>
 <div class="tablewrap">

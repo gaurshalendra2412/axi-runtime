@@ -33,7 +33,7 @@ def links_and_paths(text):
 
 def check_links(text, rel_dir=""):
     for u in re.findall(r"https?://[^\s)\"`<>]+", text):
-        assert u.startswith("https://github.com/gaurshalendra2412/axi-runtime") or u == "https://doi.org/10.5281/zenodo.23958737", ("address", u)    # the repository, and the white paper's DOI
+        assert u.startswith("https://github.com/gaurshalendra2412/axi-runtime") or u.startswith("https://gaurshalendra2412.github.io/axi-runtime/") or u == "https://doi.org/10.5281/zenodo.23958737", ("address", u)    # the repository, its own Pages site, and the white paper's DOI
     links, paths = links_and_paths(text)
     for l in links:
         assert os.path.exists(os.path.join(ROOT, os.path.normpath(os.path.join(rel_dir, l)))), ("missing link", l)
