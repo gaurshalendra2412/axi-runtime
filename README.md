@@ -8,6 +8,8 @@
 
 <p align="center">For companies that run models, one page with drift, cost, compute, latency, speed and efficiency, each with its measured number: <a href="docs/AXI_COMPANY_BRIEF.md">AXI for companies that run models</a></p>
 
+<p align="center">Newest write-up: <a href="docs/ARTICLES.md">169x more sessions in a chip's memory, 256 on one L4, every step exact</a>, with all the articles and forum posts on one page</p>
+
 <p align="center"><b>Companies that run models:</b> to run AXI on a workload of yours and see the same measurements, write to <b>gaur.shalendra2412@gmail.com</b> (Shalendra Gaur).</p>
 
 <p align="center">One page with the chart, the tables and the three commands to check it: <a href="docs/AXI_ONE_PAGE.md">AXI: 3,954 of 4,000 replies right, 4,000 of 4,000 states exact</a></p>
@@ -287,7 +289,7 @@ PYTHONPATH=python python3 python/tools/readme_figures.py docs/img
 6. [`docs/EXPERIMENT_RESULTS.md`](docs/EXPERIMENT_RESULTS.md): the earlier Qwen runs.
 7. [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md): other groups working on neighbouring ideas, and what we cannot claim against them.
 8. [`docs/RFC-001.md`](docs/RFC-001.md): the original design note.
-9. [`docs/ARTICLES.md`](docs/ARTICLES.md): the same results written up as articles for engineers (drift, cost, latency, capacity, injection) and two forum posts with open questions.
+9. [`docs/ARTICLES.md`](docs/ARTICLES.md): the same results written up as articles for engineers (drift, cost, latency, capacity, injection) and three forum posts with open questions.
 10. [`docs/SIDECAR.md`](docs/SIDECAR.md): a small HTTP sidecar that puts the host loop in front of a vLLM or SGLang server.
 11. [`docs/BILLING_CHECK.md`](docs/BILLING_CHECK.md): the dollar figures of the Gemini tests set against the model provider's own billing report: its rates are the typed ones, and the 22 Nov cache pair day and Test 34 come within about 1 percent of our logs.
 12. [`docs/PRICE_CHECK.md`](docs/PRICE_CHECK.md): the same measured token counts priced at the published list prices of Anthropic (Claude Sonnet 5.5, Opus 5.5), xAI (Grok 4.3, 4.7) and Google, with Llama's cache memory: 61x to 79x cheaper per verified step than a kept chat cold, 6.5x to 26x warm; every figure is recomputed by a test, and no Anthropic or xAI bill was read.
