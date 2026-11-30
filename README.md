@@ -8,7 +8,7 @@
 
 <p align="center">For companies that run models, one page with drift, cost, compute, latency, speed and efficiency, each with its measured number: <a href="docs/AXI_COMPANY_BRIEF.md">AXI for companies that run models</a></p>
 
-<p align="center"><b>Companies that run models:</b> to run AXI on a workload of yours and see the same measurements, write to <a href="mailto:gaur.shalendra2412@gmail.com">gaur.shalendra2412@gmail.com</a> (Shalendra Gaur).</p>
+<p align="center"><b>Companies that run models:</b> to run AXI on a workload of yours and see the same measurements, write to <b>gaur.shalendra2412@gmail.com</b> (Shalendra Gaur).</p>
 
 <p align="center">One page with the chart, the tables and the three commands to check it: <a href="docs/AXI_ONE_PAGE.md">AXI: 3,954 of 4,000 replies right, 4,000 of 4,000 states exact</a></p>
 
@@ -308,4 +308,4 @@ This repository holds AXI's host side in Python, which is what every measurement
 
 This repository, with its code, tests, measurements and documents, is licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0), the same license as the AXI technical report on Zenodo. The licensors are Rajnish Choubey and Shalendra Gaur. Credit line: "Architecture by Rajnish Choubey; tests by Shalendra Gaur". The full notice is in [`LICENSE`](LICENSE).
 
-For a company that runs the model: Rajnish Choubey's tensor-level AXI framework, built for the host company's own stack with Rajnish Choubey and Shalendra Gaur, so that AXI works for that company as it does in these tests. The tensor-level framework is delivered to host companies separately, by agreement with the licensors. To start, write to <a href="mailto:gaur.shalendra2412@gmail.com">gaur.shalendra2412@gmail.com</a>.
+For a company that runs the model: Rajnish Choubey's tensor-level AXI framework, built for the host company's own stack with Rajnish Choubey and Shalendra Gaur, so that AXI works for that company as it does in these tests. The tensor-level framework is delivered to host companies separately, by agreement with the licensors. To start, write to <b>gaur.shalendra2412@gmail.com</b>.

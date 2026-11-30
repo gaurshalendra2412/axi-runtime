@@ -141,7 +141,7 @@ def check_words(text):
     assert low.count("energy") == 1 and "or energy" in low
     plain = text.replace("10.5281/zenodo.23958737", "DOI")            # the white paper's own DOI is the one long number the page may carry; any other 8-digit run is still refused
     assert not re.findall(r"\d{8,}", plain) and all(sum(ch.isdigit() for ch in m) < 10 for m in re.findall(r"\+?\d[\d \-()]{8,}\d", plain.replace(",", ""))), "phone-like digits"
-    assert not re.findall(r"\S+@\S+\.\S+", text), "e-mail address"
+    assert not re.findall(r"\S+@\S+\.\S+", text.replace("gaur.shalendra2412@gmail.com", "")), "e-mail address"    # the one contact address is allowed; any other is refused
     for must in ["The idea, the framework, the architecture and the structural maps of AXI are by **Rajnish Choubey**",
                  "The assistant is a tool here: it is not an author and it owns nothing in this work",
                  "They are his to accept or reject",
