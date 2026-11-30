@@ -32,3 +32,7 @@ A service graph edited request by request, 1,500 requests with AXI. Every reques
 ## In one paragraph (for the article)
 
 On one long, heavy job, Gemini 3.8 Flash with AXI held the exact state on all 1,500 steps, with zero distance from the true state at every step, while sending 2,824 tokens a step instead of 476,835 (169 times fewer; 47 times fewer in all). Its time to the first token stayed at 2.27 s, the best the model showed, from the first step to the last, its step time was 2.3 times shorter, and it did 2.4 times as many exact steps an hour. Its thinking per step did not climb, and it needed no re-ask. For a company that runs the model, that is fewer tokens, steadier latency, more exact steps for the same hour of hardware, and a state that is safe at every step: AXI turns a long task from something the model has to remember into something the framework holds.
+
+## Run it on your workload
+
+If you run a model and your LLM application holds state (a graph, a queue, a configuration, a plan), write to gaur.shalendra2412@gmail.com. Send a workload whose state can be checked against a reference. AXI is run on it and you get the measurements this page reports, on your workload: prompt tokens a step, steps with exactly the right state, seconds a step, and the held state compared with the reference at every step. The tensor-level framework is delivered to host companies separately, by agreement with the licensors, Rajnish Choubey and Shalendra Gaur.

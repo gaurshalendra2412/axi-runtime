@@ -38,3 +38,7 @@ python3 quickstart_replay.py
 Or open the [one-click Colab notebook](https://colab.research.google.com/github/gaurshalendra2412/axi-runtime/blob/main/python/colab/axi_try_it.ipynb). The one-page summary with every table is [`AXI_ONE_PAGE.md`](AXI_ONE_PAGE.md); the white paper is [doi.org/10.5281/zenodo.23958737](https://doi.org/10.5281/zenodo.23958737) and the technical report is [doi.org/10.5281/zenodo.24508592](https://doi.org/10.5281/zenodo.24508592).
 
 *Every figure is scoped on its test page and can be recomputed from the saved run files. Architecture by Rajnish Choubey; tests and measurements by Shalendra Gaur.*
+
+## Run it on your workload
+
+If you run a model and your LLM application holds state (a graph, a queue, a configuration, a plan), write to gaur.shalendra2412@gmail.com. Send a workload whose state can be checked against a reference. AXI is run on it and you get the measurements this page reports, on your workload: prompt tokens a step, steps with exactly the right state, seconds a step, and the held state compared with the reference at every step. The tensor-level framework is delivered to host companies separately, by agreement with the licensors, Rajnish Choubey and Shalendra Gaur.
