@@ -1,0 +1,157 @@
+diff --git a/vllm/v1/kv_offload/cpu/common.py b/vllm/v1/kv_offload/cpu/common.py
+index 52c4495..8c1f82e 100644
+--- a/vllm/v1/kv_offload/cpu/common.py
++++ b/vllm/v1/kv_offload/cpu/common.py
+@@ -15,6 +15,8 @@ class CPUOffloadingMetrics:
+     CPU_ALLOCATION_SIZE = "vllm:kv_offload_cpu_allocation_size"
+     CPU_CACHE_WRITE_USAGE_PERC = "vllm:kv_offload_cpu_cache_write_usage_perc"
+     CPU_CACHE_READ_USAGE_PERC = "vllm:kv_offload_cpu_cache_read_usage_perc"
++    CPU_CACHE_RETAINED_PERC = "vllm:kv_offload_cpu_cache_retained_perc"
++    CPU_CACHE_HINT_FREE_PERC = "vllm:kv_offload_cpu_cache_hint_free_perc"
+     CPU_CHUNK_IDLE_BEFORE_EVICT = "vllm:kv_offload_cpu_chunk_idle_before_evict_seconds"
+     CPU_CHUNK_LIFETIME = "vllm:kv_offload_cpu_chunk_lifetime_seconds"
+     CPU_CHUNK_EVICTIONS = "vllm:kv_offload_cpu_chunk_evictions"
+diff --git a/vllm/v1/kv_offload/cpu/manager.py b/vllm/v1/kv_offload/cpu/manager.py
+index 824eb82..8a61162 100644
+--- a/vllm/v1/kv_offload/cpu/manager.py
++++ b/vllm/v1/kv_offload/cpu/manager.py
+@@ -128,7 +128,8 @@ class CPUOffloadingManager(OffloadingManager):
+             chunks.append(ChunkStatus(self._free_list.pop()))
+         return chunks
+ 
+-    def _free_chunk(self, chunk: ChunkStatus) -> None:
++    def _free_chunk(self, key: OffloadKey, chunk: ChunkStatus) -> None:
++        self._retention.on_chunk_evicted(key)
+         self._free_list.append(chunk.chunk_id)
+ 
+     def _get_load_store_spec(
+@@ -448,7 +449,7 @@ class CPUOffloadingManager(OffloadingManager):
+                     CPUOffloadingMetrics.CPU_CHUNK_EVICTIONS,
+                     labelvalues=("true" if chunk.ever_used else "false",),
+                 )
+-                self._free_chunk(chunk)
++                self._free_chunk(key, chunk)
+                 to_evict.append(key)
+ 
+         if to_evict and self.events is not None:
+@@ -518,7 +519,7 @@ class CPUOffloadingManager(OffloadingManager):
+                 if chunk is not None and not chunk.is_ready:
+                     self._num_write_pending_chunks -= 1
+                     self._policy.remove(key)
+-                    self._free_chunk(chunk)
++                    self._free_chunk(key, chunk)
+                     removed_keys.append(key)
+ 
+         if removed_keys and self.events is not None:
+@@ -650,6 +651,21 @@ class CPUOffloadingManager(OffloadingManager):
+         stats.set_gauge(CPUOffloadingMetrics.CPU_CACHE_WRITE_USAGE_PERC, write_usage)
+         stats.set_gauge(CPUOffloadingMetrics.CPU_CACHE_READ_USAGE_PERC, read_usage)
+ 
++        # `usage` counts chunks in flight, not chunks resident: a ready chunk
++        # with no readers is evictable and is subtracted there. The share an
++        # operator needs is how much of the pool holds KV at all, so these two
++        # split the resident set, which also covers write-pending chunks -- a
++        # lease outliving an eviction can retain one before its write completes.
++        resident = self._num_allocated_chunks - len(self._free_list)
++        retained = self._retention.resident_retained
++        retained_perc = retained / self._num_chunks if self._num_chunks > 0 else 0.0
++        resident_perc = resident / self._num_chunks if self._num_chunks > 0 else 0.0
++        stats.set_gauge(CPUOffloadingMetrics.CPU_CACHE_RETAINED_PERC, retained_perc)
++        stats.set_gauge(
++            CPUOffloadingMetrics.CPU_CACHE_HINT_FREE_PERC,
++            max(resident_perc - retained_perc, 0.0),
++        )
++
+         if self.store_threshold >= 2:
+             stats.increase_counter(
+                 CPUOffloadingMetrics.STORES_SKIPPED,
+diff --git a/vllm/v1/kv_offload/cpu/retention.py b/vllm/v1/kv_offload/cpu/retention.py
+index 86a414a..e5d0582 100644
+--- a/vllm/v1/kv_offload/cpu/retention.py
++++ b/vllm/v1/kv_offload/cpu/retention.py
+@@ -39,6 +39,10 @@ class RetentionLeases:
+         # req_id -> (envelope message_id, lease_id -> ttl_s) for active
+         # requests, granted on finish.
+         self._pending_retains: dict[str, tuple[str, dict[str, float]]] = {}
++        # Keys whose resident chunk carries a lease. A set rather than a count:
++        # every edge is then idempotent, so a repeated insert or a chunk that
++        # leaves twice cannot skew it, and a gauge read never walks the leases.
++        self._retained_resident: set[OffloadKey] = set()
+ 
+     def _unlink(self, key: OffloadKey, lease_id: str) -> None:
+         lease_ids = self._key_to_leases[key]
+@@ -61,6 +65,7 @@ class RetentionLeases:
+                 # Update lease_cnt first: policies read chunk.retained in the hook.
+                 chunk.lease_cnt -= 1
+                 if chunk.lease_cnt == 0:
++                    self._retained_resident.discard(key)
+                     self._policy.on_retention_changed(key, False)
+ 
+     def _release(self, lease_id: str, message_id: str) -> None:
+@@ -111,6 +116,7 @@ class RetentionLeases:
+                 self._key_to_leases.setdefault(key, set()).add(lease_id)
+                 chunk.lease_cnt += 1
+                 if chunk.lease_cnt == 1:
++                    self._retained_resident.add(key)
+                     self._policy.on_retention_changed(key, True)
+ 
+     def sweep_expired(self, now: float | None = None) -> None:
+@@ -158,10 +164,26 @@ class RetentionLeases:
+         `chunk.retained` once it becomes evictable.
+         """
+         if (lease_ids := self._key_to_leases.get(key)) is not None:
++            self._retained_resident.add(key)
+             chunk.lease_cnt = len(lease_ids)
+ 
++    def on_chunk_evicted(self, key: OffloadKey) -> None:
++        """Drop a chunk that left the cache from the retained set.
++
++        The policy removes chunks without touching `lease_cnt`, and the lease
++        keeps the key until it is refreshed, so this is the only place that
++        sees the resident retained set shrink.
++        """
++        self._retained_resident.discard(key)
++
++    @property
++    def resident_retained(self) -> int:
++        """Number of resident chunks covered by a live lease."""
++        return len(self._retained_resident)
++
+     def reset_cache(self) -> None:
+         self._leases.clear()
++        self._retained_resident.clear()
+         self._key_to_leases.clear()
+         self._expiry_heap.clear()
+         self._pending_retains.clear()
+diff --git a/vllm/v1/kv_offload/cpu/spec.py b/vllm/v1/kv_offload/cpu/spec.py
+index eeb3251..7ecfaeb 100644
+--- a/vllm/v1/kv_offload/cpu/spec.py
++++ b/vllm/v1/kv_offload/cpu/spec.py
+@@ -80,6 +80,27 @@ class CPUOffloadingSpec(OffloadingSpec):
+                     "completed (0.0 = idle, 1.0 = saturated)."
+                 ),
+             ),
++            CPUOffloadingMetrics.CPU_CACHE_RETAINED_PERC: OffloadingGaugeMetadata(
++                documentation=(
++                    "Fraction of the CPU KV-cache pool whose chunks carry a "
++                    "live retention lease (0.0 = nothing retained, 1.0 = the "
++                    "whole pool is). Shares its denominator with "
++                    "vllm:kv_offload_cpu_cache_hint_free_perc, so the two "
++                    "split the resident part of the pool rather than "
++                    "CPU_CACHE_USAGE_PERC, which counts chunks pinned by "
++                    "active transfers."
++                ),
++            ),
++            CPUOffloadingMetrics.CPU_CACHE_HINT_FREE_PERC: OffloadingGaugeMetadata(
++                documentation=(
++                    "Fraction of the CPU KV-cache pool whose chunks no "
++                    "retention lease covers (0.0 = every resident chunk is "
++                    "retained, 1.0 = none is). Traffic that does not ask for "
++                    "retention allocates from this share, so it rising while "
++                    "the retained gauge holds means hinted KV is being "
++                    "evicted to make room."
++                ),
++            ),
+             CPUOffloadingMetrics.CPU_ALLOCATION_SIZE: OffloadingHistogramMetadata(
+                 documentation=(
+                     "Histogram of the number of CPU chunks requested by each "
