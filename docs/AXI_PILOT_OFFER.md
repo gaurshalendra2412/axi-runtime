@@ -31,5 +31,8 @@ What comes back is one written page with both arms side by side.
 ## Terms
 Everything on this page and in the repository is public. Anything that is not public (private traces, the tensor-level framework) is exchanged only under a written agreement signed first, with the licensors, Rajnish Choubey and Shalendra Gaur.
 
+## Check it first
+The saved 4,000-step run replays in about a minute with no key and no GPU (`python3 quickstart_replay.py` in the `python` folder); if you run it, a [reproduction report](https://github.com/gaurshalendra2412/axi-runtime/issues/new?template=reproduction_report.md) is how it gets listed on [`REPRODUCTIONS.md`](REPRODUCTIONS.md).
+
 ## Start
 Write to gaur.shalendra2412@gmail.com with one sentence on the workload. [`AXI_FOR_COMPANIES.md`](AXI_FOR_COMPANIES.md) has the longer comparison.
