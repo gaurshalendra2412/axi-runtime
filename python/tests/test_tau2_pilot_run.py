@@ -292,6 +292,79 @@ def test_arm_s_is_reported_next_to_the_plan_page_arms_and_adds_no_reading_line()
     assert out["readings"][0]["yes"] is True  # the guard counts the three plan-page arms only: one task, three runs
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Test 49 (docs/TAU2_REST_RETAIL.md): the 64 retail base tasks outside retail_50, arms B and A, one trial
+def test_the_other_64_retail_tasks_complete_retail_50_to_the_114_and_are_named_on_the_plan_page():
+    rest = R.RETAIL_REST
+    assert len(rest) == 64 and len(set(rest)) == 64 and R.TASKSETS["retail_rest"] is rest
+    assert not set(rest) & set(R.RETAIL_50) and len(set(rest) | set(R.RETAIL_50)) == 114
+    assert set(R.JUDGED_REST) <= set(rest) and len(R.JUDGED_REST) == 24 and len(set(R.JUDGED_REST)) == 24
+    plan = open(os.path.join(HERE, "..", "..", "docs", "TAU2_REST_RETAIL.md"), encoding="utf-8").read()
+    assert ", ".join(rest) in plan and ", ".join(R.JUDGED_REST) in plan
+    src = os.environ.get("TAU2_SRC")
+    base = os.path.join(src, "..", "data", "tau2") if src else ""
+    if os.path.exists(os.path.join(base, "task_subsets", "retail_114.json")):
+        ids114 = [str(t) for t in json.load(open(os.path.join(base, "task_subsets", "retail_114.json")))["task_ids"]]
+        ids50 = [str(t) for t in json.load(open(os.path.join(base, "task_subsets", "retail_50.json")))["task_ids"]]
+        assert [t for t in ids114 if t not in set(ids50)] == rest
+        tasks = {str(t["id"]): t for t in json.load(open(os.path.join(base, "domains", "retail", "tasks.json")))}
+        assert [i for i in rest if (tasks[i].get("evaluation_criteria") or {}).get("nl_assertions")] == R.JUDGED_REST
+
+
+def test_refusal_contexts_give_the_last_customer_and_agent_messages_before_each_refusal():
+    ax = {"llm_calls": 2, "refusals": [["CONFIRM", "cancel_pending_order"]], "fallbacks": 0, "dropped_calls": 0, "dropped_text": 0, "empty_retries": 0}
+    msgs = [
+        {"role": "user", "content": "please cancel order #W1"},
+        {"role": "assistant", "content": "Order #W1 has 2 items, total $40. Shall I cancel it?", "raw_data": {"axi": dict(ax, refusals=[])}},
+        {"role": "user", "content": "hmm, what is the refund method?"},
+        {"role": "assistant", "content": None, "raw_data": {"axi": ax}},
+    ]
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "results.json")
+        json.dump({"simulations": [{"task_id": "7", "messages": msgs}]}, open(p, "w"))
+        out = R.refusal_contexts(p)
+    assert out == [{"task": "7", "rule": "CONFIRM", "tool": "cancel_pending_order",
+                    "agent_before": "Order #W1 has 2 items, total $40. Shall I cancel it?", "customer_before": "hmm, what is the refund method?"}]
+
+
+def test_pooled_with_test47_joins_the_50_and_the_64_and_summary_pair_prints_seven_readings():
+    ax = {"llm_calls": 1, "refusals": [], "fallbacks": 0, "dropped_calls": 0, "dropped_text": 0, "empty_retries": 0}
+    old = {"rows": {"B": [{"task": "6", "reward": 1.0}, {"task": "8", "reward": 0.0}], "A": [{"task": "6", "reward": 1.0}, {"task": "8", "reward": 1.0}]}}
+    with tempfile.TemporaryDirectory() as d:
+        t47 = os.path.join(d, "t47.json")
+        json.dump(old, open(t47, "w"))
+        runs = os.path.join(d, "sim")
+        os.makedirs(runs)
+        write(runs, "t", "B", [sim("0", 1.0, [1000] * 3), sim("1", 0.0, [1000] * 3)])
+        write(runs, "t", "A", [sim("0", 1.0, [900] * 3, axi=ax), sim("1", 1.0, [900] * 3, axi=ax)])
+        rows_b = R.summarize_run(os.path.join(runs, "t_B", "results.json"))
+        rows_a = R.summarize_run(os.path.join(runs, "t_A", "results.json"))
+        pooled = R.pooled_with_test47(rows_b, rows_a, t47)
+        assert pooled["tasks"] == 4 and pooled["A_passed"] == 4 and pooled["B_passed"] == 2 and pooled["paired"]["a_only"] == 2
+        assert R.pooled_with_test47(rows_b, rows_a, os.path.join(d, "missing.json")) is None
+        old_run_dir, old_cwd = R.run_dir, os.getcwd()
+        R.run_dir = lambda tag, arm: os.path.join(runs, f"{tag}_{arm}")
+        os.chdir(d)
+        try:
+            out = R.summary_pair("t", ["0", "1"], test47_path=t47)
+        finally:
+            R.run_dir = old_run_dir
+            os.chdir(old_cwd)
+    assert set(out["rows"]) == {"B", "A"} and len(out["readings"]) == 7 and out["refusals_of_A"] == []
+    assert all(r["yes"] is True for r in out["readings"]), out["readings"]
+
+
+def test_a_result_against_a_in_the_pooled_pair_turns_line_3_to_no():
+    ax = {"llm_calls": 1, "refusals": [], "fallbacks": 0, "dropped_calls": 0, "dropped_text": 0, "empty_retries": 0}
+    rows = lambda arm, rewards: [{"task": str(i), "reward": r, "termination": "user_stop", "agent_calls": 1, "prompt": 10, "completion": 1, "cached": 0,  # noqa: E731
+                                  "refusals": [], "fallbacks": 0, "usd": 0, "user_prompt": 0, "user_completion": 0} for i, r in enumerate(rewards)]
+    b, a = rows("B", [1.0] * 8), rows("A", [0.0] * 8)
+    pooled = {"tasks": 8, "A_passed": 0, "B_passed": 8, "paired": R.paired(a, b)}
+    tot = {"B": R.totals(b), "A": R.totals(a)}
+    rd = R.readings_pair({"B": b, "A": a}, tot, pooled, [str(i) for i in range(8)])
+    assert rd[2][1] is False and rd[1][1] is False  # 0 against 8: p = 0.008, a result against A
+
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):
