@@ -5,6 +5,7 @@ and with GEMINI_API_KEY set):
 
     python tau2_pilot_run.py run     --arms B G A S [--taskset retail_50 | --tasks 0 1 2 ...] [--concurrency 2] [--tag t47]
     python tau2_pilot_run.py summary [--taskset retail_50 | --tasks 0 1 2 ...] [--tag t47]
+    Test 49 (docs/TAU2_REST_RETAIL.md): run --arms B A --taskset retail_rest --tag t49  and  summary --taskset retail_rest --pair --tag t49
 
 `run` calls the benchmark's own command line with the two registered agents; the results land where
 the benchmark puts them (`<data dir>/simulations/<tag>_<arm>/results.json`). `summary` reads those
@@ -29,7 +30,16 @@ TASKS = ["0", "1", "2", "3", "4", "6", "7", "8", "10", "11"]  # the first ten of
 RETAIL_50 = ["6", "8", "11", "13", "14", "16", "17", "18", "19", "21", "22", "23", "25", "26", "30", "32", "36", "38", "39", "40",
              "42", "47", "49", "50", "52", "53", "56", "58", "59", "63", "64", "65", "66", "68", "70", "71", "74", "78", "79", "80",
              "83", "85", "86", "89", "97", "102", "104", "105", "107", "112"]
-TASKSETS = {"retail_50": RETAIL_50, "first10": TASKS}
+# The other 64 tasks of the 114 retail base tasks (the benchmark's own frozen census set `retail_114`), those that `retail_50` does not hold
+# (Test 49, docs/TAU2_REST_RETAIL.md). Checked against the installed benchmark's two files by `choose_tasks` before every run.
+RETAIL_REST = ["0", "1", "2", "3", "4", "5", "7", "9", "10", "12", "15", "20", "24", "27", "28", "29", "31", "33", "34", "35", "37", "41",
+               "43", "44", "45", "46", "48", "51", "54", "55", "57", "60", "61", "62", "67", "69", "72", "73", "75", "76", "77", "81",
+               "82", "84", "87", "88", "90", "91", "92", "93", "94", "95", "96", "98", "99", "100", "101", "103", "106", "108", "109",
+               "110", "111", "113"]
+# 24 of these 64 carry written assertions (judged by the run's own model, as in Test 47); the other 40 are scored by the database check alone.
+JUDGED_REST = ["2", "3", "4", "24", "28", "29", "37", "43", "44", "45", "46", "54", "60", "62", "67", "76", "95", "103", "106", "108",
+               "109", "110", "111", "113"]
+TASKSETS = {"retail_50": RETAIL_50, "retail_rest": RETAIL_REST, "first10": TASKS}
 # 16 of the 50 tasks carry written ("natural-language") assertions, which the benchmark checks with an LLM judge (default
 # model: an OpenAI one, for which this run has no key). The runner points that judge at the run's own model (`install_judge`);
 # the other 34 tasks are scored by the benchmark's database check alone, with no judge.
@@ -172,6 +182,11 @@ def choose_tasks(taskset, tasks, check=True) -> list:
         on_file = frozen_ids("retail_50")
         if on_file != ids:
             raise SystemExit(f"retail_50 in the installed benchmark differs from the ids on the plan page: {on_file}")
+    if check and taskset == "retail_rest":
+        in_50 = set(frozen_ids("retail_50"))
+        on_file = [t for t in frozen_ids("retail_114") if t not in in_50]
+        if sorted(on_file, key=int) != sorted(ids, key=int):
+            raise SystemExit(f"retail_114 minus retail_50 in the installed benchmark differs from the ids on the plan page: {on_file}")
     return list(ids)
 
 
@@ -384,6 +399,122 @@ def summary(tag: str, tasks=None) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------
+# Test 49 (docs/TAU2_REST_RETAIL.md): arms B and A only, the 64 tasks outside retail_50, one trial.
+TEST47_RESULT = os.path.join(HERE, "..", "..", "..", "docs", "results", "tau2_pilot.json")  # Test 47's saved summary, for the pooled pair
+CONTEXT_CHARS = 600
+
+
+def refusal_contexts(path: str, chars: int = CONTEXT_CHARS) -> list:
+    """Every gate refusal of one run file with what the page needs to classify it: the task, the rule, the refused tool, the agent's last
+    text and the customer's last message before the step that was refused (the refused call itself is not kept in the file)."""
+    data = json.load(open(path, encoding="utf-8"))
+    out = []
+    for s in data["simulations"]:
+        msgs = s.get("messages") or []
+        for i, m in enumerate(msgs):
+            if m.get("role") != "assistant":
+                continue
+            for code, tool in ((m.get("raw_data") or {}).get("axi") or {}).get("refusals", []):
+                before = msgs[:i]
+                user = next((x.get("content") for x in reversed(before) if x.get("role") == "user" and x.get("content")), None)
+                agent = next((x.get("content") for x in reversed(before) if x.get("role") == "assistant" and x.get("content")), None)
+                out.append({"task": s["task_id"], "rule": code, "tool": tool,
+                            "agent_before": (agent or "")[:chars], "customer_before": (user or "")[:chars]})
+    return out
+
+
+def pooled_with_test47(rows_b: list, rows_a: list, test47_path: str = TEST47_RESULT):
+    """A against B over all 114 retail base tasks: Test 47's 50 (its saved rows) plus these 64. None when Test 47's file is not there."""
+    if not os.path.exists(test47_path):
+        return None
+    old = json.load(open(test47_path, encoding="utf-8"))["rows"]
+    b_all, a_all = old["B"] + rows_b, old["A"] + rows_a
+    ids = [r["task"] for r in b_all]
+    assert len(ids) == len(set(ids)), "a task is in both sets"
+    return {"tasks": len(ids), "A_passed": sum(1 for r in a_all if (r["reward"] or 0) >= 1.0),
+            "B_passed": sum(1 for r in b_all if (r["reward"] or 0) >= 1.0), "paired": paired(a_all, b_all)}
+
+
+def readings_pair(rows_by_arm: dict, tot: dict, pooled, tasks) -> list:
+    """The seven numbered lines of the Test 49 plan page (the eighth, the classes of the refusals, is read by hand): (label, yes/no/None, detail)."""
+    out = []
+    every = [r for rows in rows_by_arm.values() for r in rows]
+    ok = len(every) == 2 * len(tasks) and all(r["reward"] is not None and r["termination"] != "infrastructure_error" for r in every)
+    out.append((f"1 [guard] {2 * len(tasks)} runs on file, none an infrastructure error, every reward present", ok, f"{len(every)} runs"))
+    B, A = tot["B"], tot["A"]
+    out.append(("2 A passes at least as many of the tasks as B", A["passed"] >= B["passed"], f"A {A['passed']} vs B {B['passed']} of {A['tasks']}"))
+    if pooled is None:
+        out.append(("3 over all 114 tasks (Test 47 plus these) there is no result against A", None, "Test 47's saved file is not there"))
+    else:
+        p = pooled["paired"]
+        against = p["b_only"] > p["a_only"] and p["p"] < 0.05
+        out.append(("3 over all 114 tasks (Test 47 plus these) there is no result against A", not against,
+                    f"A {pooled['A_passed']} vs B {pooled['B_passed']} of {pooled['tasks']}; A only {p['a_only']}, B only {p['b_only']}, p = {p['p']:.3f}"))
+    out.append(("4 mean prompt tokens per agent call lower in A than in B", A["mean_prompt_per_call"] < B["mean_prompt_per_call"],
+                f"A {A['mean_prompt_per_call']:.0f} vs B {B['mean_prompt_per_call']:.0f}"))
+    out.append(("5 total agent prompt tokens lower in A than in B", A["prompt"] < B["prompt"], f"A {A['prompt']:,} vs B {B['prompt']:,}"))
+    cap = int(GATED_FALLBACK_SHARE * len(tasks) + 1e-9)
+    out.append((f"6 the host's fallback message replaces the model's in at most {cap} of the {len(tasks)} A runs", A["runs_with_fallback"] <= cap,
+                f"{A['runs_with_fallback']} of {len(tasks)} runs"))
+    if B["passed"] and A["passed"]:
+        out.append(("7 cost per passed task of A at most that of B", A["usd_per_pass_list"] <= B["usd_per_pass_list"],
+                    f"A ${A['usd_per_pass_list']:.4f} vs B ${B['usd_per_pass_list']:.4f} per pass (list price, agent side)"))
+    else:
+        out.append(("7 cost per passed task of A at most that of B", None, "a pass count of 0 on one side: the line does not apply"))
+    return out
+
+
+def summary_pair(tag: str, tasks=None, test47_path: str = TEST47_RESULT) -> dict:
+    tasks = tasks or RETAIL_REST
+    paths = {arm: os.path.join(run_dir(tag, arm), "results.json") for arm in ("B", "A")}
+    rows_by_arm = {arm: summarize_run(p) for arm, p in paths.items()}
+    tot = {arm: totals(rows) for arm, rows in rows_by_arm.items()}
+    print("\nper task (reward, agent calls, prompt tokens, gate refusals, fallback)")
+    for t in tasks:
+        cells = []
+        for arm in ("B", "A"):
+            r = next((x for x in rows_by_arm[arm] if x["task"] == t), None)
+            cells.append("-" if r is None else f"{arm}: {r['reward']} {r['agent_calls']}c {r['prompt']:,}p {len(r['refusals'])}r {r['fallbacks']}f [{r['termination']}]")
+        print(f"task {t:>3}  " + "  |  ".join(cells))
+    print("\ntotals")
+    for arm in ("B", "A"):
+        T = tot[arm]
+        print(f"{arm}: passed {T['passed']}/{T['tasks']}, calls {T['agent_calls']}, prompt {T['prompt']:,} (cached {T['cached']:,}), "
+              f"completion {T['completion']:,}, mean prompt/call {T['mean_prompt_per_call']:.0f}, list ${T['usd_list']:.2f} "
+              f"(cached rate ${T['usd_cached_rate']:.2f}), refusals {T['refusals']}, runs with fallback {T['runs_with_fallback']}")
+    print(f"user simulator, both arms: prompt {sum(t['user_prompt'] for t in tot.values()):,}, completion {sum(t['user_completion'] for t in tot.values()):,}")
+    pairs = {"A_vs_B": paired(rows_by_arm["A"], rows_by_arm["B"])}
+    c = pairs["A_vs_B"]
+    print(f"\nA vs B on these {c['tasks']} tasks: A only {c['a_only']}, B only {c['b_only']}, both {c['both']}, neither {c['neither']}; p = {c['p']:.3f}")
+    nojudge = {}
+    if set(tasks) == set(RETAIL_REST):
+        kept = {arm: [r for r in rows if r["task"] not in JUDGED_REST] for arm, rows in rows_by_arm.items()}
+        nojudge = {arm: {"tasks": len(k), "passed": sum(1 for r in k if (r["reward"] or 0) >= 1.0)} for arm, k in kept.items()}
+        pairs["A_vs_B_no_judge"] = paired(rows_by_arm["A"], rows_by_arm["B"], skip=set(JUDGED_REST))
+        c2 = pairs["A_vs_B_no_judge"]
+        print(f"on the {len(RETAIL_REST) - len(JUDGED_REST)} tasks without written assertions (no judge): B {nojudge['B']['passed']}/{nojudge['B']['tasks']}, "
+              f"A {nojudge['A']['passed']}/{nojudge['A']['tasks']}; A only {c2['a_only']}, B only {c2['b_only']}, p = {c2['p']:.3f}")
+    pooled = pooled_with_test47(rows_by_arm["B"], rows_by_arm["A"], test47_path)
+    if pooled:
+        p = pooled["paired"]
+        print(f"pooled with Test 47, all {pooled['tasks']} tasks: B {pooled['B_passed']}, A {pooled['A_passed']}; A only {p['a_only']}, B only {p['b_only']}, "
+              f"both {p['both']}, neither {p['neither']}; p = {p['p']:.3f}")
+    refusals = refusal_contexts(paths["A"])
+    print(f"\nthe {len(refusals)} gate refusals of arm A, each with the customer's and the agent's last message before it")
+    for k, r in enumerate(refusals, 1):
+        print(f"[{k}] task {r['task']} rule {r['rule']} tool {r['tool']}\n    agent before: {r['agent_before']!r}\n    customer before: {r['customer_before']!r}")
+    rd = readings_pair(rows_by_arm, tot, pooled, tasks)
+    print("\nreadings (plan page order; line 8, the classes of the refusals, is read by hand from the list above)")
+    for label, val, detail in rd:
+        print(("YES " if val else "NO  " if val is not None else "n/a ") + label + "  --  " + detail)
+    out = {"tag": tag, "model": MODEL, "tasks": tasks, "rows": rows_by_arm, "totals": tot, "paired": pairs, "no_judge_passed": nojudge,
+           "pooled_with_test47": pooled, "refusals_of_A": refusals, "readings": [{"line": l, "yes": v, "detail": d} for l, v, d in rd]}
+    json.dump(out, open(f"{tag}_summary.json", "w"), indent=1)
+    print(f"\nwrote {tag}_summary.json")
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -399,13 +530,17 @@ def main(argv=None) -> None:
     s.add_argument("--tag", default="t47")
     s.add_argument("--taskset", default="retail_50", choices=list(TASKSETS))
     s.add_argument("--tasks", nargs="+", default=None)
+    s.add_argument("--pair", action="store_true", help="Test 49: arms B and A only (the tables and the seven readings of docs/TAU2_REST_RETAIL.md, with Test 47's rows pooled)")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         tasks = choose_tasks(a.taskset, a.tasks)
         for arm in a.arms:
             run_arm(arm, tasks, a.tag, a.concurrency, a.temperature, rpm=a.rpm)
     else:
-        summary(a.tag, choose_tasks(a.taskset, a.tasks, check=False))
+        if a.pair:
+            summary_pair(a.tag, choose_tasks(a.taskset, a.tasks, check=False))
+        else:
+            summary(a.tag, choose_tasks(a.taskset, a.tasks, check=False))
 
 
 if __name__ == "__main__":
