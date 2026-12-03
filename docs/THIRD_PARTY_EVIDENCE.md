@@ -4,7 +4,7 @@ AXI is a layer on the host side, for the company that runs the model: the host h
 
 This page puts papers written by other people next to AXI's own test pages. Four rules hold for all of it:
 
-1. Every figure from a paper is the paper's, with its name, date and link, as read on 28 Nov 2026. Every AXI figure links to the page that carries it.
+1. Every figure from a paper is the paper's, with its name, date and link, as read on 28 Nov 2026 (SKILL.state, in section F: on 3 Dec 2026). Every AXI figure links to the page that carries it.
 2. **None of these papers reports a run of AXI.** AXI has been run on exactly one benchmark that someone else wrote: τ²-bench retail ([`TAU2_PILOT.md`](TAU2_PILOT.md), Test 47).
 3. A paper naming a failure is not a paper showing AXI fixes it. Each section ends with what is not shown.
 4. Where a paper's own text disagrees with itself, the abstract or table figure is used and the page says so (section G).
@@ -121,14 +121,16 @@ This page puts papers written by other people next to AXI's own test pages. Four
 - **Holistic Agent Leaderboard (HAL)** (Kapoor et al.; arXiv [2510.11977](https://arxiv.org/abs/2510.11977), Oct 2025; ICLR 2026). **21,730** agent rollouts across 9 models and 9 benchmarks, at a total cost of about **$40,000**; the cheapest benchmark averages $13 per evaluation and the most expensive, Online Mind2Web, over $450. In 21 of 36 model, agent and benchmark combinations, more reasoning effort gave equal or lower accuracy. Agents almost never completed a run without at least one failed tool call, even when they succeeded.
 - **Beyond Semantic Organization: Memory as Execution State Management for Long-Horizon Agents (MAGE)** (Chen et al.; arXiv [2606.06090](https://arxiv.org/pdf/2606.06090), Jun 2026). Similarity-based retrieval fragments decision trajectories and mixes valid and erroneous traces. MAGE keeps memory as a hierarchical state tree with four operations (Grow, Compress, Maintain, Revise). On MemoryArena, with Qwen3.6-27B as the main backend, it raises task success by **7.8 to 20.4 points** over baselines that include Mem0, HippoRAG2 and MemoRAG, and uses **55.1%** fewer tokens than the full-context approach.
 
-**What AXI does about it.** Keeping the exact state as managed data, with a check on each change, is the same direction MAGE takes inside an agent; AXI does it on the host, around any model and any agent. The cost of a step is the prompt it sends, which stays short.
+- **SKILL.state: Scalable Long-Horizon Agent Skills** (Badhe, Tiwari and Chung; Google LLC and Purdue University; arXiv [2608.26263](https://arxiv.org/abs/2608.26263), Aug 2026). The model sees only the skill specification, a structured execution state and the latest observation, never the earlier steps; it proposes a state patch and an action, the runtime validates and merges the patch, and the reasoning trace is discarded, so the prompt length does not depend on the step count. On Gemini-3-Flash, τ-Bench retail passes **58.3%** against 48.2% for a ReAct baseline (3.47M total tokens) and airline **32.4%** against 21.8% (2.88M total tokens). On Gemma-4-31B at 100 steps, 68% of the errors were a premature overwrite or deletion of state.
+
+**What AXI does about it.** Keeping the exact state as managed data, with a check on each change, is the same direction MAGE takes inside an agent; AXI does it on the host, around any model and any agent. SKILL.state reaches the same prompt shape (state plus the latest observation) from the agent side; in AXI the host holds the state and a deterministic gate checks each proposed change against rules, so the held state does not depend on the model proposing a valid change. The cost of a step is the prompt it sends, which stays short.
 
 **What AXI measured**
 
 - On 4,000 Gemini 3.8 Flash requests a step with the right state cost **$0.0012** with AXI and $0.0052 with replies applied as written (4.5 times). [`MILLION_TOKEN_TEST_HARD.md`](MILLION_TOKEN_TEST_HARD.md). At the provider's own rates, one verified step of the 400-turn job cost $0.0014 with AXI, $0.0148 with the chat kept and its cache warm, and $0.0870 with the cache cold. [`BILLING_CHECK.md`](BILLING_CHECK.md)
 - Test 44 (14B model, one L4, 600-step jobs): against a kept chat, a generic summary, a summary that writes the state out, a sliding window and retrieval, the state the host held was the oracle's on every step of every arm. Of the 22 summaries that wrote the state out, none equalled the oracle's. [`MEMORY_ARMS_TEST.md`](MEMORY_ARMS_TEST.md)
 
-**Not shown.** AXI has not been run on HAL's benchmarks or on MemoryArena, and it has not been compared with MAGE. HAL's cost figures are the price of evaluating agents, not of serving them. Test 44 is one 14B model on three jobs of one synthetic family; what it measures is how each way of keeping a chat short holds on to the state.
+**Not shown.** AXI has not been run on HAL's benchmarks or on MemoryArena, and it has not been compared with MAGE. It has not been run on SKILL.state's benchmarks (SkillExecBench, InterCode CTF) or compared with it; that paper does not state its τ-Bench task subset, so its retail and airline figures are not comparable with Test 47's 44 against 43 on the benchmark's frozen 50 tasks. It reports tokens and pass rates, not time to first token or serving cost. HAL's cost figures are the price of evaluating agents, not of serving them. Test 44 is one 14B model on three jobs of one synthetic family; what it measures is how each way of keeping a chat short holds on to the state.
 
 ---
 
