@@ -51,6 +51,7 @@ def test_ecom_split_and_vending_cumulative():
         e = S.ecom_arm(os.path.join(d, "u.jsonl"), os.path.join(d, "s.json"))
         assert e["calls"] == 5 and e["supplier_calls"] == 2 and e["supplier_usd"] == round(2 * usd(500, 0, 100), 4)
         assert e["termination"] == "env_completed" and e["final_balance"] == 123456.78 and e["wall_s"] == 61
+        assert e["final_day"] == 60
         run = os.path.join(d, "run"); os.mkdir(run)
         write_jsonl(os.path.join(run, "usage.jsonl"), [vrow(c) for c in CALLS])
         json.dump({"outcome": "simulation_ended", "days_operated": 30, "final_balance": 2048.08, "wall_s": 99.6}, open(os.path.join(run, "result.json"), "w"))
@@ -93,6 +94,31 @@ def test_report_carries_the_saved_figures_and_the_command_line_runs():
             assert S.main(["ecom", "--b-usage", os.path.join(d, "bu.jsonl"), "--a-usage", os.path.join(d, "au.jsonl")]) == 0
         assert "Test 51, E-Commerce Bench" in buf.getvalue()
     print("PASS test_report_carries_the_saved_figures_and_the_command_line_runs")
+
+
+def test_short_runs_say_so_and_leave_days_not_reached_empty():
+    """A short check (QUICK) must not read as a full run: the report says how many days were covered and leaves later days empty."""
+    with tempfile.TemporaryDirectory() as d:
+        # E-Commerce Bench rows carry the simulated day; a row without it takes the day of the call before
+        rows = [{"dt": 1.0, "pt": 1000, "ct": 10, "cached": 0, "usd": 0.5, "agent": True, "day": 3},
+                {"dt": 1.0, "pt": 1000, "ct": 10, "cached": 0, "usd": 0.25, "agent": True},
+                {"dt": 1.0, "pt": 1000, "ct": 10, "cached": 0, "usd": 0.125, "agent": True, "day": 12},
+                {"dt": 1.0, "pt": 500, "ct": 10, "cached": 0, "usd": 9.0, "agent": False, "day": 12}]
+        write_jsonl(os.path.join(d, "u.jsonl"), rows)
+        e = S.ecom_arm(os.path.join(d, "u.jsonl"))
+        assert e["cumulative"][0] == [10, 0.75, 2] and e["cumulative"][1] == [20, 0.875, 3] and e["cumulative"][-1] == [60, 0.875, 3]  # supplier call (9.0) not counted
+        b = dict(e, final_day=10)
+        a = dict(e, final_day=10)
+        text = S.report("ecom", b, a)
+        assert "your runs covered 10 (B) and 10 (A) simulated days" in text and "all 60" in text
+        assert "| 10 | $0.750 (2) | $0.750 (2) | 1.00 |" in text and "| 20 | - | - |  |" in text
+        # a full run carries no note
+        full = S.report("ecom", dict(e, final_day=60), dict(e, final_day=60))
+        assert "not like for like" not in full
+        v = {"cumulative": [[x, 0.1, 1] for x in S.CHECKPOINTS], "days": 5}
+        vt = S.report("vending", v, v, 1)
+        assert "your runs covered 5 (B) and 5 (A) simulated days" in vt and "| 5 | $0.100 (1) | $0.100 (1) | 1.00 |" in vt and "| 10 | - | - |  |" in vt
+    print("PASS test_short_runs_say_so_and_leave_days_not_reached_empty")
 
 
 def test_module_reaches_no_network():

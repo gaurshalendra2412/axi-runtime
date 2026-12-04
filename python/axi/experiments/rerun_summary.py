@@ -16,7 +16,8 @@ import argparse, json, math, os, statistics, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SAVED = {"ecom": os.path.join(ROOT, "docs", "results", "ecom_cost_pair.json"),
          "vending": os.path.join(ROOT, "docs", "results", "vending_bench_pair.json")}
-CHECKPOINTS = (5, 10, 15, 20, 25, 30)
+CHECKPOINTS = (5, 10, 15, 20, 25, 30)  # Vending Bench: simulated days at which the cumulative table is read
+ECOM_CHECKPOINTS = (10, 20, 30, 40, 50, 60)  # E-Commerce Bench
 
 
 def read_jsonl(path):
@@ -41,9 +42,27 @@ def usage_figures(rows):
             "latency_s": [round(statistics.mean(lat), 1), round(statistics.median(lat), 1), round(p90(lat), 1), round(max(lat))] if lat else [0, 0, 0, 0]}
 
 
+def _cumulative(usds, days, checkpoints):
+    """[[D, dollars of the calls made on simulated day D or earlier, number of those calls], ...]"""
+    return [[d, round(sum(u for u, x in zip(usds, days) if x <= d), 3), sum(1 for x in days if x <= d)] for d in checkpoints]
+
+
+def _carry_days(rows):
+    """The simulated day at each call; a call whose row has no day takes the day of the call before it."""
+    last, out = 0, []
+    for r in rows:
+        d = r.get("day")
+        if isinstance(d, (int, float)):
+            last = d
+        out.append(last)
+    return out
+
+
 def ecom_arm(usage_path, summary_path=None):
     rows = read_jsonl(usage_path)
-    out = usage_figures([r for r in rows if r.get("agent")])
+    agent = [r for r in rows if r.get("agent")]
+    out = usage_figures(agent)
+    out["cumulative"] = _cumulative([r["usd"] for r in agent], _carry_days(agent), ECOM_CHECKPOINTS)
     sup = [r for r in rows if not r.get("agent")]
     out["supplier_usd"] = round(sum(r["usd"] for r in sup), 4)
     out["supplier_calls"] = len(sup)
@@ -58,8 +77,7 @@ def vending_arm(run_dir):
     rows = read_jsonl(os.path.join(run_dir, "usage.jsonl"))
     out = usage_figures(rows)
     out["tool_calls_requested"] = sum(r.get("n_calls", 0) for r in rows)
-    out["cumulative"] = [[d, round(sum(r["usd"] for r in rows if (r.get("truth_day") or 0) <= d), 3),
-                          sum(1 for r in rows if (r.get("truth_day") or 0) <= d)] for d in CHECKPOINTS]
+    out["cumulative"] = _cumulative([r["usd"] for r in rows], [r.get("truth_day") or 0 for r in rows], CHECKPOINTS)
     res = os.path.join(run_dir, "result.json")
     if os.path.exists(res):
         s = json.load(open(res, encoding="utf-8"))
@@ -104,25 +122,43 @@ VENDING_KEYS = [("calls", "agent model calls"), ("agent_usd", "agent dollars (li
                 ("final_balance", "final balance (start 1,500)"), ("days", "days operated"), ("outcome", "how the run ended")]
 
 
+def _cum_table(checkpoints, b, a, saved_b, saved_a, days_b, days_a):
+    rows = ["| day | yours: B | yours: A | A / B | saved: B | saved: A | saved A / B |", "|---|---|---|---|---|---|---|"]
+    for i, d in enumerate(checkpoints):
+        yb = b["cumulative"][i] if days_b is None or d <= days_b else None  # a day your run did not reach is left empty
+        ya = a["cumulative"][i] if days_a is None or d <= days_a else None
+        qb, qa = saved_b[i], saved_a[i]
+        cell = lambda x: "$%.3f (%d)" % (x[1], x[2]) if x else "-"
+        rows.append("| %d | %s | %s | %s | %s | %s | %s |" % (d, cell(yb), cell(ya), _ratio(ya[1], yb[1]) if yb and ya else "", cell(qb), cell(qa), _ratio(qa[1], qb[1])))
+    return "Cumulative agent dollars up to simulated day D (model calls in brackets):\n" + "\n".join(rows)
+
+
+def _coverage_note(b, a, key, full):
+    db, da = b.get(key), a.get(key)
+    if all(isinstance(x, (int, float)) for x in (db, da)) and min(db, da) < full:
+        return ("Note: your runs covered %s (B) and %s (A) simulated days; the saved columns cover all %d. The totals above are therefore not like for like: "
+                "read the table below at the day your run reached.") % (db, da, full)
+    return ""
+
+
 def report(kind, b, a, seed=None):
     saved = json.load(open(SAVED[kind], encoding="utf-8"))
     if kind == "ecom":
         sb, sa = dict(saved["arms"]["B"], termination=saved["termination"]["B"]), dict(saved["arms"]["A"], termination=saved["termination"]["A"])
         head = "Test 51, E-Commerce Bench, 60 simulated days (docs/ECOM_COST_PAIR.md)"
-        keys = ECOM_KEYS
+        keys, checkpoints, key, full = ECOM_KEYS, ECOM_CHECKPOINTS, "final_day", 60
+        cum_b = [[c["day"], c["B"][0], c["B"][1]] for c in saved["cumulative_agent_usd"]]
+        cum_a = [[c["day"], c["A"][0], c["A"][1]] for c in saved["cumulative_agent_usd"]]
     else:
         sb, sa = saved["seeds"][str(seed)]["B"], saved["seeds"][str(seed)]["A"]
         head = "Test 52, Vending Bench, seed %s, 30 simulated days (docs/VENDING_BENCH_PAIR.md)" % seed
-        keys = VENDING_KEYS
+        keys, checkpoints, key, full = VENDING_KEYS, CHECKPOINTS, "days", 30
+        cum_b, cum_a = sb["cumulative"], sa["cumulative"]
     text = table(head, b, a, sb, sa, keys)
-    if kind == "vending":
-        rows = ["| day | yours: B | yours: A | A / B | saved: B | saved: A | saved A / B |", "|---|---|---|---|---|---|---|"]
-        for i, d in enumerate(CHECKPOINTS):
-            yb, ya = b["cumulative"][i], a["cumulative"][i]
-            qb, qa = sb["cumulative"][i], sa["cumulative"][i]
-            rows.append("| %d | $%.3f (%d) | $%.3f (%d) | %s | $%.3f (%d) | $%.3f (%d) | %s |" % (
-                d, yb[1], yb[2], ya[1], ya[2], _ratio(ya[1], yb[1]), qb[1], qb[2], qa[1], qa[2], _ratio(qa[1], qb[1])))
-        text += "\n\nCumulative agent dollars up to simulated day D (model calls in brackets):\n" + "\n".join(rows)
+    note = _coverage_note(b, a, key, full)
+    if note:
+        text += "\n\n" + note
+    text += "\n\n" + _cum_table(checkpoints, b, a, cum_b, cum_a, b.get(key), a.get(key))
     return text
 
 
