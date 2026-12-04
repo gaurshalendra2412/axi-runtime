@@ -1,0 +1,227 @@
+{
+ "test": 51,
+ "benchmark": {
+  "name": "QwenLM/E-CommerceBench",
+  "commit": "b84678071c424fc94713b0a9e1ae86c519bd74c7",
+  "seed": 20260122,
+  "simulated_days": 60
+ },
+ "model": "gemini-3.8-flash",
+ "reasoning_effort": "low",
+ "list_prices_per_million": {
+  "input": 0.75,
+  "cached_input": 0.075,
+  "output": 3.75
+ },
+ "runner": {
+  "file": "python/axi/experiments/axi_ecom_arm.py",
+  "bytes": 15924,
+  "sha256": "061839dcb4d755cec9bc3b2759ee09f5ccdc30299ab3a8e15b437d63264c421f"
+ },
+ "plan_sha256_as_written": "74e3e7031c11a70a2b68561520f25533df5acd10b41666768caca795498f7ecf",
+ "termination": {
+  "B": "env_completed",
+  "A": "env_completed"
+ },
+ "arms": {
+  "B": {
+   "calls": 311,
+   "agent_usd": 2.0469,
+   "supplier_usd": 0.2387,
+   "supplier_calls": 36,
+   "prompt_tokens": 19392451,
+   "prompt_per_call": 62355,
+   "max_prompt": 102548,
+   "cached_share": 0.957,
+   "output_tokens": 9294,
+   "tool_results": 322,
+   "latency_s": [
+    3.7,
+    2.7,
+    6.6,
+    36
+   ],
+   "wall_s": 1538,
+   "final_balance": 116545.79,
+   "score": 1.1654579,
+   "tool_errors": 0
+  },
+  "A": {
+   "calls": 242,
+   "agent_usd": 1.396,
+   "supplier_usd": 0.4638,
+   "supplier_calls": 36,
+   "prompt_tokens": 3536752,
+   "prompt_per_call": 14615,
+   "max_prompt": 43343,
+   "cached_share": 0.554,
+   "output_tokens": 17550,
+   "tool_results": 528,
+   "latency_s": [
+    7.0,
+    2.8,
+    8.1,
+    603
+   ],
+   "wall_s": 2304,
+   "final_balance": 118329.33,
+   "score": 1.1832933,
+   "tool_errors": 1
+  }
+ },
+ "quarters": [
+  {
+   "days": "0-14",
+   "B": {
+    "calls": 90,
+    "mean_prompt": 81847,
+    "cached": 0.96,
+    "usd_per_call": 0.0083
+   },
+   "A": {
+    "calls": 79,
+    "mean_prompt": 15671,
+    "cached": 0.44,
+    "usd_per_call": 0.0074
+   }
+  },
+  {
+   "days": "15-29",
+   "B": {
+    "calls": 79,
+    "mean_prompt": 51262,
+    "cached": 0.95,
+    "usd_per_call": 0.0057
+   },
+   "A": {
+    "calls": 60,
+    "mean_prompt": 14163,
+    "cached": 0.6,
+    "usd_per_call": 0.0051
+   }
+  },
+  {
+   "days": "30-44",
+   "B": {
+    "calls": 77,
+    "mean_prompt": 63860,
+    "cached": 0.96,
+    "usd_per_call": 0.0064
+   },
+   "A": {
+    "calls": 56,
+    "mean_prompt": 14173,
+    "cached": 0.6,
+    "usd_per_call": 0.0052
+   }
+  },
+  {
+   "days": "45-60",
+   "B": {
+    "calls": 65,
+    "mean_prompt": 47064,
+    "cached": 0.94,
+    "usd_per_call": 0.0054
+   },
+   "A": {
+    "calls": 47,
+    "mean_prompt": 13941,
+    "cached": 0.66,
+    "usd_per_call": 0.0045
+   }
+  }
+ ],
+ "cumulative_agent_usd": [
+  {
+   "day": 10,
+   "B": [
+    0.553,
+    68
+   ],
+   "A": [
+    0.5,
+    62
+   ]
+  },
+  {
+   "day": 20,
+   "B": [
+    0.96,
+    122
+   ],
+   "A": [
+    0.741,
+    110
+   ]
+  },
+  {
+   "day": 30,
+   "B": [
+    1.224,
+    173
+   ],
+   "A": [
+    0.914,
+    143
+   ]
+  },
+  {
+   "day": 40,
+   "B": [
+    1.562,
+    227
+   ],
+   "A": [
+    1.09,
+    177
+   ]
+  },
+  {
+   "day": 50,
+   "B": [
+    1.864,
+    276
+   ],
+   "A": [
+    1.269,
+    213
+   ]
+  },
+  {
+   "day": 60,
+   "B": [
+    2.047,
+    311
+   ],
+   "A": [
+    1.396,
+    242
+   ]
+  }
+ ],
+ "dry_runs_10_days_agent_usd": {
+  "B": 0.2387,
+  "A_v1": 1.0916,
+  "A_v2": 0.5254,
+  "A_v3": 0.2696
+ },
+ "logs": {
+  "note": "per-call rows stay in the notebook session; hashes recorded",
+  "B_usage_jsonl": {
+   "bytes": 107047,
+   "sha256_prefix": "1b4f3cc97038bee9"
+  },
+  "A_usage_jsonl": {
+   "bytes": 85033,
+   "sha256_prefix": "48932be07362bd7f"
+  },
+  "per_call_csv": {
+   "bytes": 24720,
+   "sha256": "23e625e898edeb780a7f9bd80271d1ff73a9a429a175398d65efd80b13c14293"
+  }
+ },
+ "spend_registered_runs_usd": {
+  "B": 2.29,
+  "A": 1.86
+ }
+}
