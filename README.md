@@ -6,6 +6,8 @@
 
 <p align="center">AXI is a layer on the host side, between a model and the state it edits. The model is unchanged.<br>It is for the company that runs the model, not for end users, and it fits any LLM application that holds state: agents, chat, workflows, short jobs and long ones, from the first step.<br>Architecture by <b>Rajnish Choubey</b>; tests built and run by Shalendra Gaur.<br>White paper: <a href="https://doi.org/10.5281/zenodo.23958737">AXI: The Cure for the Cost Crisis in AI</a> (Zenodo, 4 November 2026)</p>
 
+<p align="center">The gate in one line: the model supplies the proposal, the host supplies the circuit, and a change goes through only when both are live. (The AND-gate picture is after Rajnish Choubey's note <i>Logic AND Myth</i>.)</p>
+
 <p align="center">For companies that run models, one page with drift, cost, compute, latency, speed and efficiency, each with its measured number: <a href="docs/AXI_COMPANY_BRIEF.md">AXI for companies that run models</a></p>
 
 <p align="center">Newest write-up: <a href="docs/ARTICLES.md">169x more sessions in a chip's memory, 256 on one L4, every step exact</a>, with all the articles and forum posts on one page</p>
