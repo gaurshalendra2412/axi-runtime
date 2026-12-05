@@ -8,7 +8,7 @@
 
 <p align="center">For companies that run models, one page with drift, cost, compute, latency, speed and efficiency, each with its measured number: <a href="docs/AXI_COMPANY_BRIEF.md">AXI for companies that run models</a></p>
 
-<p align="center">Newest write-up: <a href="docs/ARTICLES.md">169x more sessions in a chip's memory, 256 on one L4, every step exact</a>, with all the articles and forum posts on one page</p>
+<p align="center">Newest write-up: <a href="docs/EXACT_PART_KV_CACHE.md">The exact part can't live in the KV cache: AXI's held state, measured on a bill and on a chip</a>, with all the articles and forum posts on <a href="docs/ARTICLES.md">one page</a></p>
 
 <p align="center"><b>Companies that run models:</b> to run AXI on a workload of yours and see the same measurements, write to <b>gaur.shalendra2412@gmail.com</b> (Shalendra Gaur).</p>
 
