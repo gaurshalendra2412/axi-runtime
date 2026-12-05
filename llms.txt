@@ -59,6 +59,12 @@ One NVIDIA L4 on Colab, vLLM 0.31.0, greedy decoding, no retry, unless a page sa
 
 Host-side layer by Rajnish Choubey; the model is unchanged; each article scopes its claims to the state the host holds and links back to the test pages above. Also on Hashnode (https://axi-runtime.hashnode.dev) and WordPress.com (https://axiruntimetests.wordpress.com).
 
+- [The exact part can't live in the KV cache: AXI's held state, measured on a bill and on a chip](https://dev.to/shalendra_gaur_ecd0567a49/the-exact-part-cant-live-in-the-kv-cache-axis-held-state-measured-on-a-bill-and-on-a-chip-2mo8)
+- [Deleting a node is not deleting a child: one request, 46 slips, and the graph that explains it](https://dev.to/shalendra_gaur_ecd0567a49/deleting-a-node-is-not-deleting-a-child-one-request-46-slips-and-the-graph-that-explains-it-2c97)
+- [Neither half alone: a measured AND gate between a model and its state](https://dev.to/shalendra_gaur_ecd0567a49/neither-half-alone-a-measured-and-gate-between-a-model-and-its-state-1i81)
+- [AXI on Qwen's E-Commerce Bench and Prosus Vending Bench: 5.5x fewer prompt tokens and a lower bill on both](https://dev.to/shalendra_gaur_ecd0567a49/axi-on-qwens-e-commerce-bench-and-prosus-vending-bench-55x-fewer-prompt-tokens-and-a-lower-bill-2ahj)
+- [When the agent got worse as its context grew: two ways to take the exact part out of the model](https://dev.to/shalendra_gaur_ecd0567a49/when-the-agent-got-worse-as-its-context-grew-two-ways-to-take-the-exact-part-out-of-the-model-3hl)
+- [When a tool call outlasts the cache: what a held-state prompt does to the bill](https://dev.to/shalendra_gaur_ecd0567a49/when-a-tool-call-outlasts-the-cache-what-a-held-state-prompt-does-to-the-bill-39hl)
 - [AXI by Rajnish Choubey: a host-side layer that keeps LLM-edited state exact. Questions, answers and measured evidence](https://dev.to/shalendra_gaur_ecd0567a49/axi-by-rajnish-choubey-a-host-side-layer-that-keeps-llm-edited-state-exact-questions-answers-and-13cp)
 - [AI agent drift: what it is, how to measure it, and how AXI held 4,000 of 4,000 steps exact](https://dev.to/shalendra_gaur_ecd0567a49/ai-agent-drift-what-it-is-how-to-measure-it-and-the-host-side-fix-that-held-4000-of-4000-steps-4kg4)
 - [LLM agent token cost: a kept chat grows with the square of the steps, AXI's held state stays flat (prompt caching counted)](https://dev.to/shalendra_gaur_ecd0567a49/llm-agent-token-cost-why-a-kept-chat-grows-with-the-square-of-the-steps-and-the-measured-fix-1021)
