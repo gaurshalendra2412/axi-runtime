@@ -224,6 +224,13 @@ git clone https://github.com/gaurshalendra2412/axi-runtime
 cd axi-runtime
 ```
 
+**Use it in your own code** (standard library only: no PyTorch, no GPU; the whole thing is [`python/axi/easy.py`](python/axi/easy.py), and the three steps are in [`docs/FIVE_MINUTES.md`](docs/FIVE_MINUTES.md)):
+
+```bash
+pip install git+https://github.com/gaurshalendra2412/axi-runtime
+python3 -c "from axi.easy import AxiState"
+```
+
 **Check the headline numbers in a few seconds** (no key, no model, no GPU: it replays the saved replies of the 4,000-request run with this repository's own code and prints 4,000 of 4,000, 3,954 of 4,000, 85 of 400 and the 4.5 times above):
 
 ```bash
