@@ -4,13 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "axi-runtime"
-version = "1.0.0"
+version = "0.1.0"
 description = "AXI: a host-side layer that holds the exact state outside the model's chat. Architecture by Rajnish Choubey; tests by Shalendra Gaur."
+readme = "README.md"
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/gaurshalendra2412/axi-runtime"
 
 [project.optional-dependencies]
 torch = ["torch>=2.0.0"]
 
+[project.scripts]
+axi-demo = "axi.demo:main"
+
 [tool.setuptools.packages.find]
 where = ["python"]
 include = ["axi*"]
+
+[tool.setuptools.package-data]
+axi = ["data/*.json"]

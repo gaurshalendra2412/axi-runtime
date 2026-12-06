@@ -1,8 +1,10 @@
-"""Checks python/axi_easy_demo.py: the replay of the saved real run reproduces the true list at every step with no rules; the savings table prices the Test 23 job from its measured numbers
-(the AXI line is the $0.0014 a step of docs/PRICE_CHECK.md); the live path prints real prompt sizes and compares with the true list (here with the saved replies standing in for a model). No key, no network."""
-import io, json, os, sys, contextlib
+"""Checks python/axi/demo.py (the `axi-demo` command; python/axi_easy_demo.py is a thin wrapper of it): the replay of the saved real run reproduces the true list at every step with no rules;
+the savings table prices the Test 23 job from its measured numbers (the AXI line is the $0.0014 a step of docs/PRICE_CHECK.md); the live path prints real prompt sizes and compares with the
+true list (here with the saved replies standing in for a model); the saved run packaged inside axi/data is byte-identical to docs/results. No key, no network."""
+import hashlib, io, json, os, sys, contextlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, ".."))
-import axi_easy_demo as D
+import axi.demo as D
+import axi_easy_demo as OLD
 from axi.easy import AxiState
 
 
@@ -35,3 +37,20 @@ def test_live_path_prints_and_compares():
 
 def test_live_needs_provider_and_key():
     r, out = run(D.main, ["--live"]); assert r == 2 and "--provider" in out
+
+
+def test_packaged_saved_run_is_the_repository_file():
+    repo_copy = os.path.join(HERE, "..", "..", "docs", "results", "axi_gemini_fuzzy_seed20261122_default.json")
+    sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+    assert os.path.exists(D.SAVED) and sha(D.SAVED) == sha(repo_copy)
+    assert sha(D.SAVED) == "fd104d4be5103d4dbb49a225ce5975194b4551c48f6be83c285b35ce83ec00e8"     # the hash tests/test_billing_check.py also pins
+
+
+def test_old_entry_point_still_works():
+    assert OLD.main is D.main and OLD.replay is D.replay and OLD.SAVED == D.SAVED
+    r, out = run(OLD.main, ["--savings"]); assert r == 0 and "SAVINGS" in out
+
+
+if __name__ == "__main__":
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn): fn(); print("ok", name)
