@@ -24,6 +24,8 @@ print(desk.usage())                                             # steps, calls, 
 desk.save("desk.json")                                          # a few kilobytes; AxiState.load("desk.json", chat) picks up after a restart
 ```
 
+Say in `about` what the facts are called (for example "each item has an owner, a day, an amount and a status"), so the model uses the same names at every step; with nothing said it chooses its own names, and a list that other code reads by name needs them fixed.
+
 You need **no rules** to start. With no `fields`, the check is the structural one: an item must be on the list to be changed or deleted and must not be on it to be added; a reply must be one JSON object of the allowed shape. A reply that fails is asked again with the reason (up to `max_reasks`, default 2); one that still fails changes nothing. Every commit is all or nothing.
 
 ## Step 3: add rules only where you have them (optional)
