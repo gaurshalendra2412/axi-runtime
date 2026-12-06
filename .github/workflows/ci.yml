@@ -43,3 +43,33 @@ jobs:
 
       - name: Run Pipeline Slice Test
         run: python python/tests/test_end_to_end_pipeline.py
+
+  developer-path:
+    name: Developer path (no torch)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the package without torch
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+          python -c "import importlib.util, sys; sys.exit(1 if importlib.util.find_spec('torch') else 0)"
+
+      - name: The axi-demo command replays the saved run (from outside the repository)
+        run: |
+          cd "$RUNNER_TEMP"
+          axi-demo | tee demo.out
+          grep -q "400 of 400 steps" demo.out
+          grep -q "39 of 39 questions" demo.out
+
+      - name: Easy and demo tests
+        run: |
+          python python/tests/test_easy.py
+          python python/tests/test_axi_easy_demo.py
