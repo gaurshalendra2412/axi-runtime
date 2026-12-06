@@ -228,6 +228,7 @@ cd axi-runtime
 
 ```bash
 pip install git+https://github.com/gaurshalendra2412/axi-runtime
+axi-demo                                    # replays 400 real steps: the held list is the true list at every one (no key, about 2 seconds)
 python3 -c "from axi.easy import AxiState"
 ```
 
