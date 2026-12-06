@@ -3,11 +3,13 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "axi"
+name = "axi-runtime"
 version = "1.0.0"
-dependencies = [
-    "torch>=2.0.0",
-]
+description = "AXI: a host-side layer that holds the exact state outside the model's chat. Architecture by Rajnish Choubey; tests by Shalendra Gaur."
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=2.0.0"]
 
 [tool.setuptools.packages.find]
 where = ["python"]

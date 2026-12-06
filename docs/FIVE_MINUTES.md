@@ -4,14 +4,20 @@
 
 Your application holds a state: bookings, tickets, an inventory, orders, a plan, a config. Today the model usually "holds" it for you, inside a chat that is sent again at every step, so the prompt grows with every step and a wrong change sits in the chat until something overwrites it. AXI moves the state to the host. The host shows the model the exact state and **one** message, the model proposes **one** change in a small strict format, a deterministic check admits or refuses it, and the next prompt is rebuilt from the held state. Nothing is kept in a chat.
 
-## Step 1: copy one file (about 30 seconds)
+## Step 1: install, or copy one file (about 30 seconds)
 
-[`python/axi/easy.py`](../python/axi/easy.py) is the whole thing: standard library only, no GPU, no other file of this repository, no `torch`. Put it next to your code.
+```
+pip install git+https://github.com/gaurshalendra2412/axi-runtime
+```
+
+This installs `axi-runtime` (the Python package is imported as `axi`) with the standard library only: no `torch`, no GPU. Then `from axi.easy import AxiState`. (The tensor-level modules of this repository ask for the extra: `pip install "axi-runtime[torch] @ git+https://github.com/gaurshalendra2412/axi-runtime"`.)
+
+Or copy the file: [`python/axi/easy.py`](../python/axi/easy.py) is the whole thing: standard library only, no GPU, no other file of this repository, no `torch`. Put it next to your code and write `from easy import AxiState`.
 
 ## Step 2: wrap the call you already make (about 2 minutes)
 
 ```python
-from easy import AxiState, openai_chat          # or anthropic_chat, gemini_chat, http_chat (vLLM, SGLang, Ollama, LM Studio)
+from axi.easy import AxiState, openai_chat      # (with the copied file: from easy import ...)  or anthropic_chat, gemini_chat, http_chat (vLLM, SGLang, Ollama, LM Studio)
 
 desk = AxiState(openai_chat(client, "your-model"), about="the bookings of a small events desk")
 
