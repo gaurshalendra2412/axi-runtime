@@ -19,6 +19,9 @@ sys.path.insert(0, HERE)
 from axi.easy import AxiState, anthropic_chat, gemini_chat, openai_chat   # noqa: E402
 
 SAVED = os.path.join(HERE, "..", "docs", "results", "axi_gemini_fuzzy_seed20261122_default.json")
+# the live path names the facts, as the Test 23 prompt did: with nothing said the model chooses its own names, and the comparison below reads them by name
+EVENTS_ABOUT = ("the bookings of a small events desk. Each item has up to four facts, named exactly owner (a first name), day (a weekday), amount (a number of 100 to 990, digits only) "
+                "and status (pending, confirmed, on hold or waiting on payment)")
 
 
 def _clean(s):
@@ -111,7 +114,7 @@ def main(argv=None):
         else:
             import anthropic
             chat = anthropic_chat(anthropic.Anthropic(api_key=key), a.model)
-        live(AxiState(chat, about="the bookings of a small events desk"), a.live_steps); return 0
+        live(AxiState(chat, about=EVENTS_ABOUT), a.live_steps); return 0
     return 0 if replay() else 1
 
 
