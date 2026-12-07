@@ -1,0 +1,63 @@
+name: Release to PyPI
+
+# Publishes to PyPI with PyPI's trusted publishing: GitHub proves to PyPI which repository and
+# workflow is asking, so there is no token to create, copy or leak. Run it from the Actions tab
+# ("Run workflow") or publish a GitHub release. The PyPI side is set once under
+# Account settings > Publishing (owner gaurshalendra2412, repository axi-runtime,
+# workflow release.yml, environment pypi).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and check the package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build the sdist and the wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+
+      - name: The built wheel installs without torch and axi-demo runs from outside the repository
+        run: |
+          python -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/v/bin/axi-demo" | tee demo.out
+          grep -q "400 of 400 steps" demo.out
+          grep -q "39 of 39 questions" demo.out
+
+      - name: Keep the files that were built
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Get the files that were built and checked
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
