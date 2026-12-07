@@ -14,6 +14,7 @@ Repository = "https://github.com/gaurshalendra2412/axi-runtime"
 
 [project.optional-dependencies]
 torch = ["torch>=2.0.0"]
+langgraph = ["langgraph>=1.0"]
 
 [project.scripts]
 axi-demo = "axi.demo:main"
