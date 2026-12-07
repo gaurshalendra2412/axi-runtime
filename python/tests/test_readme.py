@@ -227,8 +227,8 @@ def test_every_picture_the_front_page_shows_is_in_the_repository_and_each_has_a_
     assert t.count("<picture>") == 3 and t.count("prefers-color-scheme: dark") == 3
     alts = re.findall(r'<img alt="([^"]+)" src="docs/img/(?!axi-demo)', t)
     assert len(alts) == 3 and all(len(a_) > 80 for a_ in alts)
-    g = re.search(r'<img alt="([^"]+)" src="docs/img/axi-demo\.gif"', t)                                                   # the terminal recording of axi-demo, at the very top of the page (docs/img/axi-demo.txt is its text)
-    assert g and t.index("docs/img/axi-demo.gif") < t.index("docs/img/headline-numbers") and t.index("docs/img/axi-demo.gif") < t.index("The model was right 98%")
+    g = re.search(r'<img alt="([^"]+)" src="docs/img/axi-demo\.gif"', t)                                                   # the terminal recording of axi-demo, right under the bold headline and its footnote (docs/img/axi-demo.txt is its text)
+    assert g and t.index("The model was right 98%") < t.index("docs/img/axi-demo.gif") < t.index("AXI is a layer on the host side") and t.index("docs/img/axi-demo.gif") < t.index("docs/img/headline-numbers")
     txt = read("docs/img/axi-demo.txt")
     for fig in ("400 of 400 steps", "39 of 39 questions", "972", "1,337", "25,447", "174,136", "1,177", "99,809"): assert fig in g.group(1) and fig in txt, fig
     assert "4,000 of 4,000 steps" in alts[0] and "zero items off the right state on every step" in alts[1] and "315 of 400 steps" in alts[1] and "0.0012 dollars" in alts[2] and "4.5 times as much" in alts[2] and "4.9 times as much" in alts[2]
