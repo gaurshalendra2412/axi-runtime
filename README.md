@@ -1,5 +1,11 @@
 <h1 align="center">AXI Runtime</h1>
 
+<p align="center">
+<img alt="Terminal recording of the axi-demo command, about 20 seconds. It replays 400 real steps of Gemini 3.8 Flash. At steps 100, 200, 300 and 400 the held list is the true list (100 of 100 up to 400 of 400), and the prompt is 972 to 1,337 tokens a step with AXI against 25,447 to 174,136 with the chat kept. It ends with the held list exactly the true list on 400 of 400 steps, 39 of 39 questions answered right, no model called, and a mean prompt of 1,177 tokens a step with AXI against 99,809 with the chat kept." src="docs/img/axi-demo.gif" width="880">
+</p>
+
+<p align="center"><sub>The real output of <code>axi-demo</code> (<code>pip install axi-runtime</code>, then <code>axi-demo</code>): 400 saved replies of a real model, no key, no model called. The pauses are the recording's. <a href="docs/img/axi-demo.txt">The same output as text</a></sub></p>
+
 <p align="center"><b>The model was right 98% of the time. Applied as written, only 21% of its steps ended with the right state.<br>With AXI between the model and the state: every one of them.</b></p>
 
 <p align="center"><sub>First 400 requests of the same stream, three ways of keeping the state. The whole run was 4,000 requests.</sub></p>

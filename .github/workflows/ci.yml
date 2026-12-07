@@ -73,3 +73,4 @@ jobs:
         run: |
           python python/tests/test_easy.py
           python python/tests/test_axi_easy_demo.py
+          python python/tests/test_demo_gif.py

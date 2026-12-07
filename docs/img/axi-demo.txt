@@ -1,0 +1,11 @@
+1. REPLAY of the real run (Gemini 3.8 Flash, 400 turns of plain sentences with chatter; every reply is the model's own, saved). No rules were given to the loop.
+
+       steps  held list = true list    prompt tokens/step, AXI   prompt tokens/step, kept chat
+         100              100 of 100                        972                          25,447
+         200              200 of 200                      1,085                          75,093
+         300              300 of 300                      1,311                         124,556
+         400              400 of 400                      1,337                         174,136
+
+   held list exactly the true list on 400 of 400 steps; 39 of 39 questions answered right (0.0 s, no model called)
+   mean prompt: 1,177 tokens a step with AXI against 99,809 with the chat kept (85 times), from the saved token counts of the real calls
+   source: docs/GEMINI_FUZZY_TEST.md (Test 23). The list is held by the host; the chat is not kept.
