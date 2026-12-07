@@ -25,6 +25,7 @@ What this file does not do: it holds a list of items. Other shapes of state (a g
 modules and in docs/STATE_KINDS_TEST.md. The adapters follow the public call shapes of the OpenAI, Anthropic and Google clients and are exercised in
 tests/test_easy.py with stand-in clients; `http_chat` is exercised against a stand-in server.
 """
+import hashlib
 import json
 import os
 import threading
@@ -33,6 +34,10 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 Chat = Callable[[List[dict]], str]            # messages -> the model's reply text
+
+
+class SavedStateError(ValueError):
+    """A saved list was refused: its checksum line does not match, or the file does not hold a list."""
 
 
 # ---------------------------------------------------------------- values: what a fact may be
@@ -299,15 +304,31 @@ class AxiState:
 
     def to_json(self) -> str: return json.dumps(self._state, ensure_ascii=False)
 
+    def file_text(self) -> str:
+        """What `save` writes: one line with the SHA-256 of the list (64 hex digits), then the list as JSON. A file that was changed or cut after it was written does not match its line."""
+        body = self.to_json()
+        return hashlib.sha256(body.encode("utf-8")).hexdigest() + "\n" + body
+
     def save(self, path: str) -> None:
         """Keep the list (a few kilobytes) so that a restart picks up where it was. Written whole, then moved into place."""
         tmp = path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f: f.write(self.to_json())
+        with open(tmp, "w", encoding="utf-8", newline="") as f: f.write(self.file_text())
         os.replace(tmp, path)
 
     @classmethod
     def load(cls, path: str, chat: Chat, **kw) -> "AxiState":
-        with open(path, encoding="utf-8") as f: return cls(chat, json.load(f), **kw)
+        """Pick the list up again. A file whose checksum line does not match its list is refused with SavedStateError (nothing is guessed). A file written before the
+        checksum existed (it starts with the JSON itself) loads as it always did; the next `save` gives it a checksum line."""
+        with open(path, "rb") as f: raw = f.read()
+        head, sep, body = raw.partition(b"\n")
+        if sep and len(head) == 64 and all(c in b"0123456789abcdef" for c in head):
+            if hashlib.sha256(body).hexdigest().encode("ascii") != head:
+                raise SavedStateError(f"{path}: the list does not match its checksum line, so the file was changed or cut after it was written; it was not loaded")
+            raw = body
+        try: state = json.loads(raw.decode("utf-8"))
+        except ValueError as e: raise SavedStateError(f"{path}: the file does not hold a saved list ({type(e).__name__})") from e
+        if not isinstance(state, dict): raise SavedStateError(f"{path}: the file does not hold a saved list")
+        return cls(chat, state, **kw)
 
 
 # ---------------------------------------------------------------- adapters: the chat call of the client you already use
