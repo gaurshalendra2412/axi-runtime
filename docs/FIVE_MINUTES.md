@@ -7,10 +7,10 @@ Your application holds a state: bookings, tickets, an inventory, orders, a plan,
 ## Step 1: install, or copy one file (about 30 seconds)
 
 ```
-pip install git+https://github.com/gaurshalendra2412/axi-runtime
+pip install axi-runtime
 ```
 
-This installs `axi-runtime` (the Python package is imported as `axi`) with the standard library only: no `torch`, no GPU. Then, before writing any code, run `axi-demo`: it replays 400 real steps and prints that the held list is the true list at every one (no key, no model, about 2 seconds). Then `from axi.easy import AxiState`. (The tensor-level modules of this repository ask for the extra: `pip install "axi-runtime[torch] @ git+https://github.com/gaurshalendra2412/axi-runtime"`.)
+This installs `axi-runtime` (the Python package is imported as `axi`) with the standard library only: no `torch`, no GPU. Then, before writing any code, run `axi-demo`: it replays 400 real steps and prints that the held list is the true list at every one (no key, no model, about 2 seconds). Then `from axi.easy import AxiState`. (The tensor-level modules of this repository ask for the extra: `pip install "axi-runtime[torch]"`.)
 
 Or copy the file: [`python/axi/easy.py`](../python/axi/easy.py) is the whole thing: standard library only, no GPU, no other file of this repository, no `torch`. Put it next to your code and write `from easy import AxiState`.
 
