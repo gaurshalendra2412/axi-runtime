@@ -55,6 +55,10 @@ One NVIDIA L4 on Colab, vLLM 0.31.0, greedy decoding, no retry, unless a page sa
 
 - [Sidecar](https://github.com/gaurshalendra2412/axi-runtime/blob/main/docs/SIDECAR.md): a small standard-library HTTP program that puts the host loop (architecture by Rajnish Choubey) in front of any OpenAI-compatible server such as vLLM or SGLang; the model and the engine are unchanged. Ten automated tests, including a 200-step run through the sidecar.
 
+## The book
+
+- [The Box Is Not the Thing: Host-Held State for Unchanged AI Models](https://dev.to/shalendra_gaur_ecd0567a49/the-cut-and-the-ledger-a-continuum-cut-into-boxes-and-the-host-held-state-that-stays-exact-axi-5ga5): an essay of about 8,000 words on Rajnish Choubey's philosophy and AXI: the exact state held on the host, short prompts, the model unchanged. Also on [Hashnode](https://axi-runtime.hashnode.dev/the-cut-and-the-ledger-a-continuum-cut-into-boxes-and-the-host-held-state-that-stays-exact-axi), [WordPress.com](https://axiruntimetests.wordpress.com/2026/12/06/the-cut-and-the-ledger-a-continuum-cut-into-boxes-and-the-host-held-state-that-stays-exact-axi/) and [Medium](https://medium.com/thecinderellaproject/the-box-is-not-the-thing-host-held-state-for-unchanged-ai-models-34de0a559c9c).
+
 ## Articles written for engineers (same results, in search wording)
 
 Host-side layer by Rajnish Choubey; the model is unchanged; each article scopes its claims to the state the host holds and links back to the test pages above. Also on Hashnode (https://axi-runtime.hashnode.dev) and WordPress.com (https://axiruntimetests.wordpress.com).
