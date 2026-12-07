@@ -1,0 +1,55 @@
+{
+ "ref_seconds": 0.12331338800004232,
+ "ref_exact": 400,
+ "ref_questions_right": [
+  39,
+  39
+ ],
+ "save_ms_mean": 0.16029360500141365,
+ "save_ms_max": 1.2807299999622046,
+ "bytes_min": 134,
+ "bytes_mean": 1503.3925,
+ "bytes_max": 2317,
+ "prompt_json_chars_mean": 2569.415,
+ "mean_prompt_tokens_saved_real": 1176.6725,
+ "between": {
+  "runs": 400,
+  "held_list_true_at_every_step": 400,
+  "same_final_as_uninterrupted": 400,
+  "same_state_every_step": 400,
+  "same_prompt_every_step_after_restart": 400,
+  "loaded_previous_commit": 0,
+  "seconds": 62.54551040199999
+ },
+ "load_ms_mean": 0.11426671000350552,
+ "load_ms_max": 1.3789639999686187,
+ "midwrite": {
+  "runs": 400,
+  "held_list_true_at_every_step": 400,
+  "same_final_as_uninterrupted": 400,
+  "same_state_every_step": 400,
+  "same_prompt_every_step_after_restart": 400,
+  "loaded_previous_commit": 400,
+  "seconds": 63.589775103999955
+ },
+ "final_file_bytes": 2259,
+ "damage_with_checksum_line": {
+  "truncated_half": "refused",
+  "empty": "refused",
+  "single_bit_flips": {
+   "refused": 3000
+  },
+  "flips": 3000
+ },
+ "old_form_file_bytes": 2194,
+ "damage_old_form_no_checksum": {
+  "truncated_half": "refused",
+  "empty": "refused",
+  "single_bit_flips": {
+   "refused": 1421,
+   "same": 84,
+   "silently_different": 1495
+  },
+  "flips": 3000
+ }
+}
