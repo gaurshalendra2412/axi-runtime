@@ -1,6 +1,6 @@
 # AXI in a LangGraph graph
 
-*AXI is a layer on the host side, for the company that runs the model. The model is unchanged. The architecture is Rajnish Choubey's; the tests are Shalendra Gaur's (with an AI assistant as a tool).*
+*AXI is a layer on the host side, for the company that runs the model; developers can use it in their own projects today, and this page is the LangGraph way. The model is unchanged. The architecture is Rajnish Choubey's; the tests are Shalendra Gaur's (with an AI assistant as a tool).*
 
 If your agent is a LangGraph graph, the held list can live in the graph's own state. [`python/axi/langgraph_adapter.py`](../python/axi/langgraph_adapter.py) is 82 lines (the docstring included) and puts the loop of [`easy.py`](../python/axi/easy.py) inside one node:
 
