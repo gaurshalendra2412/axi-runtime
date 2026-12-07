@@ -227,7 +227,7 @@ cd axi-runtime
 **Use it in your own code** (standard library only: no PyTorch, no GPU; the whole thing is [`python/axi/easy.py`](python/axi/easy.py), and the three steps are in [`docs/FIVE_MINUTES.md`](docs/FIVE_MINUTES.md)):
 
 ```bash
-pip install git+https://github.com/gaurshalendra2412/axi-runtime
+pip install axi-runtime
 axi-demo                                    # replays 400 real steps: the held list is the true list at every one (no key, about 2 seconds)
 python3 -c "from axi.easy import AxiState"
 ```
