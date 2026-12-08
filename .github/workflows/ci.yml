@@ -74,3 +74,10 @@ jobs:
           python python/tests/test_easy.py
           python python/tests/test_axi_easy_demo.py
           python python/tests/test_demo_gif.py
+
+      - name: The LangGraph adapter, in real LangGraph (no model called)
+        run: |
+          pip install "langgraph>=1.0"
+          python python/tests/test_langgraph_adapter.py | tee lg.out
+          grep -q "6 tests passed" lg.out
+          ! grep -q SKIP lg.out

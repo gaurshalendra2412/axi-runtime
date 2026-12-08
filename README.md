@@ -240,6 +240,8 @@ axi-demo                                    # replays 400 real steps: the held l
 python3 -c "from axi.easy import AxiState"
 ```
 
+**In a LangGraph graph** (82 lines, [`python/axi/langgraph_adapter.py`](python/axi/langgraph_adapter.py)): the held list is a channel of the graph state, so your checkpointer saves it and restores it with the thread, and the model reads one short prompt per step, never the graph's `messages`. Checked in real LangGraph with the 400 saved replies (400 of 400 steps exact, 39 of 39 questions right, a new graph carrying on from the saved state) and live through LangChain on 40 steps with a restart in the middle: [`docs/LANGGRAPH.md`](docs/LANGGRAPH.md).
+
 **Check the headline numbers in a few seconds** (no key, no model, no GPU: it replays the saved replies of the 4,000-request run with this repository's own code and prints 4,000 of 4,000, 3,954 of 4,000, 85 of 400 and the 4.5 times above):
 
 ```bash

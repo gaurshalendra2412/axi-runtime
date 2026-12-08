@@ -1,0 +1,20 @@
+{
+  "what": "AXI as a LangGraph node, live: 40 steps of the Test 23 stream through axi_graph(langchain_chat(ChatGoogleGenerativeAI(...)), kind='auto', about=EVENTS_ABOUT) with an InMemorySaver; at step 21 the graph is built again (same saver) and the job goes on from the saved state.",
+  "run": "Google Colab, 8 December 2026, Python 3.13, langgraph 1.2.25, langgraph-checkpoint 4.3.2, langchain-core 1.8.5, langchain-google-genai 4.5.4",
+  "model": "gemini-3.5-flash-lite (gemini-3.8-flash answered 503 UNAVAILABLE, high demand, when the run was made; calls were spaced 4.6 s apart for the free tier's 15 requests a minute, with no retry needed: 0 waits)",
+  "stream": "axi.experiments.gemini_fuzzy make_stream(SEED), the first 40 messages, 3 of them questions (steps 20, 30, 40)",
+  "result": {
+    "steps": 40,
+    "held_list_equal_to_true_list": 40,
+    "steps_accepted": 40,
+    "model_calls_per_step": 1,
+    "questions": 3,
+    "questions_answered_right": 3,
+    "graph_messages_at_end": 80,
+    "restart_at_step": 21,
+    "wall_seconds": 189
+  },
+  "prompt_tokens_by_step": [386, 387, 414, 439, 443, 450, 456, 450, 449, 473, 473, 479, 466, 463, 470, 476, 479, 483, 491, 495, 496, 506, 515, 515, 498, 497, 495, 501, 504, 502, 503, 522, 532, 529, 554, 559, 562, 541, 537, 541],
+  "prompt_tokens_summary": {"first": 386, "last": 541, "mean": 488, "max": 562},
+  "note": "The prompt is the system text, the exact list and ONE message. Its size follows the length of the list, not the number of steps taken: the graph's own messages list had 80 entries at the end and the model read none of them."
+}
