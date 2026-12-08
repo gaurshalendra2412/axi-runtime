@@ -222,11 +222,15 @@ def test_the_pictures_are_what_the_code_draws_from_the_saved_files_and_say_what_
 def test_every_picture_the_front_page_shows_is_in_the_repository_and_each_has_a_text_description():
     t = read("README.md")
     srcs = re.findall(r'(?:src|srcset)="(docs/img/[^"]+)"', t)
-    assert sorted(set(srcs)) == ["docs/img/cost-per-right-step-dark.svg", "docs/img/cost-per-right-step-light.svg", "docs/img/headline-distance-dark.svg", "docs/img/headline-distance-light.svg", "docs/img/headline-numbers-dark.svg", "docs/img/headline-numbers-light.svg"]
+    assert sorted(set(srcs)) == ["docs/img/axi-demo.gif", "docs/img/cost-per-right-step-dark.svg", "docs/img/cost-per-right-step-light.svg", "docs/img/headline-distance-dark.svg", "docs/img/headline-distance-light.svg", "docs/img/headline-numbers-dark.svg", "docs/img/headline-numbers-light.svg"]
     for sr in srcs: assert os.path.isfile(os.path.join(ROOT, sr)), sr
     assert t.count("<picture>") == 3 and t.count("prefers-color-scheme: dark") == 3
-    alts = re.findall(r'<img alt="([^"]+)" src="docs/img/', t)
+    alts = re.findall(r'<img alt="([^"]+)" src="docs/img/(?!axi-demo)', t)
     assert len(alts) == 3 and all(len(a_) > 80 for a_ in alts)
+    g = re.search(r'<img alt="([^"]+)" src="docs/img/axi-demo\.gif"', t)                                                   # the terminal recording of axi-demo, right under the bold headline and its footnote (docs/img/axi-demo.txt is its text)
+    assert g and t.index("The model was right 98%") < t.index("docs/img/axi-demo.gif") < t.index("AXI is a layer on the host side") and t.index("docs/img/axi-demo.gif") < t.index("docs/img/headline-numbers")
+    txt = read("docs/img/axi-demo.txt")
+    for fig in ("400 of 400 steps", "39 of 39 questions", "972", "1,337", "25,447", "174,136", "1,177", "99,809"): assert fig in g.group(1) and fig in txt, fig
     assert "4,000 of 4,000 steps" in alts[0] and "zero items off the right state on every step" in alts[1] and "315 of 400 steps" in alts[1] and "0.0012 dollars" in alts[2] and "4.5 times as much" in alts[2] and "4.9 times as much" in alts[2]
 
 
