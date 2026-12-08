@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "axi-runtime"
-version = "0.1.1"
+version = "0.1.2"
 description = "AXI: a host-side layer, for the companies that run models, that holds the exact state outside the model's chat; developers can use it in their own projects today. Architecture by Rajnish Choubey; tests by Shalendra Gaur."
 readme = "README.md"
 dependencies = []
