@@ -1,6 +1,6 @@
 # AXI in five minutes
 
-*AXI is a layer on the host side, for the company that runs the model. The model is unchanged. The architecture is Rajnish Choubey's; the tests are Shalendra Gaur's (with an AI assistant as a tool). Every number below is read from a saved file in this repository.*
+*AXI is a layer on the host side, for the company that runs the model; developers can use it in their own projects today, and this page is how. The model is unchanged. The architecture is Rajnish Choubey's; the tests are Shalendra Gaur's (with an AI assistant as a tool). Every number below is read from a saved file in this repository.*
 
 Your application holds a state: bookings, tickets, an inventory, orders, a plan, a config. Today the model usually "holds" it for you, inside a chat that is sent again at every step, so the prompt grows with every step and a wrong change sits in the chat until something overwrites it. AXI moves the state to the host. The host shows the model the exact state and **one** message, the model proposes **one** change in a small strict format, a deterministic check admits or refuses it, and the next prompt is rebuilt from the held state. Nothing is kept in a chat.
 
