@@ -12,10 +12,22 @@ Nothing is read from the saved flags: the held list is rebuilt step by step by t
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
 from axi.easy import AxiState, anthropic_chat, gemini_chat, openai_chat
+
+# what the replay points to when it ends: the same loop around the model call you already make (printed on stderr, so the recorded output of the replay is unchanged)
+TIP_CODE = '''from axi.easy import AxiState, openai_chat        # or anthropic_chat, gemini_chat, http_chat (vLLM, SGLang, Ollama, LM Studio)
+desk = AxiState(openai_chat(client, "your-model"), about="the bookings of a small events desk")
+desk.step("Amber Gallery is Priya's, Friday, confirmed.")      # the host holds the exact list; the model proposes one change
+print(desk.state_text())                                        # the exact list'''
+TIP = ("\nThat was the replay of our saved run. To use AXI in your own project (about 2 minutes), wrap the model call you already make:\n\n"
+       + "\n".join("    " + ln for ln in TIP_CODE.splitlines())
+       + "\n\nGuide: https://github.com/gaurshalendra2412/axi-runtime/blob/main/docs/FIVE_MINUTES.md\n")
+# a provider that answers "busy" for a moment should not end a live run
+TRANSIENT = re.compile(r"\b(429|500|502|503|504)\b|unavailable|overloaded|timed out|timeout|rate limit|resource.exhausted", re.I)
 
 # the saved real run travels inside the package (axi/data), so the replay works after `pip install` with no copy of the repository
 SAVED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "axi_gemini_fuzzy_seed20261122_default.json")
@@ -68,6 +80,18 @@ def savings(a):
     print("   One step costs more or less depending on your prices and your state size; the SHAPE does not change: the chat's prompt rises with every step, AXI's follows the size of the list.")
 
 
+def retrying(chat, tries=4, wait=2.0, sleep=time.sleep):
+    """The same model call, repeated after 2, 4 and 8 seconds when the service answers busy (503, 429, overloaded, a timeout); any other error is raised at once. The adapter's token count is kept."""
+    def call(messages):
+        for k in range(tries):
+            try: return chat(messages)
+            except Exception as e:
+                if k == tries - 1 or not TRANSIENT.search(str(e)): raise
+                print(f"   the service answered with a temporary error ({type(e).__name__}); trying again in {wait * 2 ** k:g} s", file=sys.stderr); sleep(wait * 2 ** k)
+    if hasattr(chat, "last_usage"): call.last_usage = chat.last_usage
+    return call
+
+
 class _Fake:
     """For tests of the live path: answers every message with an `add` of the next free name."""
     def __init__(self): self.n = 0
@@ -114,8 +138,10 @@ def main(argv=None):
         else:
             import anthropic
             chat = anthropic_chat(anthropic.Anthropic(api_key=key), a.model)
-        live(AxiState(chat, about=EVENTS_ABOUT), a.live_steps); return 0
-    return 0 if replay() else 1
+        live(AxiState(retrying(chat), about=EVENTS_ABOUT), a.live_steps); return 0
+    ok = replay()
+    if ok: print(TIP, file=sys.stderr)
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
