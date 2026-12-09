@@ -11,7 +11,7 @@ If your agent is a LangGraph graph, the held list can live in the graph's own st
 ## Use it
 
 ```bash
-pip install "axi-runtime[langgraph]"        # the extra is in the next release; until then: pip install langgraph, and copy python/axi/ from this repository
+pip install "axi-runtime[langgraph]"        # axi-runtime 0.1.2 or later; the extra installs langgraph with it
 ```
 
 ```python

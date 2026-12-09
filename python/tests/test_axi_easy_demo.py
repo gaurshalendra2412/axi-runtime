@@ -46,6 +46,38 @@ def test_packaged_saved_run_is_the_repository_file():
     assert sha(D.SAVED) == "fd104d4be5103d4dbb49a225ce5975194b4551c48f6be83c285b35ce83ec00e8"     # the hash tests/test_billing_check.py also pins
 
 
+def test_the_replay_ends_by_pointing_to_use_in_your_own_code_on_stderr_only():
+    import contextlib
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err): r = D.main([])
+    assert r == 0 and "400 of 400 steps" in out.getvalue() and "your own project" not in out.getvalue()      # the recorded output of the replay is unchanged
+    assert "from axi.easy import AxiState" in err.getvalue() and "docs/FIVE_MINUTES.md" in err.getvalue()
+    compile(D.TIP_CODE, "tip", "exec")                                                                        # the lines it shows are valid Python
+
+
+def test_a_busy_service_is_retried_and_any_other_error_is_not():
+    waits, calls = [], {"n": 0}
+    def flaky(messages):
+        calls["n"] += 1
+        if calls["n"] < 3: raise RuntimeError("503 UNAVAILABLE: the model is overloaded")
+        return "ok"
+    flaky.last_usage = lambda: {"prompt_tokens": 7}
+    call = D.retrying(flaky, sleep=waits.append)
+    with __import__("contextlib").redirect_stderr(io.StringIO()): assert call([]) == "ok"
+    assert waits == [2.0, 4.0] and call.last_usage() == {"prompt_tokens": 7}                                  # two waits, then the answer; the token count still reaches AxiState
+    def bad(messages): raise RuntimeError("401 API key not valid");
+    waits.clear()
+    try: D.retrying(bad, sleep=waits.append)([])
+    except RuntimeError: assert waits == []                                                                   # no waiting on an error that will not go away
+    else: raise AssertionError("the 401 was swallowed")
+    def always(messages): raise RuntimeError("503 UNAVAILABLE")
+    with __import__("contextlib").redirect_stderr(io.StringIO()):
+        try: D.retrying(always, tries=3, sleep=waits.append)([])
+        except RuntimeError: assert waits == [2.0, 4.0]                                                       # it gives up after the last try and says why
+        else: raise AssertionError("an endless 503 was swallowed")
+    assert not D.TRANSIENT.search("max_output_tokens 5000 is not allowed")                                    # a number that only contains 500 is not a 500
+
+
 def test_old_entry_point_still_works():
     assert OLD.main is D.main and OLD.replay is D.replay and OLD.SAVED == D.SAVED
     r, out = run(OLD.main, ["--savings"]); assert r == 0 and "SAVINGS" in out
