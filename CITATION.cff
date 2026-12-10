@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the white paper. The architecture is by Rajnish Choubey; the tests were built and run by Shalendra Gaur."
 title: "AXI Runtime: a host-side layer between a model and the state it edits"
 type: software
+license: MIT
 authors:
   - family-names: Choubey
     given-names: Rajnish

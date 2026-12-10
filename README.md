@@ -328,6 +328,6 @@ This repository holds AXI's host side in Python, which is what every measurement
 
 ## License
 
-This repository, with its code, tests, measurements and documents, is licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0), the same license as the AXI technical report on Zenodo. The licensors are Rajnish Choubey and Shalendra Gaur. Credit line: "Architecture by Rajnish Choubey; tests by Shalendra Gaur". The full notice is in [`LICENSE`](LICENSE).
+This repository, with its code, tests, measurements and documents, is released under the MIT License. Copyright (c) 2026 Rajnish Choubey and Shalendra Gaur. Credit line: "Architecture by Rajnish Choubey; tests by Shalendra Gaur". The full notice is in [`LICENSE`](LICENSE). The AXI technical report on Zenodo keeps its own license (CC BY-ND 4.0).
 
 For a company that runs the model: Rajnish Choubey's tensor-level AXI framework, built for the host company's own stack with Rajnish Choubey and Shalendra Gaur, so that AXI works for that company as it does in these tests. The tensor-level framework is delivered to host companies separately, by agreement with the licensors. To start, write to <b>gaur.shalendra2412@gmail.com</b>.
