@@ -38,12 +38,14 @@ The four models are all served through one Gemini API key. The script takes `ope
 ## Run it yourself
 
 ```
-pip install axi-runtime google-genai
+git clone https://github.com/gaurshalendra2412/axi-runtime
+cd axi-runtime/python
+pip install google-genai
 export GEMINI_API_KEY=...              # read from the environment; never printed or written
-python3 -m axi.swap_demo --models gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash-lite,gemini:gemma-4-31b-it --steps 20
+python3 axi_swap_demo.py --models gemini:gemini-3.1-flash-lite,gemini:gemini-3.5-flash-lite,gemini:gemma-4-31b-it,gemini:gemini-3.5-flash --steps 60
 ```
 
-From a copy of the repository the same is `python3 axi_swap_demo.py ...` in the `python` folder. Add `openai:<model id>` or `anthropic:<model id>` entries (with `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` set) to swap across providers. Model ids come and go; use any that your key can call.
+`--steps 20` is a quick look; 60 steps with these four models is the run on this page. Add `openai:<model id>` or `anthropic:<model id>` entries (with `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` set) to swap across providers. Model ids come and go; use any that your key can call.
 
 ## Files
 
