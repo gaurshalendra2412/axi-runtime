@@ -5,6 +5,13 @@ AXI is a host-side layer for the companies that run models, and developers can a
 ## The command
 
 ```
+pip install axi-runtime
+python3 -m axi.compare_live --base-url http://localhost:8000/v1 --model <your model id>
+```
+
+The package has no dependencies and carries the saved job, so nothing else is needed. From a clone of the repository, run the same module from `python/`:
+
+```
 git clone https://github.com/gaurshalendra2412/axi-runtime
 cd axi-runtime/python
 python3 -m axi.compare_live --base-url http://localhost:8000/v1 --model <your model id>
