@@ -14,6 +14,20 @@ python3 -m axi.compare_live --base-url http://localhost:8000/v1 --model <your mo
 
 To put a load on a serving stack, add `--sessions N`: each arm then runs N independent copies of the job at once (copy `i` uses the stream of seed + `i`), the kept-chat copies first and the AXI copies after, so a cache or queue gauge on the server has something to show while each arm runs. For example `--sessions 32 --steps 60`.
 
+## Correct jobs per hour at a latency target
+
+The question a serving team asks is how many correct jobs an hour the same server finishes at a given step latency. `--sweep` runs both arms at several session counts and `--slo-p95` names the largest count each arm held under a step-latency target:
+
+```
+python3 -m axi.compare_live --base-url http://localhost:8000/v1 --model <your model id> --steps 50 --sweep 8,16,32,64 --slo-p95 8 --save sweep.json
+```
+
+A step's latency is everything that step took, retries included. A job is correct when all its steps ran and the held list at its last step is the true list. The printout has one row per count and arm (correct jobs, exact steps, exact steps per minute, correct jobs per hour of the server, step p50 and p95), and then, for the target, the largest count under it with the correct jobs per hour there.
+
+Start the server the way you would really run it, with prefix caching on, your KV offload tier if you use one, and your batch limits, and leave those settings the same for both arms: the script only drives the server. The kept chat's prompt grows by about 500 tokens a step (about 25,000 at step 50 and 100,000 at step 200 in Test 23), so choose `--steps` by the model's context window; a kept chat that passes it stops, and the printout says so.
+
+While each arm runs, the script reads the server's own Prometheus page (`<scheme>://<host>/metrics` by default, `--metrics URL` for another address, `--metrics off` to skip it; no key is sent to it) every two seconds, and prints the highest value of each cache, queue and offload gauge, the increase of each counter and the prefix-cache hit rate, for the largest count; `--save` writes them for every count. On vLLM that includes the KV-cache usage, the waiting queue, preemptions and, where the server has them, the CPU offload tier's gauges.
+
 ## What runs
 
 One stream of messages from `docs/GEMINI_FUZZY_TEST.md` (Test 23): an events desk's list, facts arriving as ordinary sentences with corrections, loose references and a paragraph of office chatter around each, and a question every tenth turn from the 20th. A script writes the messages from a hidden true list, so every step is marked by an exact match with that list, never by another model's opinion. Both arms get the same stream, the same chatter and the same model at temperature 0.
@@ -23,15 +37,15 @@ One stream of messages from `docs/GEMINI_FUZZY_TEST.md` (Test 23): an events des
 
 ## What it prints
 
-For each arm: steps where the held list is exactly the true list, questions answered right, model calls, the prompt and reply tokens of every step as your server counted them (`usage` in each response), the prompt at the last step, and prompt plus reply tokens per exact step. When the server reports cached tokens it also prints computed tokens per exact step (prompt minus cached plus reply), the figure Test 23 and the [price sweep](COST_PRICE_SWEEP.md) use. It also prints each arm's wall time, exact steps per minute and call latency (p50 and p95). A server that returns no usage numbers gets characters divided by 4, and the printout says so.
+For each arm: steps where the held list is exactly the true list, questions answered right, model calls, the prompt and reply tokens of every step as your server counted them (`usage` in each response), the prompt at the last step, and prompt plus reply tokens per exact step. When the server reports cached tokens it also prints computed tokens per exact step (prompt minus cached plus reply), the figure Test 23 and the [price sweep](COST_PRICE_SWEEP.md) use. It also prints each arm's wall time, exact steps per minute, call latency and step latency (p50 and p95), the correct jobs and the correct jobs per hour of the server. A server that returns no usage numbers gets characters divided by 4, and the printout says so.
 
 ## Three levels of evidence, and which command gives each
 
 | Run | What it measures | Needs |
 |---|---|---|
 | `python3 -m axi.demo` (replay) | the host loop on the 400 recorded replies of Test 23, rebuilt step by step | no model, no key, about 2 seconds |
-| `python3 -m axi.compare_live` (this page) | both arms live on your model: exact steps, questions, tokens your server counted | one endpoint |
-| your own serving benchmark | throughput at a latency target, sessions per GPU, KV-cache occupancy, with this job's per-step prompt sizes as input | your serving stack |
+| `python3 -m axi.compare_live` (this page) | both arms live on your model: exact steps, questions, tokens your server counted, and with `--sweep` the correct jobs per hour at a step-latency target and the server's own cache gauges | one endpoint |
+| your own serving benchmark | your traffic mix, your GPUs and your latency targets, with this job's per-step prompt sizes as input | your serving stack |
 
 The `--save` file holds the prompt and reply tokens of every step for both arms, which is what a serving benchmark needs to replay the same load.
 
