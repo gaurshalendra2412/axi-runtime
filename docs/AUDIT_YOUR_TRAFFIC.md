@@ -5,6 +5,13 @@ AXI is a host-side layer for the companies that run models, and developers can a
 ## The command
 
 ```
+pip install axi-runtime
+axi-audit --upstream https://api.openai.com --minutes 10
+```
+
+The package has no dependencies, so the install adds nothing else. From a clone of the repository the same meter runs as a module:
+
+```
 git clone https://github.com/gaurshalendra2412/axi-runtime
 cd axi-runtime/python
 python3 -m axi.audit --upstream https://api.openai.com --minutes 10
