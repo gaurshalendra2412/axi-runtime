@@ -20,6 +20,7 @@ langgraph = ["langgraph>=1.0"]
 
 [project.scripts]
 axi-demo = "axi.demo:main"
+axi-audit = "axi.audit:main"
 
 [tool.setuptools.packages.find]
 where = ["python"]
