@@ -74,6 +74,7 @@ jobs:
           python python/tests/test_easy.py
           python python/tests/test_axi_easy_demo.py
           python python/tests/test_demo_gif.py
+          python python/tests/test_audit.py
 
       - name: The LangGraph adapter, in real LangGraph (no model called)
         run: |
