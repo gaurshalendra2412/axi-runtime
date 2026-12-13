@@ -1,5 +1,5 @@
 """Checks that docs/TRILEMMA_SQLITE_TEST.md says what the stream, the oracle and the database say (the figures under "What I read before writing this page"),
-that the files it names exist (except the two it says are still to be written), and that the wording rules hold. No model is called and there is no network."""
+that the files it names exist (except the one it says is still to be written), and that the wording rules hold. No model is called and there is no network."""
 import collections
 import os
 import re
@@ -16,7 +16,7 @@ PAGE = os.path.join(ROOT, "docs", "TRILEMMA_SQLITE_TEST.md")
 S = stream.make_stream()
 TEXT = open(PAGE, encoding="utf-8").read()
 HEAD = TEXT.split("\n## Result")[0]
-NOT_WRITTEN_YET = {"python/axi/trilemma/gate.py", "python/benchmarks/trilemma_sqlite_kaggle.py"}
+NOT_WRITTEN_YET = {"python/benchmarks/trilemma_sqlite_kaggle.py"}
 
 
 def test_the_figures_of_the_page_are_those_of_the_stream():
@@ -82,7 +82,7 @@ def test_the_files_the_page_names_exist_and_the_wording_rules_hold():
         assert os.path.exists(os.path.join(ROOT, rel)) or rel in NOT_WRITTEN_YET, rel
     for name in NOT_WRITTEN_YET:
         assert os.path.exists(os.path.join(ROOT, name)) or name in TEXT
-    for name in ("schema.py", "oracle.py", "sqlops.py", "ops.py", "stream.py"):
+    for name in ("schema.py", "oracle.py", "sqlops.py", "ops.py", "stream.py", "gate.py", "parse.py", "prompts.py", "arms.py", "backends.py", "measure.py", "fuzz.py"):
         assert os.path.exists(os.path.join(ROOT, "python", "axi", "trilemma", name))
     low = TEXT.lower()
     for bad in ("proven", "open source", "open-source", "prototype", "blueprint", "sketch", "we cracked", "revolution", "zerui", "toy "):

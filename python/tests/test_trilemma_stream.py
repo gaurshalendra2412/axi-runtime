@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PYTHON = os.path.join(HERE, "..")
 sys.path.insert(0, PYTHON)
 from axi.trilemma import ops, schema, sqlops, stream  # noqa: E402
+from axi.trilemma.fuzz import random_op  # noqa: E402
 from axi.trilemma.oracle import State  # noqa: E402
 
 S = stream.make_stream()
@@ -115,37 +116,6 @@ def test_the_executor_is_a_faithful_reading_of_the_rules_on_random_operations():
         assert schema.digest(st.dump()) == schema.state_hash(conn), (step, op)
     assert allowed > 500 and refused > 500, (allowed, refused)
     assert set(by_kind) == set(ops.OPS) - {"refuse"} and min(by_kind.values()) >= 15, by_kind      # every operation was applied at least 15 times
-
-
-def random_op(rng, st):
-    kinds = [k for k in ops.OPS if k != "refuse"]
-    k = rng.choices(kinds, (30, 14, 8, 8, 8, 4, 3, 4, 4))[0]        # place, ship, cancel, return, restock, new_batch, recall, limit, status
-    rid = "Z%06d" % rng.randrange(10 ** 6)
-    accts, batches, orders = sorted(st.accounts), sorted(st.batches), sorted(st.orders)
-    pick = lambda xs, extra="X99": rng.choice(xs + [extra]) if rng.random() < 0.05 or not xs else rng.choice(xs)
-    if k == "place_order":
-        sku = rng.choice(stream.SKUS)
-        qty = rng.randint(1, 12)
-        bid = st.allocation(sku, qty, 1 + len(st.requests) % 300)[0] if rng.random() < 0.7 else rng.choice(batches)
-        bid = bid or rng.choice(batches)
-        price = st.batches[bid]["price"] if rng.random() < 0.85 else rng.randrange(100, 5000)
-        return dict(op=k, request_id=rid, order_id="O%04d" % rng.randint(1, 400), account_id=pick(accts, "A99"), sku=sku, batch_id=bid, qty=qty, total_cents=qty * price)
-    if k in ("ship_order", "cancel_order"):
-        return dict(op=k, request_id=rid, order_id=pick(orders, "O9999"))
-    if k == "return_order":
-        oid = pick(orders, "O9999")
-        total = st.orders[oid]["total"] if oid in st.orders else 100
-        return dict(op=k, request_id=rid, order_id=oid, credit_cents=total if rng.random() < 0.9 else total + 5)
-    if k == "restock":
-        return dict(op=k, request_id=rid, batch_id=pick(batches, "B999"), qty=rng.randint(1, 50))
-    if k == "new_batch":
-        return dict(op=k, request_id=rid, batch_id="B%03d" % rng.randint(11, 40), sku=rng.choice(stream.SKUS), qty=rng.randint(1, 50),
-                    expiry_step=rng.randint(1, 400), unit_price_cents=rng.randrange(100, 5000))
-    if k == "recall_batch":
-        return dict(op=k, request_id=rid, batch_id=pick(batches, "B999"))
-    if k == "set_credit_limit":
-        return dict(op=k, request_id=rid, account_id=pick(accts, "A99"), limit_cents=rng.randrange(300000 if rng.random() < 0.9 else 0, 900001, 100))
-    return dict(op="set_status", request_id=rid, account_id=pick(accts, "A99"), status=rng.choice(("ACTIVE", "HOLD", "ACTIVE", "HOLD", "SUSPENDED")))
 
 
 def test_what_plain_sqlite_catches_among_the_45_bad_requests():
