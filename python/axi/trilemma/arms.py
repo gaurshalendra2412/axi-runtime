@@ -78,7 +78,7 @@ class Arm:
                 outcome, detail, op, would = self.judge(item, reply.text)
                 rec["attempts"].append(dict(
                     text=reply.text, outcome=outcome, detail=detail, would_break=would, prompt_tokens=reply.prompt_tokens, cached_tokens=reply.cached_tokens,
-                    completion_tokens=reply.completion_tokens, ttft=reply.ttft, seconds=reply.seconds, finish=reply.finish))
+                    completion_tokens=reply.completion_tokens, ttft=reply.ttft, seconds=reply.seconds, finish=reply.finish, cached_source=reply.cached_source))
                 messages.append({"role": "assistant", "content": reply.text})
                 if outcome in ("committed", "refused"):
                     accepted, rec["reply"], rec["status"] = op, reply.text, outcome
@@ -148,7 +148,7 @@ class Compacted(KeptChat):
         off_db, detail_db = prompts.summary_rows_off(parsed, own_dump)
         self.compactions.append(dict(
             after_step=step, text=reply.text, prompt_tokens=reply.prompt_tokens, cached_tokens=reply.cached_tokens, completion_tokens=reply.completion_tokens,
-            ttft=reply.ttft, seconds=reply.seconds, finish=reply.finish, cut=reply.finish == "length",
+            ttft=reply.ttft, seconds=reply.seconds, finish=reply.finish, cached_source=reply.cached_source, cut=reply.finish == "length",
             rows_off_oracle=off_oracle, detail_oracle=detail_oracle, rows_off_db=off_db, detail_db=detail_db, equal_oracle=off_oracle == 0))
         first = self.turn_start[-KEEP_TURNS]
         kept = self.chat[first:]

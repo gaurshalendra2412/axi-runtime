@@ -272,7 +272,7 @@ def test_a_state_the_oracle_reaches_breaks_no_rule():
 
 def test_what_a_state_alone_can_show_of_the_bad_requests():
     """Each bad request is applied as written (`naive_op`) to a copy of the database at its step. `state_violations` sees the damage of some kinds in the rows
-    alone (an order past its batch's expiry, a price that is not the batch's, a balance over its limit, a shipped order that was cancelled or returned); the damage of
+    alone (an order past its batch's expiry, a price that is not the batch's, a balance over its limit, a ship of an order already cancelled or returned); the damage of
     the others is a history (a recalled batch, a HOLD, a cancel of a shipped order, a return of an open one, stock added to a dead batch, a request seen twice) that the rows no longer show, and only `check` on the operation, before it commits, names. Written down
     exactly: this is why the benchmark measures rules broken with both."""
     seen, blind = {}, collections.Counter()

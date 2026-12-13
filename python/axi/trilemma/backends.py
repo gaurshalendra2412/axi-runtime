@@ -21,6 +21,7 @@ class Reply:
     ttft: float = 0.0
     seconds: float = 0.0
     finish: str = "stop"            # "stop" or "length" (cut at max_tokens)
+    cached_source: str = ""         # where cached_tokens came from: "usage" (the server's own usage block), "metrics" (change of its hit counter), "none", or "" (mock)
 
 
 class Backend:
@@ -29,6 +30,12 @@ class Backend:
 
     def count_tokens(self, messages):
         raise NotImplementedError
+
+    def engine_stats(self):
+        return {}
+
+    def close(self):
+        pass
 
 
 _STEP = re.compile(r"step (\d+) \| (R\d{4}) \|")
