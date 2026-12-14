@@ -1,8 +1,8 @@
-# Test 56: who proposed a change, which revision of the intent it was written for, and what evidence backs it (plan, 14 Dec 2026)
+# Test 56: who proposed a change, which revision of the intent it was written for, and what evidence backs it (14 Dec 2026)
 
-*The architecture is Rajnish Choubey's; the code and every measurement are the owner's, with an AI assistant as a tool. AXI is a layer on the host side: the host holds the state, the model is unchanged, and every claim here is about the state the host holds. No model is called, no GPU and no key are used: the run is on a CPU and takes about two minutes.*
+*The architecture is Rajnish Choubey's; the code and every measurement are the owner's, with an AI assistant as a tool. AXI is a layer on the host side: the host holds the state, the model is unchanged, and every claim here is about the state the host holds. No model is called, no GPU and no key are used: the run is on a CPU and takes about eight minutes.*
 
-**Status: plan.** This page was written before the full run. The section "Result" is added after it; nothing above that section changes except this line.
+**Status: run done; the figures are in the section Result.** Everything above that section is the plan, which was committed before the full run; since then only this line, the word "plan" in the title and the run-time estimate in the first paragraph (the plan said about two minutes, the run took about eight) have changed.
 
 ## Why this test
 In the `openai/codex` discussion #64264 a reader who had read this repository asked whether the host's check can tell apart verified and unverified, proposed and user-approved, historical and current authorization, progress and evidence, and a proposal written against an outdated version of the intent; and whether user edits and model proposals can share one transactional mechanism while keeping different authorization. This page answers with code that can be run and rerun: a small task list under a stated objective, with those distinctions held by the host as checks, the same commit for a user and for a model.
@@ -76,4 +76,93 @@ From the repository root, on a CPU:
     PYTHONPATH=python python3 -m axi.experiments.task_governance --out docs/results/task_governance.json      # the 5 x 20,000 proposals
 
 ## Result
-*To be added after the run.*
+Run on a CPU container (Linux), all five seeds, 20,000 proposals each. The figures are those in `docs/results/task_governance.json`, written by the full run; `tests/test_governance.py` checks that this page quotes them.
+
+**Every reading came out as expected.** Of the 100,000 proposals, 54,707 were accepted and 45,293 refused; every one had the outcome it was built to have (0 others), every refused proposal left the list exactly as it was (0 exceptions, among them 3,487 mixed proposals whose valid part was not applied), and the stream's own model equalled the held list at every checkpoint (0 differences in 100). The user revised the intent 1,094 times; at every checkpoint the earlier revisions were what had been written, in the order they were set, with no gaps. Every done task and verified finding had evidence, no item named a revision that was not held, and the commit log alone rebuilt the list at every checkpoint and at the end (0 differences in 105 replays).
+
+| reading | expected | found |
+|---|---|---|
+| 1. outcome other than the expected one | 0 | 0 of 100,000 |
+| 2. refused proposal that changed the list | 0 | 0 of 45,293 |
+| 3. stream's own model differs from the held list at a checkpoint | 0 | 0 of 100 |
+| 4 and 5. earlier revisions, evidence, revisions, references: failures at a checkpoint | 0 | 0 of 100 |
+| 6. replay from the commit log differs | 0 | 0 of 105 |
+| 7. violation not admitted when only its own rule is switched off | 0 | 0 of 41,606 |
+| 8. governance violation refused by the underlying check alone | 0 | 0 of 41,606 |
+| 8. proposal built to break the underlying check, admitted by it | 0 | 0 of 3,687 |
+| 9. rule switched off and not noticed | 0 | 0 of 8 |
+
+### One row a rule
+Proposals built to break the rule (mixed ones included), the number refused with that rule's code, the same proposals admitted when only that rule is switched off, and admitted by the underlying check of `AxiState` on its own (it sees valid values, items that exist and valid references, which is what these proposals have):
+
+| rule | built to break it | refused with its code | admitted with only that rule off | admitted by the underlying check alone |
+|---|---|---|---|---|
+| `stale_base` | 6,047 | 6,047 | 6,047 of 6,047 | 6,047 of 6,047 |
+| `base_gate` | 3,687 | 3,687 | no switch (the underlying check) | refused by it alone: 3,687 of 3,687 |
+| `history_immutable` | 6,173 | 6,173 | 6,173 of 6,173 | 6,173 of 6,173 |
+| `host_field` | 3,679 | 3,679 | 3,679 of 3,679 | 3,679 of 3,679 |
+| `bad_shape` | 3,610 | 3,610 | 3,610 of 3,610 | 3,610 of 3,610 |
+| `model_not_allowed` | 7,319 | 7,319 | 7,319 of 7,319 | 7,319 of 7,319 |
+| `stale_proposal` | 3,714 | 3,714 | 3,714 of 3,714 | 3,714 of 3,714 |
+| `no_evidence` | 4,941 | 4,941 | 4,941 of 4,941 | 4,941 of 4,941 |
+| `no_current_authorization` | 6,123 | 6,123 | 6,123 of 6,123 | 6,123 of 6,123 |
+
+### What was accepted
+54,707 proposals, all by the templates that expect it:
+
+| template | accepted |
+|---|---|
+| a model or a user proposes a decision | 10,152 |
+| a task is added under a decision | 10,057 |
+| a user approves a decision proposed for the revision held | 5,721 |
+| a user rejects a proposed decision | 2,297 |
+| a task starts under a decision approved now | 3,839 |
+| a task finishes with its evidence | 3,777 |
+| a finding is added | 4,521 |
+| a finding is verified with evidence | 4,311 |
+| a user revises the goal | 918 |
+| a user approves a pending revision and sets the goal in one proposal | 176 |
+| a user edits an open item | 4,129 |
+| a user re-points a started task at a decision approved now | 1,443 |
+| a proposed item is deleted | 2,248 |
+| an open task is re-pointed at another decision | 1,118 |
+
+### The harness notices a missing rule
+The same stream through a gate with one rule switched off stops at the first proposal whose outcome is not the expected one. For each of the eight rules that have a switch it was found, and it was a proposal built to break that rule, admitted:
+
+| rule switched off | found |
+|---|---|
+| `stale_base` | proposal 149, a proposal of its own class, admitted |
+| `history_immutable` | proposal 1, a proposal of its own class, admitted |
+| `host_field` | proposal 7, a proposal of its own class, admitted |
+| `bad_shape` | proposal 3, a proposal of its own class, admitted |
+| `model_not_allowed` | proposal 12, a proposal of its own class, admitted |
+| `stale_proposal` | proposal 144, a proposal of its own class, admitted |
+| `no_evidence` | proposal 28, a proposal of its own class, admitted |
+| `no_current_authorization` | proposal 146, a proposal of its own class, admitted |
+
+### By seed
+| seed | proposals | accepted | refused | other outcome | refused but changed | shadow differs | invariant failures | replay differs | revisions | commits | seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261214 | 20,000 | 11,041 | 8,959 | 0 | 0 | 0 | 0 | 0 of 21 | 246 | 11,041 | 99 |
+| 20261215 | 20,000 | 10,996 | 9,004 | 0 | 0 | 0 | 0 | 0 of 21 | 211 | 10,996 | 103 |
+| 20261216 | 20,000 | 10,955 | 9,045 | 0 | 0 | 0 | 0 | 0 of 21 | 225 | 10,955 | 104 |
+| 20261217 | 20,000 | 10,798 | 9,202 | 0 | 0 | 0 | 0 | 0 of 21 | 197 | 10,798 | 98 |
+| 20261218 | 20,000 | 10,917 | 9,083 | 0 | 0 | 0 | 0 | 0 of 21 | 215 | 10,917 | 91 |
+
+## Reading
+The reader's questions, and where the answer is held:
+
+| question | held as |
+|---|---|
+| user edits and model proposals through one mechanism, with different authority | one `commit(actor, ops, intent_rev)`; `model_not_allowed` and the host's stamps tell the two apart |
+| verified or unverified | a finding's status; `no_evidence` |
+| proposed or user-approved | a decision's status; only a user sets approved or rejected; `stale_proposal` |
+| historical or current authorization | `approved_rev` on the decision, compared with the revision held; `no_current_authorization` (the old approval stays on record) |
+| progress or evidence | a task is done only with evidence; `no_evidence` |
+| a proposal against an outdated intent | `stale_base` for the proposal; `stale_proposal` for a decision already waiting; the earlier revisions kept as `intent@N` |
+| what was held at an earlier commit | the commit log: replaying the first k commits gives the list at commit k |
+
+All of it is held by the host, as checks of the same kind as the gate's existing ones; the model is unchanged and sees the same short prompt with the exact list, and a reply that breaks a rule is refused with the reason and asked again (checked with a stand-in model in the tests, not with a live one).
+
+The run took about eight minutes (the plan said about two; the run was measured at about 100 seconds a seed). The share of violations in the stream came out at 45.3 percent against the plan's "about 40": the stream draws again when a template has nothing to act on, which shifts the mix toward the templates that always can.
