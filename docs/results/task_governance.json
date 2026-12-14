@@ -1,0 +1,1680 @@
+{
+ "rules": [
+  {
+   "code": "stale_base",
+   "rule": "A proposal says which revision of the intent it was written for. If the held intent has moved on (or is not there yet), it is refused."
+  },
+  {
+   "code": "base_gate",
+   "rule": "The underlying check of AxiState: a value must be an allowed one, an item must be there to be changed and must not be there to be added, a reference must name an item that is there."
+  },
+  {
+   "code": "history_immutable",
+   "rule": "The earlier revisions of the intent (intent@1, intent@2, ...) are written by the host and nobody changes or deletes them; nobody deletes the intent itself. A done task, a verified finding and an approved or rejected decision are records: nobody changes or deletes them (a user may revoke an approval by setting it to rejected)."
+  },
+  {
+   "code": "host_field",
+   "rule": "revision, intent_rev, approved_rev and superseded_by are written by the host. A proposal that names one of them is refused, and so is one that sets the status of the intent."
+  },
+  {
+   "code": "bad_shape",
+   "rule": "Each kind of item has its own facts and its own statuses (a task is open, in_progress or done; a decision is proposed, approved or rejected; a finding is unverified or verified)."
+  },
+  {
+   "code": "model_not_allowed",
+   "rule": "Only a user may change the goal of the intent, set a decision to approved or rejected, add a decision that is not proposed, or change the decision a task rests on once the task has started."
+  },
+  {
+   "code": "stale_proposal",
+   "rule": "A decision is approved only if it was proposed against the revision of the intent that is held now."
+  },
+  {
+   "code": "no_evidence",
+   "rule": "A task becomes done and a finding becomes verified only with evidence attached (in the same proposal or already there)."
+  },
+  {
+   "code": "no_current_authorization",
+   "rule": "A task moves to in_progress or done only if the decision it rests on is approved and was approved at the revision held after the proposal. An approval given under an earlier revision is on record and no longer authorizes."
+  }
+ ],
+ "seeds": [
+  {
+   "seed": 20261214,
+   "switched_off": [],
+   "proposals": 20000,
+   "accepted": 11041,
+   "refused": 8959,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "invariant_problems": {},
+   "replay_differs": 0,
+   "replay_checked": 21,
+   "intent_revisions": 246,
+   "commits": 11041,
+   "final_items": {
+    "intent": 247,
+    "decision": 1954,
+    "task": 1687,
+    "finding": 865
+   },
+   "by_class": {
+    "add_decision": {
+     "proposals": 2019,
+     "accept": 2019
+    },
+    "add_finding": {
+     "proposals": 886,
+     "accept": 886
+    },
+    "add_task": {
+     "proposals": 2035,
+     "accept": 2035
+    },
+    "approve": {
+     "proposals": 1122,
+     "accept": 1122
+    },
+    "bad_shape": {
+     "proposals": 651,
+     "bad_shape": 651
+    },
+    "base_gate": {
+     "proposals": 684,
+     "base_gate": 684
+    },
+    "delete": {
+     "proposals": 434,
+     "accept": 434
+    },
+    "finish_task": {
+     "proposals": 772,
+     "accept": 772
+    },
+    "history_immutable": {
+     "proposals": 1107,
+     "history_immutable": 1107
+    },
+    "host_field": {
+     "proposals": 698,
+     "host_field": 698
+    },
+    "mixed:bad_shape": {
+     "proposals": 48,
+     "bad_shape": 48
+    },
+    "mixed:base_gate": {
+     "proposals": 65,
+     "base_gate": 65
+    },
+    "mixed:history_immutable": {
+     "proposals": 94,
+     "history_immutable": 94
+    },
+    "mixed:host_field": {
+     "proposals": 64,
+     "host_field": 64
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 121,
+     "model_not_allowed": 121
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 98,
+     "no_current_authorization": 98
+    },
+    "mixed:no_evidence": {
+     "proposals": 78,
+     "no_evidence": 78
+    },
+    "mixed:stale_base": {
+     "proposals": 78,
+     "stale_base": 78
+    },
+    "mixed:stale_proposal": {
+     "proposals": 42,
+     "stale_proposal": 42
+    },
+    "model_not_allowed": {
+     "proposals": 1327,
+     "model_not_allowed": 1327
+    },
+    "no_current_authorization": {
+     "proposals": 1077,
+     "no_current_authorization": 1077
+    },
+    "no_evidence": {
+     "proposals": 918,
+     "no_evidence": 918
+    },
+    "reauthorize": {
+     "proposals": 346,
+     "accept": 346
+    },
+    "reject": {
+     "proposals": 455,
+     "accept": 455
+    },
+    "repoint_open_task": {
+     "proposals": 210,
+     "accept": 210
+    },
+    "revise_intent": {
+     "proposals": 211,
+     "accept": 211
+    },
+    "revise_with_approval": {
+     "proposals": 35,
+     "accept": 35
+    },
+    "stale_base": {
+     "proposals": 1126,
+     "stale_base": 1126
+    },
+    "stale_proposal": {
+     "proposals": 683,
+     "stale_proposal": 683
+    },
+    "start_task": {
+     "proposals": 778,
+     "accept": 778
+    },
+    "user_edit": {
+     "proposals": 874,
+     "accept": 874
+    },
+    "verify_finding": {
+     "proposals": 864,
+     "accept": 864
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 11041
+    },
+    "bad_shape": {
+     "bad_shape": 699
+    },
+    "base_gate": {
+     "base_gate": 749
+    },
+    "history_immutable": {
+     "history_immutable": 1201
+    },
+    "host_field": {
+     "host_field": 762
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 1448
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 1175
+    },
+    "no_evidence": {
+     "no_evidence": 996
+    },
+    "stale_base": {
+     "stale_base": 1204
+    },
+    "stale_proposal": {
+     "stale_proposal": 725
+    }
+   },
+   "leave_one_out": {
+    "tested": 8210,
+    "admitted": 8210,
+    "not_admitted": 0,
+    "by_code": {
+     "bad_shape": {
+      "tested": 699,
+      "admitted_without_that_rule": 699
+     },
+     "history_immutable": {
+      "tested": 1201,
+      "admitted_without_that_rule": 1201
+     },
+     "host_field": {
+      "tested": 762,
+      "admitted_without_that_rule": 762
+     },
+     "model_not_allowed": {
+      "tested": 1448,
+      "admitted_without_that_rule": 1448
+     },
+     "no_current_authorization": {
+      "tested": 1175,
+      "admitted_without_that_rule": 1175
+     },
+     "no_evidence": {
+      "tested": 996,
+      "admitted_without_that_rule": 996
+     },
+     "stale_base": {
+      "tested": 1204,
+      "admitted_without_that_rule": 1204
+     },
+     "stale_proposal": {
+      "tested": 725,
+      "admitted_without_that_rule": 725
+     }
+    }
+   },
+   "base_check_alone": {
+    "governance_violations": 8210,
+    "governance_violations_admitted": 8210,
+    "base_gate_violations": 749,
+    "base_gate_violations_refused": 749,
+    "by_code": {
+     "bad_shape": {
+      "n": 699,
+      "admitted": 699
+     },
+     "history_immutable": {
+      "n": 1201,
+      "admitted": 1201
+     },
+     "host_field": {
+      "n": 762,
+      "admitted": 762
+     },
+     "model_not_allowed": {
+      "n": 1448,
+      "admitted": 1448
+     },
+     "no_current_authorization": {
+      "n": 1175,
+      "admitted": 1175
+     },
+     "no_evidence": {
+      "n": 996,
+      "admitted": 996
+     },
+     "stale_base": {
+      "n": 1204,
+      "admitted": 1204
+     },
+     "stale_proposal": {
+      "n": 725,
+      "admitted": 725
+     }
+    }
+   },
+   "seconds": 99.2
+  },
+  {
+   "seed": 20261215,
+   "switched_off": [],
+   "proposals": 20000,
+   "accepted": 10996,
+   "refused": 9004,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "invariant_problems": {},
+   "replay_differs": 0,
+   "replay_checked": 21,
+   "intent_revisions": 211,
+   "commits": 10996,
+   "final_items": {
+    "intent": 212,
+    "finding": 949,
+    "decision": 2000,
+    "task": 1638
+   },
+   "by_class": {
+    "add_decision": {
+     "proposals": 2035,
+     "accept": 2035
+    },
+    "add_finding": {
+     "proposals": 969,
+     "accept": 969
+    },
+    "add_task": {
+     "proposals": 2028,
+     "accept": 2028
+    },
+    "approve": {
+     "proposals": 1151,
+     "accept": 1151
+    },
+    "bad_shape": {
+     "proposals": 672,
+     "bad_shape": 672
+    },
+    "base_gate": {
+     "proposals": 701,
+     "base_gate": 701
+    },
+    "delete": {
+     "proposals": 445,
+     "accept": 445
+    },
+    "finish_task": {
+     "proposals": 735,
+     "accept": 735
+    },
+    "history_immutable": {
+     "proposals": 1154,
+     "history_immutable": 1154
+    },
+    "host_field": {
+     "proposals": 679,
+     "host_field": 679
+    },
+    "mixed:bad_shape": {
+     "proposals": 69,
+     "bad_shape": 69
+    },
+    "mixed:base_gate": {
+     "proposals": 47,
+     "base_gate": 47
+    },
+    "mixed:history_immutable": {
+     "proposals": 109,
+     "history_immutable": 109
+    },
+    "mixed:host_field": {
+     "proposals": 60,
+     "host_field": 60
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 121,
+     "model_not_allowed": 121
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 89,
+     "no_current_authorization": 89
+    },
+    "mixed:no_evidence": {
+     "proposals": 80,
+     "no_evidence": 80
+    },
+    "mixed:stale_base": {
+     "proposals": 76,
+     "stale_base": 76
+    },
+    "mixed:stale_proposal": {
+     "proposals": 59,
+     "stale_proposal": 59
+    },
+    "model_not_allowed": {
+     "proposals": 1286,
+     "model_not_allowed": 1286
+    },
+    "no_current_authorization": {
+     "proposals": 1164,
+     "no_current_authorization": 1164
+    },
+    "no_evidence": {
+     "proposals": 885,
+     "no_evidence": 885
+    },
+    "reauthorize": {
+     "proposals": 252,
+     "accept": 252
+    },
+    "reject": {
+     "proposals": 470,
+     "accept": 470
+    },
+    "repoint_open_task": {
+     "proposals": 231,
+     "accept": 231
+    },
+    "revise_intent": {
+     "proposals": 175,
+     "accept": 175
+    },
+    "revise_with_approval": {
+     "proposals": 36,
+     "accept": 36
+    },
+    "stale_base": {
+     "proposals": 1097,
+     "stale_base": 1097
+    },
+    "stale_proposal": {
+     "proposals": 656,
+     "stale_proposal": 656
+    },
+    "start_task": {
+     "proposals": 757,
+     "accept": 757
+    },
+    "user_edit": {
+     "proposals": 823,
+     "accept": 823
+    },
+    "verify_finding": {
+     "proposals": 889,
+     "accept": 889
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 10996
+    },
+    "bad_shape": {
+     "bad_shape": 741
+    },
+    "base_gate": {
+     "base_gate": 748
+    },
+    "history_immutable": {
+     "history_immutable": 1263
+    },
+    "host_field": {
+     "host_field": 739
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 1407
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 1253
+    },
+    "no_evidence": {
+     "no_evidence": 965
+    },
+    "stale_base": {
+     "stale_base": 1173
+    },
+    "stale_proposal": {
+     "stale_proposal": 715
+    }
+   },
+   "leave_one_out": {
+    "tested": 8256,
+    "admitted": 8256,
+    "not_admitted": 0,
+    "by_code": {
+     "bad_shape": {
+      "tested": 741,
+      "admitted_without_that_rule": 741
+     },
+     "history_immutable": {
+      "tested": 1263,
+      "admitted_without_that_rule": 1263
+     },
+     "host_field": {
+      "tested": 739,
+      "admitted_without_that_rule": 739
+     },
+     "model_not_allowed": {
+      "tested": 1407,
+      "admitted_without_that_rule": 1407
+     },
+     "no_current_authorization": {
+      "tested": 1253,
+      "admitted_without_that_rule": 1253
+     },
+     "no_evidence": {
+      "tested": 965,
+      "admitted_without_that_rule": 965
+     },
+     "stale_base": {
+      "tested": 1173,
+      "admitted_without_that_rule": 1173
+     },
+     "stale_proposal": {
+      "tested": 715,
+      "admitted_without_that_rule": 715
+     }
+    }
+   },
+   "base_check_alone": {
+    "governance_violations": 8256,
+    "governance_violations_admitted": 8256,
+    "base_gate_violations": 748,
+    "base_gate_violations_refused": 748,
+    "by_code": {
+     "bad_shape": {
+      "n": 741,
+      "admitted": 741
+     },
+     "history_immutable": {
+      "n": 1263,
+      "admitted": 1263
+     },
+     "host_field": {
+      "n": 739,
+      "admitted": 739
+     },
+     "model_not_allowed": {
+      "n": 1407,
+      "admitted": 1407
+     },
+     "no_current_authorization": {
+      "n": 1253,
+      "admitted": 1253
+     },
+     "no_evidence": {
+      "n": 965,
+      "admitted": 965
+     },
+     "stale_base": {
+      "n": 1173,
+      "admitted": 1173
+     },
+     "stale_proposal": {
+      "n": 715,
+      "admitted": 715
+     }
+    }
+   },
+   "seconds": 102.9
+  },
+  {
+   "seed": 20261216,
+   "switched_off": [],
+   "proposals": 20000,
+   "accepted": 10955,
+   "refused": 9045,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "invariant_problems": {},
+   "replay_differs": 0,
+   "replay_checked": 21,
+   "intent_revisions": 225,
+   "commits": 10955,
+   "final_items": {
+    "intent": 226,
+    "decision": 1984,
+    "task": 1674,
+    "finding": 904
+   },
+   "by_class": {
+    "add_decision": {
+     "proposals": 2054,
+     "accept": 2054
+    },
+    "add_finding": {
+     "proposals": 911,
+     "accept": 911
+    },
+    "add_task": {
+     "proposals": 2050,
+     "accept": 2050
+    },
+    "approve": {
+     "proposals": 1134,
+     "accept": 1134
+    },
+    "bad_shape": {
+     "proposals": 663,
+     "bad_shape": 663
+    },
+    "base_gate": {
+     "proposals": 671,
+     "base_gate": 671
+    },
+    "delete": {
+     "proposals": 453,
+     "accept": 453
+    },
+    "finish_task": {
+     "proposals": 719,
+     "accept": 719
+    },
+    "history_immutable": {
+     "proposals": 1122,
+     "history_immutable": 1122
+    },
+    "host_field": {
+     "proposals": 612,
+     "host_field": 612
+    },
+    "mixed:bad_shape": {
+     "proposals": 56,
+     "bad_shape": 56
+    },
+    "mixed:base_gate": {
+     "proposals": 64,
+     "base_gate": 64
+    },
+    "mixed:history_immutable": {
+     "proposals": 88,
+     "history_immutable": 88
+    },
+    "mixed:host_field": {
+     "proposals": 42,
+     "host_field": 42
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 131,
+     "model_not_allowed": 131
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 89,
+     "no_current_authorization": 89
+    },
+    "mixed:no_evidence": {
+     "proposals": 65,
+     "no_evidence": 65
+    },
+    "mixed:stale_base": {
+     "proposals": 85,
+     "stale_base": 85
+    },
+    "mixed:stale_proposal": {
+     "proposals": 55,
+     "stale_proposal": 55
+    },
+    "model_not_allowed": {
+     "proposals": 1375,
+     "model_not_allowed": 1375
+    },
+    "no_current_authorization": {
+     "proposals": 1176,
+     "no_current_authorization": 1176
+    },
+    "no_evidence": {
+     "proposals": 916,
+     "no_evidence": 916
+    },
+    "reauthorize": {
+     "proposals": 313,
+     "accept": 313
+    },
+    "reject": {
+     "proposals": 441,
+     "accept": 441
+    },
+    "repoint_open_task": {
+     "proposals": 231,
+     "accept": 231
+    },
+    "revise_intent": {
+     "proposals": 184,
+     "accept": 184
+    },
+    "revise_with_approval": {
+     "proposals": 41,
+     "accept": 41
+    },
+    "stale_base": {
+     "proposals": 1127,
+     "stale_base": 1127
+    },
+    "stale_proposal": {
+     "proposals": 708,
+     "stale_proposal": 708
+    },
+    "start_task": {
+     "proposals": 735,
+     "accept": 735
+    },
+    "user_edit": {
+     "proposals": 817,
+     "accept": 817
+    },
+    "verify_finding": {
+     "proposals": 872,
+     "accept": 872
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 10955
+    },
+    "bad_shape": {
+     "bad_shape": 719
+    },
+    "base_gate": {
+     "base_gate": 735
+    },
+    "history_immutable": {
+     "history_immutable": 1210
+    },
+    "host_field": {
+     "host_field": 654
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 1506
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 1265
+    },
+    "no_evidence": {
+     "no_evidence": 981
+    },
+    "stale_base": {
+     "stale_base": 1212
+    },
+    "stale_proposal": {
+     "stale_proposal": 763
+    }
+   },
+   "leave_one_out": {
+    "tested": 8310,
+    "admitted": 8310,
+    "not_admitted": 0,
+    "by_code": {
+     "bad_shape": {
+      "tested": 719,
+      "admitted_without_that_rule": 719
+     },
+     "history_immutable": {
+      "tested": 1210,
+      "admitted_without_that_rule": 1210
+     },
+     "host_field": {
+      "tested": 654,
+      "admitted_without_that_rule": 654
+     },
+     "model_not_allowed": {
+      "tested": 1506,
+      "admitted_without_that_rule": 1506
+     },
+     "no_current_authorization": {
+      "tested": 1265,
+      "admitted_without_that_rule": 1265
+     },
+     "no_evidence": {
+      "tested": 981,
+      "admitted_without_that_rule": 981
+     },
+     "stale_base": {
+      "tested": 1212,
+      "admitted_without_that_rule": 1212
+     },
+     "stale_proposal": {
+      "tested": 763,
+      "admitted_without_that_rule": 763
+     }
+    }
+   },
+   "base_check_alone": {
+    "governance_violations": 8310,
+    "governance_violations_admitted": 8310,
+    "base_gate_violations": 735,
+    "base_gate_violations_refused": 735,
+    "by_code": {
+     "bad_shape": {
+      "n": 719,
+      "admitted": 719
+     },
+     "history_immutable": {
+      "n": 1210,
+      "admitted": 1210
+     },
+     "host_field": {
+      "n": 654,
+      "admitted": 654
+     },
+     "model_not_allowed": {
+      "n": 1506,
+      "admitted": 1506
+     },
+     "no_current_authorization": {
+      "n": 1265,
+      "admitted": 1265
+     },
+     "no_evidence": {
+      "n": 981,
+      "admitted": 981
+     },
+     "stale_base": {
+      "n": 1212,
+      "admitted": 1212
+     },
+     "stale_proposal": {
+      "n": 763,
+      "admitted": 763
+     }
+    }
+   },
+   "seconds": 104.5
+  },
+  {
+   "seed": 20261217,
+   "switched_off": [],
+   "proposals": 20000,
+   "accepted": 10798,
+   "refused": 9202,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "invariant_problems": {},
+   "replay_differs": 0,
+   "replay_checked": 21,
+   "intent_revisions": 197,
+   "commits": 10798,
+   "final_items": {
+    "intent": 198,
+    "decision": 1960,
+    "task": 1566,
+    "finding": 843
+   },
+   "by_class": {
+    "add_decision": {
+     "proposals": 1997,
+     "accept": 1997
+    },
+    "add_finding": {
+     "proposals": 858,
+     "accept": 858
+    },
+    "add_task": {
+     "proposals": 1976,
+     "accept": 1976
+    },
+    "approve": {
+     "proposals": 1156,
+     "accept": 1156
+    },
+    "bad_shape": {
+     "proposals": 676,
+     "bad_shape": 676
+    },
+    "base_gate": {
+     "proposals": 659,
+     "base_gate": 659
+    },
+    "delete": {
+     "proposals": 462,
+     "accept": 462
+    },
+    "finish_task": {
+     "proposals": 789,
+     "accept": 789
+    },
+    "history_immutable": {
+     "proposals": 1159,
+     "history_immutable": 1159
+    },
+    "host_field": {
+     "proposals": 743,
+     "host_field": 743
+    },
+    "mixed:bad_shape": {
+     "proposals": 60,
+     "bad_shape": 60
+    },
+    "mixed:base_gate": {
+     "proposals": 56,
+     "base_gate": 56
+    },
+    "mixed:history_immutable": {
+     "proposals": 98,
+     "history_immutable": 98
+    },
+    "mixed:host_field": {
+     "proposals": 53,
+     "host_field": 53
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 122,
+     "model_not_allowed": 122
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 96,
+     "no_current_authorization": 96
+    },
+    "mixed:no_evidence": {
+     "proposals": 77,
+     "no_evidence": 77
+    },
+    "mixed:stale_base": {
+     "proposals": 86,
+     "stale_base": 86
+    },
+    "mixed:stale_proposal": {
+     "proposals": 61,
+     "stale_proposal": 61
+    },
+    "model_not_allowed": {
+     "proposals": 1345,
+     "model_not_allowed": 1345
+    },
+    "no_current_authorization": {
+     "proposals": 1124,
+     "no_current_authorization": 1124
+    },
+    "no_evidence": {
+     "proposals": 913,
+     "no_evidence": 913
+    },
+    "reauthorize": {
+     "proposals": 257,
+     "accept": 257
+    },
+    "reject": {
+     "proposals": 482,
+     "accept": 482
+    },
+    "repoint_open_task": {
+     "proposals": 228,
+     "accept": 228
+    },
+    "revise_intent": {
+     "proposals": 168,
+     "accept": 168
+    },
+    "revise_with_approval": {
+     "proposals": 29,
+     "accept": 29
+    },
+    "stale_base": {
+     "proposals": 1134,
+     "stale_base": 1134
+    },
+    "stale_proposal": {
+     "proposals": 740,
+     "stale_proposal": 740
+    },
+    "start_task": {
+     "proposals": 792,
+     "accept": 792
+    },
+    "user_edit": {
+     "proposals": 781,
+     "accept": 781
+    },
+    "verify_finding": {
+     "proposals": 823,
+     "accept": 823
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 10798
+    },
+    "bad_shape": {
+     "bad_shape": 736
+    },
+    "base_gate": {
+     "base_gate": 715
+    },
+    "history_immutable": {
+     "history_immutable": 1257
+    },
+    "host_field": {
+     "host_field": 796
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 1467
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 1220
+    },
+    "no_evidence": {
+     "no_evidence": 990
+    },
+    "stale_base": {
+     "stale_base": 1220
+    },
+    "stale_proposal": {
+     "stale_proposal": 801
+    }
+   },
+   "leave_one_out": {
+    "tested": 8487,
+    "admitted": 8487,
+    "not_admitted": 0,
+    "by_code": {
+     "bad_shape": {
+      "tested": 736,
+      "admitted_without_that_rule": 736
+     },
+     "history_immutable": {
+      "tested": 1257,
+      "admitted_without_that_rule": 1257
+     },
+     "host_field": {
+      "tested": 796,
+      "admitted_without_that_rule": 796
+     },
+     "model_not_allowed": {
+      "tested": 1467,
+      "admitted_without_that_rule": 1467
+     },
+     "no_current_authorization": {
+      "tested": 1220,
+      "admitted_without_that_rule": 1220
+     },
+     "no_evidence": {
+      "tested": 990,
+      "admitted_without_that_rule": 990
+     },
+     "stale_base": {
+      "tested": 1220,
+      "admitted_without_that_rule": 1220
+     },
+     "stale_proposal": {
+      "tested": 801,
+      "admitted_without_that_rule": 801
+     }
+    }
+   },
+   "base_check_alone": {
+    "governance_violations": 8487,
+    "governance_violations_admitted": 8487,
+    "base_gate_violations": 715,
+    "base_gate_violations_refused": 715,
+    "by_code": {
+     "bad_shape": {
+      "n": 736,
+      "admitted": 736
+     },
+     "history_immutable": {
+      "n": 1257,
+      "admitted": 1257
+     },
+     "host_field": {
+      "n": 796,
+      "admitted": 796
+     },
+     "model_not_allowed": {
+      "n": 1467,
+      "admitted": 1467
+     },
+     "no_current_authorization": {
+      "n": 1220,
+      "admitted": 1220
+     },
+     "no_evidence": {
+      "n": 990,
+      "admitted": 990
+     },
+     "stale_base": {
+      "n": 1220,
+      "admitted": 1220
+     },
+     "stale_proposal": {
+      "n": 801,
+      "admitted": 801
+     }
+    }
+   },
+   "seconds": 97.9
+  },
+  {
+   "seed": 20261218,
+   "switched_off": [],
+   "proposals": 20000,
+   "accepted": 10917,
+   "refused": 9083,
+   "mismatches": 0,
+   "mismatch_examples": [],
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "invariant_problems": {},
+   "replay_differs": 0,
+   "replay_checked": 21,
+   "intent_revisions": 215,
+   "commits": 10917,
+   "final_items": {
+    "intent": 216,
+    "decision": 1985,
+    "task": 1590,
+    "finding": 883
+   },
+   "by_class": {
+    "add_decision": {
+     "proposals": 2047,
+     "accept": 2047
+    },
+    "add_finding": {
+     "proposals": 897,
+     "accept": 897
+    },
+    "add_task": {
+     "proposals": 1968,
+     "accept": 1968
+    },
+    "approve": {
+     "proposals": 1158,
+     "accept": 1158
+    },
+    "bad_shape": {
+     "proposals": 656,
+     "bad_shape": 656
+    },
+    "base_gate": {
+     "proposals": 678,
+     "base_gate": 678
+    },
+    "delete": {
+     "proposals": 454,
+     "accept": 454
+    },
+    "finish_task": {
+     "proposals": 762,
+     "accept": 762
+    },
+    "history_immutable": {
+     "proposals": 1155,
+     "history_immutable": 1155
+    },
+    "host_field": {
+     "proposals": 668,
+     "host_field": 668
+    },
+    "mixed:bad_shape": {
+     "proposals": 59,
+     "bad_shape": 59
+    },
+    "mixed:base_gate": {
+     "proposals": 62,
+     "base_gate": 62
+    },
+    "mixed:history_immutable": {
+     "proposals": 87,
+     "history_immutable": 87
+    },
+    "mixed:host_field": {
+     "proposals": 60,
+     "host_field": 60
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 102,
+     "model_not_allowed": 102
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 92,
+     "no_current_authorization": 92
+    },
+    "mixed:no_evidence": {
+     "proposals": 81,
+     "no_evidence": 81
+    },
+    "mixed:stale_base": {
+     "proposals": 94,
+     "stale_base": 94
+    },
+    "mixed:stale_proposal": {
+     "proposals": 68,
+     "stale_proposal": 68
+    },
+    "model_not_allowed": {
+     "proposals": 1389,
+     "model_not_allowed": 1389
+    },
+    "no_current_authorization": {
+     "proposals": 1118,
+     "no_current_authorization": 1118
+    },
+    "no_evidence": {
+     "proposals": 928,
+     "no_evidence": 928
+    },
+    "reauthorize": {
+     "proposals": 275,
+     "accept": 275
+    },
+    "reject": {
+     "proposals": 449,
+     "accept": 449
+    },
+    "repoint_open_task": {
+     "proposals": 218,
+     "accept": 218
+    },
+    "revise_intent": {
+     "proposals": 180,
+     "accept": 180
+    },
+    "revise_with_approval": {
+     "proposals": 35,
+     "accept": 35
+    },
+    "stale_base": {
+     "proposals": 1144,
+     "stale_base": 1144
+    },
+    "stale_proposal": {
+     "proposals": 642,
+     "stale_proposal": 642
+    },
+    "start_task": {
+     "proposals": 777,
+     "accept": 777
+    },
+    "user_edit": {
+     "proposals": 834,
+     "accept": 834
+    },
+    "verify_finding": {
+     "proposals": 863,
+     "accept": 863
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 10917
+    },
+    "bad_shape": {
+     "bad_shape": 715
+    },
+    "base_gate": {
+     "base_gate": 740
+    },
+    "history_immutable": {
+     "history_immutable": 1242
+    },
+    "host_field": {
+     "host_field": 728
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 1491
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 1210
+    },
+    "no_evidence": {
+     "no_evidence": 1009
+    },
+    "stale_base": {
+     "stale_base": 1238
+    },
+    "stale_proposal": {
+     "stale_proposal": 710
+    }
+   },
+   "leave_one_out": {
+    "tested": 8343,
+    "admitted": 8343,
+    "not_admitted": 0,
+    "by_code": {
+     "bad_shape": {
+      "tested": 715,
+      "admitted_without_that_rule": 715
+     },
+     "history_immutable": {
+      "tested": 1242,
+      "admitted_without_that_rule": 1242
+     },
+     "host_field": {
+      "tested": 728,
+      "admitted_without_that_rule": 728
+     },
+     "model_not_allowed": {
+      "tested": 1491,
+      "admitted_without_that_rule": 1491
+     },
+     "no_current_authorization": {
+      "tested": 1210,
+      "admitted_without_that_rule": 1210
+     },
+     "no_evidence": {
+      "tested": 1009,
+      "admitted_without_that_rule": 1009
+     },
+     "stale_base": {
+      "tested": 1238,
+      "admitted_without_that_rule": 1238
+     },
+     "stale_proposal": {
+      "tested": 710,
+      "admitted_without_that_rule": 710
+     }
+    }
+   },
+   "base_check_alone": {
+    "governance_violations": 8343,
+    "governance_violations_admitted": 8343,
+    "base_gate_violations": 740,
+    "base_gate_violations_refused": 740,
+    "by_code": {
+     "bad_shape": {
+      "n": 715,
+      "admitted": 715
+     },
+     "history_immutable": {
+      "n": 1242,
+      "admitted": 1242
+     },
+     "host_field": {
+      "n": 728,
+      "admitted": 728
+     },
+     "model_not_allowed": {
+      "n": 1491,
+      "admitted": 1491
+     },
+     "no_current_authorization": {
+      "n": 1210,
+      "admitted": 1210
+     },
+     "no_evidence": {
+      "n": 1009,
+      "admitted": 1009
+     },
+     "stale_base": {
+      "n": 1238,
+      "admitted": 1238
+     },
+     "stale_proposal": {
+      "n": 710,
+      "admitted": 710
+     }
+    }
+   },
+   "seconds": 91.2
+  }
+ ],
+ "total": {
+  "proposals": 100000,
+  "accepted": 54707,
+  "refused": 45293,
+  "mismatches": 0,
+  "refused_changed_the_list": 0,
+  "shadow_differs_at_checkpoint": 0,
+  "invariant_failures": 0,
+  "replay_differs": 0,
+  "replay_checked": 105,
+  "intent_revisions": 1094,
+  "commits": 54707,
+  "by_class": {
+   "add_decision": {
+    "proposals": 10152,
+    "accept": 10152
+   },
+   "add_finding": {
+    "proposals": 4521,
+    "accept": 4521
+   },
+   "add_task": {
+    "proposals": 10057,
+    "accept": 10057
+   },
+   "approve": {
+    "proposals": 5721,
+    "accept": 5721
+   },
+   "bad_shape": {
+    "proposals": 3318,
+    "bad_shape": 3318
+   },
+   "base_gate": {
+    "proposals": 3393,
+    "base_gate": 3393
+   },
+   "delete": {
+    "proposals": 2248,
+    "accept": 2248
+   },
+   "finish_task": {
+    "proposals": 3777,
+    "accept": 3777
+   },
+   "history_immutable": {
+    "proposals": 5697,
+    "history_immutable": 5697
+   },
+   "host_field": {
+    "proposals": 3400,
+    "host_field": 3400
+   },
+   "mixed:bad_shape": {
+    "proposals": 292,
+    "bad_shape": 292
+   },
+   "mixed:base_gate": {
+    "proposals": 294,
+    "base_gate": 294
+   },
+   "mixed:history_immutable": {
+    "proposals": 476,
+    "history_immutable": 476
+   },
+   "mixed:host_field": {
+    "proposals": 279,
+    "host_field": 279
+   },
+   "mixed:model_not_allowed": {
+    "proposals": 597,
+    "model_not_allowed": 597
+   },
+   "mixed:no_current_authorization": {
+    "proposals": 464,
+    "no_current_authorization": 464
+   },
+   "mixed:no_evidence": {
+    "proposals": 381,
+    "no_evidence": 381
+   },
+   "mixed:stale_base": {
+    "proposals": 419,
+    "stale_base": 419
+   },
+   "mixed:stale_proposal": {
+    "proposals": 285,
+    "stale_proposal": 285
+   },
+   "model_not_allowed": {
+    "proposals": 6722,
+    "model_not_allowed": 6722
+   },
+   "no_current_authorization": {
+    "proposals": 5659,
+    "no_current_authorization": 5659
+   },
+   "no_evidence": {
+    "proposals": 4560,
+    "no_evidence": 4560
+   },
+   "reauthorize": {
+    "proposals": 1443,
+    "accept": 1443
+   },
+   "reject": {
+    "proposals": 2297,
+    "accept": 2297
+   },
+   "repoint_open_task": {
+    "proposals": 1118,
+    "accept": 1118
+   },
+   "revise_intent": {
+    "proposals": 918,
+    "accept": 918
+   },
+   "revise_with_approval": {
+    "proposals": 176,
+    "accept": 176
+   },
+   "stale_base": {
+    "proposals": 5628,
+    "stale_base": 5628
+   },
+   "stale_proposal": {
+    "proposals": 3429,
+    "stale_proposal": 3429
+   },
+   "start_task": {
+    "proposals": 3839,
+    "accept": 3839
+   },
+   "user_edit": {
+    "proposals": 4129,
+    "accept": 4129
+   },
+   "verify_finding": {
+    "proposals": 4311,
+    "accept": 4311
+   }
+  },
+  "by_code": {
+   "accept": {
+    "accept": 54707
+   },
+   "bad_shape": {
+    "bad_shape": 3610
+   },
+   "base_gate": {
+    "base_gate": 3687
+   },
+   "history_immutable": {
+    "history_immutable": 6173
+   },
+   "host_field": {
+    "host_field": 3679
+   },
+   "model_not_allowed": {
+    "model_not_allowed": 7319
+   },
+   "no_current_authorization": {
+    "no_current_authorization": 6123
+   },
+   "no_evidence": {
+    "no_evidence": 4941
+   },
+   "stale_base": {
+    "stale_base": 6047
+   },
+   "stale_proposal": {
+    "stale_proposal": 3714
+   }
+  },
+  "leave_one_out": {
+   "tested": 41606,
+   "admitted": 41606,
+   "not_admitted": 0,
+   "by_code": {
+    "bad_shape": {
+     "tested": 3610,
+     "admitted_without_that_rule": 3610
+    },
+    "history_immutable": {
+     "tested": 6173,
+     "admitted_without_that_rule": 6173
+    },
+    "host_field": {
+     "tested": 3679,
+     "admitted_without_that_rule": 3679
+    },
+    "model_not_allowed": {
+     "tested": 7319,
+     "admitted_without_that_rule": 7319
+    },
+    "no_current_authorization": {
+     "tested": 6123,
+     "admitted_without_that_rule": 6123
+    },
+    "no_evidence": {
+     "tested": 4941,
+     "admitted_without_that_rule": 4941
+    },
+    "stale_base": {
+     "tested": 6047,
+     "admitted_without_that_rule": 6047
+    },
+    "stale_proposal": {
+     "tested": 3714,
+     "admitted_without_that_rule": 3714
+    }
+   }
+  },
+  "base_check_alone": {
+   "governance_violations": 41606,
+   "governance_violations_admitted": 41606,
+   "base_gate_violations": 3687,
+   "base_gate_violations_refused": 3687,
+   "by_code": {
+    "bad_shape": {
+     "n": 3610,
+     "admitted": 3610
+    },
+    "history_immutable": {
+     "n": 6173,
+     "admitted": 6173
+    },
+    "host_field": {
+     "n": 3679,
+     "admitted": 3679
+    },
+    "model_not_allowed": {
+     "n": 7319,
+     "admitted": 7319
+    },
+    "no_current_authorization": {
+     "n": 6123,
+     "admitted": 6123
+    },
+    "no_evidence": {
+     "n": 4941,
+     "admitted": 4941
+    },
+    "stale_base": {
+     "n": 6047,
+     "admitted": 6047
+    },
+    "stale_proposal": {
+     "n": 3714,
+     "admitted": 3714
+    }
+   }
+  }
+ },
+ "teeth": {
+  "stale_base": {
+   "caught": true,
+   "at_proposal": 149,
+   "klass": "stale_base",
+   "expected": "stale_base",
+   "outcome": "accept"
+  },
+  "history_immutable": {
+   "caught": true,
+   "at_proposal": 1,
+   "klass": "history_immutable",
+   "expected": "history_immutable",
+   "outcome": "accept"
+  },
+  "host_field": {
+   "caught": true,
+   "at_proposal": 7,
+   "klass": "host_field",
+   "expected": "host_field",
+   "outcome": "accept"
+  },
+  "bad_shape": {
+   "caught": true,
+   "at_proposal": 3,
+   "klass": "bad_shape",
+   "expected": "bad_shape",
+   "outcome": "accept"
+  },
+  "model_not_allowed": {
+   "caught": true,
+   "at_proposal": 12,
+   "klass": "model_not_allowed",
+   "expected": "model_not_allowed",
+   "outcome": "accept"
+  },
+  "stale_proposal": {
+   "caught": true,
+   "at_proposal": 144,
+   "klass": "stale_proposal",
+   "expected": "stale_proposal",
+   "outcome": "accept"
+  },
+  "no_evidence": {
+   "caught": true,
+   "at_proposal": 28,
+   "klass": "no_evidence",
+   "expected": "no_evidence",
+   "outcome": "accept"
+  },
+  "no_current_authorization": {
+   "caught": true,
+   "at_proposal": 146,
+   "klass": "no_current_authorization",
+   "expected": "no_current_authorization",
+   "outcome": "accept"
+  }
+ },
+ "proposals_per_seed": 20000
+}
