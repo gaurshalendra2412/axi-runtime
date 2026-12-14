@@ -91,10 +91,30 @@ def test_the_files_the_page_names_exist_and_the_wording_rules_hold():
     assert "short jobs and long, from the first step" in TEXT
     assert "@" not in TEXT and "gen-lang-client" not in TEXT
     assert TEXT.rstrip().endswith("*Not run yet.*") and "\n## Result\n" in TEXT                       # nothing above the Result line is edited after a run
-    assert "Test 55" in TEXT.splitlines()[0] and "written BEFORE any run" in TEXT.splitlines()[0]
+    assert "Test 55" in TEXT.splitlines()[0] and "written before the run" in TEXT.splitlines()[0] and "model was changed after a pilot on 14 Dec 2026" in TEXT.splitlines()[0]
     # the lines the runner will print: twelve predictions, each with a probability
     preds = re.findall(r"^(\d+)\. \[(guard|claim)\] .*\((\d+) %\)$", HEAD, flags=re.M)
     assert [int(p[0]) for p in preds] == list(range(1, 13)) and all(0 < int(p[2]) < 100 for p in preds)
+
+
+def test_the_model_on_the_page_is_the_model_of_the_script_and_the_pilot_figures_are_those_of_the_stream():
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    from benchmarks import trilemma_sqlite_kaggle as k
+    assert k.MODEL == "Qwen/Qwen2.5-14B-Instruct-AWQ" and "Model `%s`" % k.MODEL in TEXT and "Qwen2.5-7B" in TEXT              # the old model is named once, under the pilot
+    assert TEXT.count("`Qwen/Qwen2.5-7B-Instruct`") == 1 and "## Pilot, and why the model changed (14 Dec 2026)" in TEXT
+    first60, first26 = S["items"][:60], S["items"][:26]
+    valid60, bad60 = [i for i in first60 if i["valid"]], [i for i in first60 if not i["valid"]]
+    assert (len(valid60), len(bad60), sum(i["kind"] == "place_order" for i in valid60)) == (52, 8, 20)
+    assert "the 52 valid requests" in TEXT and "the 20 `place_order`" in TEXT and "the 8 bad requests" in TEXT
+    assert (sum(i["valid"] for i in first26), [i["step"] for i in first26 if not i["valid"]]) == (24, [22, 24]) and "24 valid requests and 2 bad ones, steps 22 and 24" in TEXT
+    # the rows of the pilot table add up: valid + bad = all, for each model
+    table = re.findall(r"^\| (right, all 60|right, the 52 valid requests|of them, the 20 `place_order`|right, the 8 bad requests) \| (\d+) \| (\d+) \|$", TEXT, flags=re.M)
+    got = {name: (int(a), int(b)) for name, a, b in table}
+    assert len(got) == 4
+    for col in (0, 1):
+        assert got["right, all 60"][col] == got["right, the 52 valid requests"][col] + got["right, the 8 bad requests"][col]
+        assert got["of them, the 20 `place_order`"][col] <= got["right, the 52 valid requests"][col]
+    assert got["right, all 60"] == (33, 49)
 
 
 if __name__ == "__main__":

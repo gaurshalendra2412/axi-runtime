@@ -333,13 +333,13 @@ def free_port():
 
 
 def test_the_server_command_has_the_flags_of_the_plan_page():
-    srv = vb.VLLMServer("Qwen/Qwen2.5-7B-Instruct", port=8123, log_path="x.log")
-    assert srv.cmd == ["vllm", "serve", "Qwen/Qwen2.5-7B-Instruct", "--dtype", "half", "--tensor-parallel-size", "2", "--enable-prefix-caching", "--max-model-len", "32768",
+    srv = vb.VLLMServer("Qwen/Qwen2.5-14B-Instruct-AWQ", port=8123, log_path="x.log")
+    assert srv.cmd == ["vllm", "serve", "Qwen/Qwen2.5-14B-Instruct-AWQ", "--dtype", "half", "--tensor-parallel-size", "2", "--enable-prefix-caching", "--max-model-len", "32768",
                        "--enable-prompt-tokens-details", "--port", "8123"]
     page = open(os.path.join(HERE, "..", "..", "docs", "TRILEMMA_SQLITE_TEST.md"), encoding="utf-8").read()
     assert "`--dtype half --tensor-parallel-size 2 --enable-prefix-caching --max-model-len 32768`" in page
     assert vb.VLLMServer("m", tp=1, max_len=1000, extra=["--x"]).cmd[-1] == "--x"
-    assert srv.backend.base == "http://127.0.0.1:8123" and srv.backend.model == "Qwen/Qwen2.5-7B-Instruct" and srv.backend.constrained is True
+    assert srv.backend.base == "http://127.0.0.1:8123" and srv.backend.model == "Qwen/Qwen2.5-14B-Instruct-AWQ" and srv.backend.constrained is True
     assert vb.VLLMServer("m", constrained=False).backend.constrained is False
 
 

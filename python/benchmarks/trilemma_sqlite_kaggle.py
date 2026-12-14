@@ -10,7 +10,7 @@ In the notebook (Settings: Accelerator "GPU T4 x2", Internet "On"), one cell eac
 (Some vLLM versions ask for `!vllm download-kernels` after the install; the script says so if the server does not start. The clone must be a checkout that holds
 python/axi/trilemma; if the benchmark is on a branch, add `-b <branch>`.)
 
-What it does: for each arm in turn (kept chat, compacted chat, host-held state) it starts `vllm serve Qwen/Qwen2.5-7B-Instruct --dtype half --tensor-parallel-size 2
+What it does: for each arm in turn (kept chat, compacted chat, host-held state) it starts `vllm serve Qwen/Qwen2.5-14B-Instruct-AWQ --dtype half --tensor-parallel-size 2
 --enable-prefix-caching --max-model-len 32768` (a fresh server for each arm, so each starts with a cold prefix cache), sends the 300 requests of seed 20261213, and writes
 every call to the trace, /kaggle/working/trace_20261213.jsonl. Then it writes result.md, result.json and trilemma-sqlite.svg next to it, and a zip of the three files and
 the trace.
@@ -35,7 +35,7 @@ from axi.trilemma.stream import make_stream                             # noqa: 
 from axi.trilemma.trace import Trace, TraceError                        # noqa: E402
 from axi.trilemma.vllm_backend import BackendError, VLLMServer          # noqa: E402
 
-MODEL = "Qwen/Qwen2.5-7B-Instruct"
+MODEL = "Qwen/Qwen2.5-14B-Instruct-AWQ"          # 4-bit AWQ weights; vLLM reads that from the model's own config. Why not the 7B: the plan page, "Pilot, and why the model changed"
 SMOKE_STEPS = 26
 
 
@@ -98,7 +98,7 @@ def main(argv=None):
         info = dict(backend="vllm", model=a.model, constrained=not a.no_constrained, engine=engine)
 
         def factory(name):
-            print("[%s] starting the server (the model loads from the Hugging Face cache, or is downloaded the first time: about 15 GB)" % name)
+            print("[%s] starting the server (the model loads from the Hugging Face cache, or is downloaded the first time: about 10 GB)" % name)
             return VLLMServer(a.model, a.port, os.path.join(a.out, "vllm_%s.log" % name), tp=a.tp, constrained=not a.no_constrained).start()
     trace = Trace(trace_path)
     t0 = time.time()
