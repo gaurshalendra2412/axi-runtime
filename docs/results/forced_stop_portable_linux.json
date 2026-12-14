@@ -1,0 +1,119 @@
+{
+ "axi": {
+  "before": {
+   "runs": 400,
+   "errors": 0,
+   "recovered_the_expected_revision": 400,
+   "steps_where_the_step_changed_the_list": 359,
+   "final_same_as_uninterrupted": 400,
+   "held_true_at_every_step_to_the_end": 400,
+   "prompts_same_at_every_step_to_the_end": 400,
+   "orphan_tmp_file_left_unread": 400,
+   "recover_ms_median": 0.15485499994838392,
+   "recover_ms_max": 0.4453649999618392,
+   "recover_ms_median_last_20_steps": 0.1671785000212367,
+   "stopped": 400
+  },
+  "after": {
+   "runs": 400,
+   "errors": 0,
+   "recovered_the_expected_revision": 400,
+   "steps_where_the_step_changed_the_list": 359,
+   "final_same_as_uninterrupted": 400,
+   "held_true_at_every_step_after_redelivery": 400,
+   "prompts_same_after_redelivery": 400,
+   "redelivered_prompt_same": 41,
+   "no_redelivery_held_true": 400,
+   "no_redelivery_prompts_same": 400,
+   "no_redelivery_final_same": 400,
+   "recover_ms_median": 0.15840750000961634,
+   "recover_ms_max": 0.3607099999953789,
+   "recover_ms_median_last_20_steps": 0.205691500013927,
+   "stopped": 400
+  },
+  "control_not_killed": {
+   "runs": 21,
+   "errors": 0,
+   "recovered_the_expected_revision": 21,
+   "steps_where_the_step_changed_the_list": 20,
+   "final_same_as_uninterrupted": 21,
+   "held_true_at_every_step_to_the_end": 21,
+   "prompts_same_at_every_step_to_the_end": 21,
+   "acknowledged": 21,
+   "recover_ms_median": 0.16257900006166892,
+   "recover_ms_max": 0.2608479999253177,
+   "recover_ms_median_last_20_steps": 0.18071549999376657
+  },
+  "whole_run_of_400_steps": {
+   "write_ms_mean": 0.25169131749890994,
+   "write_ms_max": 3.1688509999412418,
+   "bytes": 2259
+  }
+ },
+ "sqlite": {
+  "before": {
+   "runs": 400,
+   "errors": 0,
+   "recovered_the_expected_revision": 400,
+   "steps_where_the_step_changed_the_list": 359,
+   "final_same_as_uninterrupted": 400,
+   "held_true_at_every_step_to_the_end": 400,
+   "prompts_same_at_every_step_to_the_end": 400,
+   "orphan_tmp_file_left_unread": 0,
+   "recover_ms_median": 8.450107999976808,
+   "recover_ms_max": 30.470405000073697,
+   "recover_ms_median_last_20_steps": 19.385552000017015,
+   "stopped": 400
+  },
+  "after": {
+   "runs": 400,
+   "errors": 0,
+   "recovered_the_expected_revision": 400,
+   "steps_where_the_step_changed_the_list": 359,
+   "final_same_as_uninterrupted": 400,
+   "held_true_at_every_step_after_redelivery": 400,
+   "prompts_same_after_redelivery": 400,
+   "redelivered_prompt_same": 41,
+   "no_redelivery_held_true": 400,
+   "no_redelivery_prompts_same": 400,
+   "no_redelivery_final_same": 400,
+   "recover_ms_median": 7.508840999946642,
+   "recover_ms_max": 45.58964500006368,
+   "recover_ms_median_last_20_steps": 15.763461000005918,
+   "stopped": 400
+  },
+  "control_not_killed": {
+   "runs": 21,
+   "errors": 0,
+   "recovered_the_expected_revision": 21,
+   "steps_where_the_step_changed_the_list": 20,
+   "final_same_as_uninterrupted": 21,
+   "held_true_at_every_step_to_the_end": 21,
+   "prompts_same_at_every_step_to_the_end": 21,
+   "acknowledged": 21,
+   "recover_ms_median": 4.1925599999785845,
+   "recover_ms_max": 12.948979999919175,
+   "recover_ms_median_last_20_steps": 11.06634050000821
+  },
+  "whole_run_of_400_steps": {
+   "write_ms_mean": 0.1790925324945647,
+   "write_ms_max": 1.046507999944879,
+   "bytes": 86016,
+   "wal_bytes": 3452592
+  },
+  "whole_run_of_400_steps_synchronous_off": {
+   "write_ms_mean": 0.015461384998900483,
+   "write_ms_max": 0.20823600004860054,
+   "bytes": 86016,
+   "wal_bytes": 3452592
+  }
+ },
+ "seconds": 302.175529015,
+ "machine": {
+  "system": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "sqlite": "3.53.1",
+  "stopped_by": "SIGKILL",
+  "exit_code_of_a_stopped_child": -9
+ }
+}
