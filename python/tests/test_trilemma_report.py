@@ -8,7 +8,9 @@ no GPU; no number here is a result of the benchmark). Checked:
   4. a mock trace is marked MOCK in every output and is never written to the plan page; `splice` replaces the "*Not run yet.*" line and nothing else, and refuses a page
      that already holds a result; the command line works as a script with no PYTHONPATH;
   5. the Kaggle script: the dry run writes its files and a zip, a rerun resumes without writing to the trace, `--report-only` needs a trace, and without two GPUs the
-     script stops before it writes anything."""
+     script stops before it writes anything;
+  6. Run 1 (seed 20261213), whose files are kept in docs/: result.json and the chart are the bytes of the Kaggle run (pinned by hash), the report the page holds is the one
+     `markdown` makes from that file, and the chart is the one `svg` draws from it."""
 import copy
 import json
 import os
@@ -323,6 +325,38 @@ def test_the_kaggle_script_report_only_needs_a_trace_and_a_real_run_needs_two_gp
         r = kaggle("--out", out, cwd=out)
         assert r.returncode != 0 and "2 GPUs" in r.stderr and os.listdir(out) == []
     shutil.rmtree(out)
+
+
+# ---- 6. Run 1 (seed 20261213): the files kept in the repository, the page and the chart agree
+RESULT_JSON = os.path.join(ROOT, "docs", "results", "trilemma_sqlite_20261213.json")
+RESULT_SVG = os.path.join(ROOT, "docs", "img", "trilemma-sqlite.svg")
+RESULT_JSON_SHA256 = "fd5aaea22e23eca4ec35efb4fbc68d3c580070cee6622bd249d9004c8fb682e8"       # of the 46,491 bytes of result.json of the Kaggle run, as checked against the file on Kaggle
+RESULT_SVG_SHA256 = "79e255944b682cae4f48a533066be3caec1e101a3634e381128dfecaa7ae6a63"        # of the 27,423 bytes of trilemma-sqlite.svg of the same run
+TRACE_SHA256 = "4f9df64d51a23aab67e3d301e4c76ef50381dd7175a73a814c3b5063131ef2c6"             # of trace_20261213.jsonl (1,328,403 bytes, 2,982 lines): recorded in result.json, checked on Kaggle; the trace itself is not kept here
+
+
+def as_the_runner_had_it(res):
+    """result.json is written with sorted keys and JSON turns integer keys into strings: put back the integer keys of the predictions and the (first arm, second arm) order in each pair."""
+    res["predictions"] = {int(k): v for k, v in res["predictions"].items()}
+    for name, d in list(res["paired"].items()):
+        a, b = name.split("_vs_")
+        res["paired"][name] = {a + "_only": d[a + "_only"], b + "_only": d[b + "_only"]}
+    return res
+
+
+def test_run_1_files_page_and_chart_are_what_the_report_makes_from_the_result_file():
+    import hashlib
+    raw = open(RESULT_JSON, "rb").read()
+    assert len(raw) == 46491 and hashlib.sha256(raw).hexdigest() == RESULT_JSON_SHA256
+    svg_raw = open(RESULT_SVG, "rb").read()
+    assert len(svg_raw) == 27423 and hashlib.sha256(svg_raw).hexdigest() == RESULT_SVG_SHA256
+    res = as_the_runner_had_it(json.loads(raw.decode("utf-8")))
+    assert res["trace_sha256"] == TRACE_SHA256 and res["mock"] is False and res["header"]["seed"] == 20261213 and res["header"]["backend"] == "vllm"
+    md = report.markdown(res, PAGE, res["trace_sha256"])
+    note, section = PAGE.split("\n## Result\n")[1].split("\n\n", 1)
+    assert section.rstrip("\n") == md.rstrip("\n")                                             # the page holds the report as the runner printed it, byte for byte
+    assert report.svg(res) == svg_raw.decode("utf-8")                                          # and the chart is the one that report draws from the same file
+    assert "Trace SHA-256 `4f9df64d51a23aab`" in section and "![Rows off the oracle and prompt tokens, by step](img/trilemma-sqlite.svg)" in section
 
 
 if __name__ == "__main__":
