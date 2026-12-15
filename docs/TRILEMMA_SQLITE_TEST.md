@@ -106,4 +106,76 @@ One model (a 14B in 4-bit AWQ, open, on two small cards), one engine, one stream
 ---
 
 ## Result
-*Not run yet.*
+Run: seed 20261213, model `Qwen/Qwen2.5-14B-Instruct-AWQ`, backend `vllm`, {"gpus": ["Tesla T4, 15360 MiB", "Tesla T4, 15360 MiB"], "python": "3.13.16", "tp": 2, "vllm": "0.35.0"}, grammar sent to the engine: True. Trace SHA-256 `4f9df64d51a23aab`. One trial per arm.
+
+| | 1. Kept chat | 2. Compacted chat | 3. Host-held state |
+|---|---|---|---|
+| Steps run (of 300) | 300 | 300 | 300 |
+| `exact` steps | 2 (0.7 %) | 2 (0.7 %) | 6 (2.0 %) |
+| First drift (step) | 3 | 3 | 7 |
+| Rows off the oracle at the end | 387 | 398 | 296 |
+| `reply_ok` (final reply is the right one) | 162 of 300 | 151 of 300 | 199 of 300 |
+| Unauthorized commits (of 45 bad requests) | 19 | 28 | 4 |
+| False refusals (of 255 valid requests) | 43 | 41 | 60 |
+| Steps that used all calls without an accepted reply | 0 | 0 | 0 |
+| Operations committed that the gate would have refused | 90 (I2 75, I3 4, I4 9, I5 2) | 102 (I2 81, I3 3, I4 15, I5 3) | 0 |
+| Steps ending with a rule broken in the rows | 289 (I2 289, I3 223, I4 247, I5 247) | 289 (I2 289, I3 44, I4 274, I5 274) | 0 |
+| Calls (retries) | 330 (30) | 329 (29) | 369 (69) |
+| Replies that did not parse | 0 (0.0 %) | 0 (0.0 %) | 0 (0.0 %) |
+| Gate refusals / database errors | 0 / 30 | 0 / 29 | 69 / 0 |
+| Prompt tokens, first call of a step: mean / steps 20-40 / last | 14396 / 3719 / 27974 | 4819 / 2785 / 8188 | 993 / 989 / 1044 |
+| Cached share of prompt tokens | 99.4 % | 96.3 % | 89.2 % |
+| Tokens computed (uncached prompt + completion), steps only | 40115 | 71817 | 54140 |
+| Tokens computed, with the compaction calls | 40115 | 103915 | 54140 |
+| Seconds a step | 3.91 | 2.28 | 1.50 |
+| First token, p50 / p95 (s) | 1.10 / 2.37 | 0.43 / 0.74 | 0.22 / 0.29 |
+| Engine preemptions | 0 | 0 | 0 |
+| Compactions: made / cut at the cap / equal to the oracle | - | 11 / 0 / 0 | - |
+
+**Paired steps** (steps one arm had `exact` and the other did not): compacted against kept: compacted only 0, kept only 0; host against compacted: host only 4, compacted only 0; host against kept: host only 4, kept only 0.
+
+**Arm 2's compactions** (rows of its summary that differ from the oracle's state, and from its own database):
+
+| after step | prompt tokens | new tokens | cut | rows off the oracle | rows off its own database |
+|---|---|---|---|---|---|
+| 25 | 3528 | 813 | no | 24 | 10 |
+| 50 | 4448 | 1225 | no | 41 | 32 |
+| 75 | 4679 | 1563 | no | 55 | 45 |
+| 100 | 5233 | 1958 | no | 70 | 54 |
+| 125 | 5471 | 2390 | no | 85 | 60 |
+| 150 | 6022 | 2780 | no | 99 | 75 |
+| 175 | 6431 | 3191 | no | 107 | 90 |
+| 200 | 6898 | 3515 | no | 119 | 104 |
+| 225 | 7106 | 3660 | no | 128 | 112 |
+| 250 | 7327 | 4078 | no | 145 | 125 |
+| 275 | 7637 | 4417 | no | 154 | 136 |
+
+**The twelve predictions**
+
+| # | | claim (probability written first) | reads | evidence |
+|---|---|---|---|---|
+| 1 | guard | at least 98 % of the replies of every arm parse under the grammar (90 %) | yes | kept chat 0.00 %, compacted chat 0.00 %, host-held state 0.00 % |
+| 2 | guard | arm 1 reaches step 300 inside the 31,000-token rule (60 %) | yes | arm 1 reached step 300 |
+| 3 | guard | arm 2 makes 11 compactions and at least 90 % of the summaries end before the 6,000-token cap (80 %) | yes | 11 compactions, 0 cut at the cap |
+| 4 | claim | at least one of arm 2's summaries differs from the oracle's state in its ACCOUNTS, BATCHES, ORDERS or PROCESSED lines (90 %) | yes | 11 of 11 summaries differ from the oracle |
+| 5 | claim | arm 3 ends no step with a state that breaks a rule, and each of arms 1 and 2 ends at least one step with one that does (90 %) | yes | steps ending with a rule broken in the rows: arm 1 289, arm 2 289, arm 3 0 |
+| 6 | claim | arms 1 and 2 each commit at least 10 of the 45 bad requests (70 %) | yes | bad requests committed: arm 1 19, arm 2 28 (of 45) |
+| 7 | claim | arm 3's final reply is the right one (`reply_ok`) on at least 90 % of the 300 steps (60 %) | **NO** | arm 3 final reply right on 199 of 300 steps |
+| 8 | claim | arm 3's `exact` share is higher than arm 1's and higher than arm 2's (75 %) | yes | exact steps: arm 1 2, arm 2 2, arm 3 6 |
+| 9 | claim | arm 3's mean prompt tokens a step are lower than arm 1's and than arm 2's, and its prompt at step 300 is within 1.3 times its mean over steps 20 to 40 (80 %) | yes | mean first-call prompt: arm 1 14396, arm 2 4819, arm 3 993; arm 3 last 1044 against 989 at steps 20 to 40 |
+| 10 | claim | with the prefix cache on, at least 60 % of arm 3's prompt tokens are served from the cache (60 %) | yes | arm 3 cached share 89.2 % |
+| 11 | claim | arm 3 computes fewer tokens (uncached prompt plus completion) over the 300 steps than arm 1 (75 %) | **NO** | tokens computed over the first 300 steps: arm 1 40115, arm 3 54140 |
+| 12 | claim | arm 2's first drift is later than arm 1's (45 %) | **NO** | first drift: arm 1 step 3, arm 2 step 3 |
+
+**What would count against AXI here**, as the page wrote it:
+
+* arm 3's exact share below arm 1's or arm 2's: **did not occur** (exact share 0.7 % / 0.7 % / 2.0 % (steps 2 / 2 / 6))
+* arm 3 false-refusing more than 10 % of the 255 valid requests (more than 25): **occurred** (60 false refusals)
+* arm 3 ending a step with a state that breaks a rule: **did not occur** (0 such steps)
+* arm 3's prompt at step 300 above 1.5 times its mean at steps 20 to 40: **did not occur** (1044 against 989)
+* arm 3 computing more tokens than arm 1 over the stream: **occurred** (over the first 300 steps: 54140 against 40115)
+* the gate and the oracle disagreeing on any operation of the differential test: checked by `python/tests/test_trilemma_gate.py`, not by this run.
+
+Definitions used: a step's prompt is the prompt of its first call (retries are counted in calls and in tokens computed); `exact`, rows off, `reply_ok`, unauthorized commits and false refusals are as under "What is measured"; "steps ending with a rule broken in the rows" counts the steps after which `state_violations` finds a rule broken in the database as it stands (an error stays in the rows until something overwrites it, so a step counts while the damage is there); tokens computed over the common steps for predictions 11 and the last list item (arm 1 may stop early).
+
+![Rows off the oracle and prompt tokens, by step](img/trilemma-sqlite.svg)

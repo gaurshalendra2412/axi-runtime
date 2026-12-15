@@ -1,6 +1,7 @@
 """Checks that docs/TRILEMMA_SQLITE_TEST.md says what the stream, the oracle and the database say (the figures under "What I read before writing this page"),
 that the files it names exist (except any it says is still to be written), and that the wording rules hold. No model is called and there is no network."""
 import collections
+import hashlib
 import os
 import re
 import statistics
@@ -16,6 +17,7 @@ PAGE = os.path.join(ROOT, "docs", "TRILEMMA_SQLITE_TEST.md")
 S = stream.make_stream()
 TEXT = open(PAGE, encoding="utf-8").read()
 HEAD = TEXT.split("\n## Result")[0]
+HEAD_SHA256 = "412d3da7d71a8f724673e551abd4ce1618da10006abf2bf1a8766e41a508f979"      # the page above its Result line, as it stood when the Result was written
 NOT_WRITTEN_YET = set()
 
 
@@ -90,7 +92,11 @@ def test_the_files_the_page_names_exist_and_the_wording_rules_hold():
     assert "Rajnish Choubey" in TEXT and "for the company that runs the model, not for end users" in TEXT and "developers can already use it in their own projects" in TEXT
     assert "short jobs and long, from the first step" in TEXT
     assert "@" not in TEXT and "gen-lang-client" not in TEXT
-    assert TEXT.rstrip().endswith("*Not run yet.*") and "\n## Result\n" in TEXT                       # nothing above the Result line is edited after a run
+    # nothing above the Result line is edited after a run: the text above it is pinned by hash, and the Result is the report of a real run (never a mock, never the placeholder)
+    assert hashlib.sha256(HEAD.encode()).hexdigest() == HEAD_SHA256 and TEXT.count("\n## Result\n") == 1
+    result = TEXT.split("\n## Result\n")[1]
+    assert "*Not run yet.*" not in TEXT and "MOCK" not in TEXT and result.startswith("Run: seed 20261213, model `Qwen/Qwen2.5-14B-Instruct-AWQ`, backend `vllm`") and "Trace SHA-256 `4f9df64d51a23aab`" in result
+    assert result.rstrip().endswith("![Rows off the oracle and prompt tokens, by step](img/trilemma-sqlite.svg)")
     assert "Test 55" in TEXT.splitlines()[0] and "written before the run" in TEXT.splitlines()[0] and "model was changed after a pilot on 14 Dec 2026" in TEXT.splitlines()[0]
     # the lines the runner will print: twelve predictions, each with a probability
     preds = re.findall(r"^(\d+)\. \[(guard|claim)\] .*\((\d+) %\)$", HEAD, flags=re.M)

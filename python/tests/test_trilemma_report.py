@@ -28,6 +28,14 @@ from axi.trilemma.backends import MockBackend  # noqa: E402
 
 PAGE_PATH = os.path.join(ROOT, "docs", "TRILEMMA_SQLITE_TEST.md")
 PAGE = open(PAGE_PATH, encoding="utf-8").read()
+# The page as it stood before any run: everything above the Result line (pinned by hash in test_trilemma_page.py) and the placeholder. The splice tests work on this,
+# because the page itself now holds the result of the run of seed 20261213 and `splice` refuses a page that already holds one.
+PRE_RUN = PAGE.split("\n## Result")[0] + "\n## Result\n*Not run yet.*\n"
+
+
+def write_pre_run(path):
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(PRE_RUN)
 S = stream.make_stream()
 ARMS = list(run.ARM_ORDER)
 _cache = {}
@@ -205,13 +213,13 @@ def test_a_mock_trace_is_marked_in_every_output_and_never_written_to_the_page():
     d, path = made()
     out, pagedir = tmpdir(), tmpdir()
     page = os.path.join(pagedir, "TRILEMMA_SQLITE_TEST.md")
-    shutil.copy(PAGE_PATH, page)
+    write_pre_run(page)
     try:
         report.main(["--trace", path, "--out", out, "--page", page, "--splice-page"])
         assert False
     except SystemExit as e:
         assert "mock" in str(e)
-    assert open(page, encoding="utf-8").read() == PAGE and not os.path.exists(os.path.join(pagedir, "img"))
+    assert open(page, encoding="utf-8").read() == PRE_RUN and not os.path.exists(os.path.join(pagedir, "img"))
     assert os.path.exists(os.path.join(out, "result.md")) is True                # the outputs of the report itself are written, marked
     md, js, svg = (open(os.path.join(out, n), encoding="utf-8").read() for n in ("result.md", "result.json", "trilemma-sqlite.svg"))
     assert md.startswith("> **MOCK RUN: not a result.**") and "MOCK RUN: not a result" in svg and json.loads(js)["mock"] is True
@@ -220,11 +228,16 @@ def test_a_mock_trace_is_marked_in_every_output_and_never_written_to_the_page():
 
 
 def test_splice_replaces_only_the_not_run_line_and_refuses_a_page_with_a_result():
-    assert PAGE.rstrip("\n").endswith("\n## Result\n*Not run yet.*")
+    assert PRE_RUN.rstrip("\n").endswith("\n## Result\n*Not run yet.*")
     section = "Run: seed 1.\n\n| a | b |\n"
-    out = report.splice(PAGE, section)
-    assert out.startswith(PAGE.rstrip("\n").rsplit("\n", 1)[0] + "\n") and out.endswith("| a | b |\n") and "*Not run yet.*" not in out
-    assert out.count("## Result") == 1 and len(out.rstrip("\n").split("\n")) == len(PAGE.rstrip("\n").split("\n")) - 1 + len(section.rstrip("\n").split("\n"))
+    out = report.splice(PRE_RUN, section)
+    assert out.startswith(PRE_RUN.rstrip("\n").rsplit("\n", 1)[0] + "\n") and out.endswith("| a | b |\n") and "*Not run yet.*" not in out
+    assert out.count("## Result") == 1 and len(out.rstrip("\n").split("\n")) == len(PRE_RUN.rstrip("\n").split("\n")) - 1 + len(section.rstrip("\n").split("\n"))
+    try:
+        report.splice(PAGE, section)                                    # the page itself now holds a result: refused
+        assert False
+    except ValueError as e:
+        assert "already there" in str(e)
     try:
         report.splice(out, section)
         assert False
@@ -241,7 +254,7 @@ def test_a_trace_of_a_real_backend_is_spliced_into_a_copy_of_the_page_once():
     d, path = made(backend="vllm")                       # replies of the mock, header of a real run: only the report's branch on the backend name is tested
     out, pagedir = tmpdir(), tmpdir()
     page = os.path.join(pagedir, "TRILEMMA_SQLITE_TEST.md")
-    shutil.copy(PAGE_PATH, page)
+    write_pre_run(page)
     report.main(["--trace", path, "--out", out, "--page", page, "--splice-page"])
     new = open(page, encoding="utf-8").read()
     assert "MOCK" not in new and "*Not run yet.*" not in new and new.startswith(PAGE.split("## Result")[0]) and "Trace SHA-256" in new and new.rstrip().endswith("by step](img/trilemma-sqlite.svg)")
