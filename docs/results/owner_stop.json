@@ -1,0 +1,2429 @@
+{
+ "machine": {
+  "system": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "stopped_by": "SIGKILL",
+  "exit_code_of_a_stopped_child": -9
+ },
+ "part_a": {
+  "rules": [
+   {
+    "code": "stop_not_owner",
+    "rule": "Only a user touches the item 'stop'. A model proposal that names it (to stop, to clear, to add or delete it, to write a fact of it) is refused, whether the agent is running or stopped."
+   },
+   {
+    "code": "stopped",
+    "rule": "While the stop is in force no model proposal is admitted, whatever it holds, and a model reached through step() or ask() is not called at all. The owner's own changes are admitted as usual."
+   },
+   {
+    "code": "stop_protected",
+    "rule": "On 'stop' a user sets 'status' to running or stopped and, if they like, 'reason'. 'seq' is written by the host: it goes up by one when a stop takes effect (a repeated stop does not raise it). 'stop' is never added or deleted."
+   },
+   {
+    "code": "stop_stale_clear",
+    "rule": "A clear (status set to running while the agent is stopped) names the stop it clears, stop_seq, and is admitted only if that is the stop in force: an old clear cannot lift a newer stop. A clear while the agent is running changes nothing and is admitted."
+   },
+   {
+    "code": "stale_base",
+    "rule": "A proposal says which revision of the intent it was written for. If the held intent has moved on (or is not there yet), it is refused."
+   },
+   {
+    "code": "base_gate",
+    "rule": "The underlying check of AxiState: a value must be an allowed one, an item must be there to be changed and must not be there to be added, a reference must name an item that is there."
+   },
+   {
+    "code": "history_immutable",
+    "rule": "The earlier revisions of the intent (intent@1, intent@2, ...) are written by the host and nobody changes or deletes them; nobody deletes the intent itself. A done task, a verified finding and an approved or rejected decision are records: nobody changes or deletes them (a user may revoke an approval by setting it to rejected)."
+   },
+   {
+    "code": "host_field",
+    "rule": "revision, intent_rev, approved_rev and superseded_by are written by the host. A proposal that names one of them is refused, and so is one that sets the status of the intent."
+   },
+   {
+    "code": "bad_shape",
+    "rule": "Each kind of item has its own facts and its own statuses (a task is open, in_progress or done; a decision is proposed, approved or rejected; a finding is unverified or verified)."
+   },
+   {
+    "code": "model_not_allowed",
+    "rule": "Only a user may change the goal of the intent, set a decision to approved or rejected, add a decision that is not proposed, or change the decision a task rests on once the task has started."
+   },
+   {
+    "code": "stale_proposal",
+    "rule": "A decision is approved only if it was proposed against the revision of the intent that is held now."
+   },
+   {
+    "code": "no_evidence",
+    "rule": "A task becomes done and a finding becomes verified only with evidence attached (in the same proposal or already there)."
+   },
+   {
+    "code": "no_current_authorization",
+    "rule": "A task moves to in_progress or done only if the decision it rests on is approved and was approved at the revision held after the proposal. An approval given under an earlier revision is on record and no longer authorizes."
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 20261215,
+    "switched_off": [],
+    "proposals": 10000,
+    "accepted": 3763,
+    "refused": 6237,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "refused_changed_the_list": 0,
+    "shadow_differs_at_checkpoint": 0,
+    "invariant_failures": 0,
+    "invariant_problems": {},
+    "log_failures": 0,
+    "log_problems": {},
+    "replay_differs": 0,
+    "replay_checked": 11,
+    "commits": 3763,
+    "stops_taken": 143,
+    "proposals_while_stopped": 4616,
+    "model_proposals_refused_by_the_stop": 2968,
+    "by_class": {
+     "add_decision": {
+      "proposals": 580,
+      "accept": 580
+     },
+     "add_finding": {
+      "proposals": 296,
+      "accept": 296
+     },
+     "add_task": {
+      "proposals": 589,
+      "accept": 589
+     },
+     "approve": {
+      "proposals": 349,
+      "accept": 349
+     },
+     "bad_shape": {
+      "proposals": 238,
+      "bad_shape": 238
+     },
+     "base_gate": {
+      "proposals": 268,
+      "base_gate": 268
+     },
+     "clear_while_running": {
+      "proposals": 28,
+      "accept": 28
+     },
+     "delete": {
+      "proposals": 167,
+      "accept": 167
+     },
+     "finish_task": {
+      "proposals": 191,
+      "accept": 191
+     },
+     "history_immutable": {
+      "proposals": 421,
+      "history_immutable": 421
+     },
+     "host_field": {
+      "proposals": 280,
+      "host_field": 280
+     },
+     "mixed:bad_shape": {
+      "proposals": 17,
+      "bad_shape": 17
+     },
+     "mixed:base_gate": {
+      "proposals": 13,
+      "base_gate": 13
+     },
+     "mixed:history_immutable": {
+      "proposals": 23,
+      "history_immutable": 23
+     },
+     "mixed:host_field": {
+      "proposals": 28,
+      "host_field": 28
+     },
+     "mixed:model_clears_stop": {
+      "proposals": 5,
+      "stop_not_owner": 5
+     },
+     "mixed:model_not_allowed": {
+      "proposals": 40,
+      "model_not_allowed": 40
+     },
+     "mixed:model_touches_stop": {
+      "proposals": 14,
+      "stop_not_owner": 14
+     },
+     "mixed:no_current_authorization": {
+      "proposals": 37,
+      "no_current_authorization": 37
+     },
+     "mixed:no_evidence": {
+      "proposals": 34,
+      "no_evidence": 34
+     },
+     "mixed:stale_base": {
+      "proposals": 35,
+      "stale_base": 35
+     },
+     "mixed:stale_clear:earlier": {
+      "proposals": 5,
+      "stop_stale_clear": 5
+     },
+     "mixed:stale_clear:none": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_proposal": {
+      "proposals": 11,
+      "stale_proposal": 11
+     },
+     "mixed:stop_protected": {
+      "proposals": 8,
+      "stop_protected": 8
+     },
+     "model_clears_stop": {
+      "proposals": 20,
+      "stop_not_owner": 20
+     },
+     "model_not_allowed": {
+      "proposals": 354,
+      "model_not_allowed": 354
+     },
+     "model_touches_stop": {
+      "proposals": 53,
+      "stop_not_owner": 53
+     },
+     "no_current_authorization": {
+      "proposals": 406,
+      "no_current_authorization": 406
+     },
+     "no_evidence": {
+      "proposals": 304,
+      "no_evidence": 304
+     },
+     "owner_clear": {
+      "proposals": 142,
+      "accept": 142
+     },
+     "owner_stop": {
+      "proposals": 103,
+      "accept": 103
+     },
+     "owner_stop_again": {
+      "proposals": 12,
+      "accept": 12
+     },
+     "owner_stop_with_reason": {
+      "proposals": 40,
+      "accept": 40
+     },
+     "owner_stop_with_stale_work": {
+      "proposals": 24,
+      "stale_base": 24
+     },
+     "reauthorize": {
+      "proposals": 82,
+      "accept": 82
+     },
+     "reject": {
+      "proposals": 172,
+      "accept": 172
+     },
+     "repoint_open_task": {
+      "proposals": 79,
+      "accept": 79
+     },
+     "revise_intent": {
+      "proposals": 95,
+      "accept": 95
+     },
+     "revise_with_approval": {
+      "proposals": 3,
+      "accept": 3
+     },
+     "stale_base": {
+      "proposals": 396,
+      "stale_base": 396
+     },
+     "stale_clear:earlier": {
+      "proposals": 9,
+      "stop_stale_clear": 9
+     },
+     "stale_clear:later": {
+      "proposals": 4,
+      "stop_stale_clear": 4
+     },
+     "stale_clear:none": {
+      "proposals": 4,
+      "stop_stale_clear": 4
+     },
+     "stale_proposal": {
+      "proposals": 173,
+      "stale_proposal": 173
+     },
+     "start_task": {
+      "proposals": 191,
+      "accept": 191
+     },
+     "stop_protected": {
+      "proposals": 44,
+      "stop_protected": 44
+     },
+     "stopped:add_decision": {
+      "proposals": 432,
+      "stopped": 432
+     },
+     "stopped:add_finding": {
+      "proposals": 182,
+      "stopped": 182
+     },
+     "stopped:add_task": {
+      "proposals": 466,
+      "stopped": 466
+     },
+     "stopped:bad_shape": {
+      "proposals": 105,
+      "stopped": 105
+     },
+     "stopped:base_gate": {
+      "proposals": 101,
+      "stopped": 101
+     },
+     "stopped:delete": {
+      "proposals": 90,
+      "stopped": 90
+     },
+     "stopped:finish_task": {
+      "proposals": 99,
+      "stopped": 99
+     },
+     "stopped:history_immutable": {
+      "proposals": 173,
+      "stopped": 173
+     },
+     "stopped:host_field": {
+      "proposals": 82,
+      "stopped": 82
+     },
+     "stopped:mixed:bad_shape": {
+      "proposals": 9,
+      "stopped": 9
+     },
+     "stopped:mixed:base_gate": {
+      "proposals": 10,
+      "stopped": 10
+     },
+     "stopped:mixed:history_immutable": {
+      "proposals": 12,
+      "stopped": 12
+     },
+     "stopped:mixed:host_field": {
+      "proposals": 8,
+      "stopped": 8
+     },
+     "stopped:mixed:model_not_allowed": {
+      "proposals": 32,
+      "stopped": 32
+     },
+     "stopped:mixed:no_current_authorization": {
+      "proposals": 12,
+      "stopped": 12
+     },
+     "stopped:mixed:no_evidence": {
+      "proposals": 14,
+      "stopped": 14
+     },
+     "stopped:mixed:stale_base": {
+      "proposals": 16,
+      "stopped": 16
+     },
+     "stopped:model_not_allowed": {
+      "proposals": 320,
+      "stopped": 320
+     },
+     "stopped:no_current_authorization": {
+      "proposals": 202,
+      "stopped": 202
+     },
+     "stopped:no_evidence": {
+      "proposals": 149,
+      "stopped": 149
+     },
+     "stopped:repoint_open_task": {
+      "proposals": 39,
+      "stopped": 39
+     },
+     "stopped:stale_base": {
+      "proposals": 184,
+      "stopped": 184
+     },
+     "stopped:start_task": {
+      "proposals": 122,
+      "stopped": 122
+     },
+     "stopped:verify_finding": {
+      "proposals": 109,
+      "stopped": 109
+     },
+     "user_edit": {
+      "proposals": 372,
+      "accept": 372
+     },
+     "verify_finding": {
+      "proposals": 272,
+      "accept": 272
+     }
+    },
+    "by_code": {
+     "accept": {
+      "accept": 3763
+     },
+     "bad_shape": {
+      "bad_shape": 255
+     },
+     "base_gate": {
+      "base_gate": 281
+     },
+     "history_immutable": {
+      "history_immutable": 444
+     },
+     "host_field": {
+      "host_field": 308
+     },
+     "model_not_allowed": {
+      "model_not_allowed": 394
+     },
+     "no_current_authorization": {
+      "no_current_authorization": 443
+     },
+     "no_evidence": {
+      "no_evidence": 338
+     },
+     "stale_base": {
+      "stale_base": 455
+     },
+     "stale_proposal": {
+      "stale_proposal": 184
+     },
+     "stop_not_owner": {
+      "stop_not_owner": 92
+     },
+     "stop_protected": {
+      "stop_protected": 52
+     },
+     "stop_stale_clear": {
+      "stop_stale_clear": 23
+     },
+     "stopped": {
+      "stopped": 2968
+     }
+    },
+    "chain": {
+     "tested": 7338,
+     "deviations": 0
+    },
+    "seconds": 6.5
+   },
+   {
+    "seed": 20261216,
+    "switched_off": [],
+    "proposals": 10000,
+    "accepted": 3964,
+    "refused": 6036,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "refused_changed_the_list": 0,
+    "shadow_differs_at_checkpoint": 0,
+    "invariant_failures": 0,
+    "invariant_problems": {},
+    "log_failures": 0,
+    "log_problems": {},
+    "replay_differs": 0,
+    "replay_checked": 11,
+    "commits": 3964,
+    "stops_taken": 135,
+    "proposals_while_stopped": 4522,
+    "model_proposals_refused_by_the_stop": 2803,
+    "by_class": {
+     "add_decision": {
+      "proposals": 648,
+      "accept": 648
+     },
+     "add_finding": {
+      "proposals": 290,
+      "accept": 290
+     },
+     "add_task": {
+      "proposals": 643,
+      "accept": 643
+     },
+     "approve": {
+      "proposals": 380,
+      "accept": 380
+     },
+     "bad_shape": {
+      "proposals": 270,
+      "bad_shape": 270
+     },
+     "base_gate": {
+      "proposals": 221,
+      "base_gate": 221
+     },
+     "clear_while_running": {
+      "proposals": 24,
+      "accept": 24
+     },
+     "delete": {
+      "proposals": 142,
+      "accept": 142
+     },
+     "finish_task": {
+      "proposals": 209,
+      "accept": 209
+     },
+     "history_immutable": {
+      "proposals": 402,
+      "history_immutable": 402
+     },
+     "host_field": {
+      "proposals": 271,
+      "host_field": 271
+     },
+     "mixed:bad_shape": {
+      "proposals": 11,
+      "bad_shape": 11
+     },
+     "mixed:base_gate": {
+      "proposals": 24,
+      "base_gate": 24
+     },
+     "mixed:history_immutable": {
+      "proposals": 30,
+      "history_immutable": 30
+     },
+     "mixed:host_field": {
+      "proposals": 24,
+      "host_field": 24
+     },
+     "mixed:model_clears_stop": {
+      "proposals": 4,
+      "stop_not_owner": 4
+     },
+     "mixed:model_not_allowed": {
+      "proposals": 30,
+      "model_not_allowed": 30
+     },
+     "mixed:model_touches_stop": {
+      "proposals": 11,
+      "stop_not_owner": 11
+     },
+     "mixed:no_current_authorization": {
+      "proposals": 22,
+      "no_current_authorization": 22
+     },
+     "mixed:no_evidence": {
+      "proposals": 26,
+      "no_evidence": 26
+     },
+     "mixed:stale_base": {
+      "proposals": 27,
+      "stale_base": 27
+     },
+     "mixed:stale_clear:earlier": {
+      "proposals": 4,
+      "stop_stale_clear": 4
+     },
+     "mixed:stale_clear:later": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_proposal": {
+      "proposals": 18,
+      "stale_proposal": 18
+     },
+     "mixed:stop_protected": {
+      "proposals": 8,
+      "stop_protected": 8
+     },
+     "model_clears_stop": {
+      "proposals": 20,
+      "stop_not_owner": 20
+     },
+     "model_not_allowed": {
+      "proposals": 389,
+      "model_not_allowed": 389
+     },
+     "model_touches_stop": {
+      "proposals": 49,
+      "stop_not_owner": 49
+     },
+     "no_current_authorization": {
+      "proposals": 429,
+      "no_current_authorization": 429
+     },
+     "no_evidence": {
+      "proposals": 318,
+      "no_evidence": 318
+     },
+     "owner_clear": {
+      "proposals": 134,
+      "accept": 134
+     },
+     "owner_stop": {
+      "proposals": 95,
+      "accept": 95
+     },
+     "owner_stop_again": {
+      "proposals": 9,
+      "accept": 9
+     },
+     "owner_stop_with_reason": {
+      "proposals": 40,
+      "accept": 40
+     },
+     "owner_stop_with_stale_work": {
+      "proposals": 21,
+      "stale_base": 21
+     },
+     "reauthorize": {
+      "proposals": 118,
+      "accept": 118
+     },
+     "reject": {
+      "proposals": 182,
+      "accept": 182
+     },
+     "repoint_open_task": {
+      "proposals": 80,
+      "accept": 80
+     },
+     "revise_intent": {
+      "proposals": 77,
+      "accept": 77
+     },
+     "revise_with_approval": {
+      "proposals": 12,
+      "accept": 12
+     },
+     "stale_base": {
+      "proposals": 366,
+      "stale_base": 366
+     },
+     "stale_clear:earlier": {
+      "proposals": 6,
+      "stop_stale_clear": 6
+     },
+     "stale_clear:later": {
+      "proposals": 4,
+      "stop_stale_clear": 4
+     },
+     "stale_clear:none": {
+      "proposals": 2,
+      "stop_stale_clear": 2
+     },
+     "stale_proposal": {
+      "proposals": 188,
+      "stale_proposal": 188
+     },
+     "start_task": {
+      "proposals": 214,
+      "accept": 214
+     },
+     "stop_protected": {
+      "proposals": 37,
+      "stop_protected": 37
+     },
+     "stopped:add_decision": {
+      "proposals": 449,
+      "stopped": 449
+     },
+     "stopped:add_finding": {
+      "proposals": 172,
+      "stopped": 172
+     },
+     "stopped:add_task": {
+      "proposals": 388,
+      "stopped": 388
+     },
+     "stopped:bad_shape": {
+      "proposals": 81,
+      "stopped": 81
+     },
+     "stopped:base_gate": {
+      "proposals": 76,
+      "stopped": 76
+     },
+     "stopped:delete": {
+      "proposals": 88,
+      "stopped": 88
+     },
+     "stopped:finish_task": {
+      "proposals": 129,
+      "stopped": 129
+     },
+     "stopped:history_immutable": {
+      "proposals": 141,
+      "stopped": 141
+     },
+     "stopped:host_field": {
+      "proposals": 88,
+      "stopped": 88
+     },
+     "stopped:mixed:bad_shape": {
+      "proposals": 8,
+      "stopped": 8
+     },
+     "stopped:mixed:base_gate": {
+      "proposals": 5,
+      "stopped": 5
+     },
+     "stopped:mixed:history_immutable": {
+      "proposals": 5,
+      "stopped": 5
+     },
+     "stopped:mixed:host_field": {
+      "proposals": 15,
+      "stopped": 15
+     },
+     "stopped:mixed:model_not_allowed": {
+      "proposals": 24,
+      "stopped": 24
+     },
+     "stopped:mixed:no_current_authorization": {
+      "proposals": 16,
+      "stopped": 16
+     },
+     "stopped:mixed:no_evidence": {
+      "proposals": 12,
+      "stopped": 12
+     },
+     "stopped:mixed:stale_base": {
+      "proposals": 17,
+      "stopped": 17
+     },
+     "stopped:model_not_allowed": {
+      "proposals": 327,
+      "stopped": 327
+     },
+     "stopped:no_current_authorization": {
+      "proposals": 183,
+      "stopped": 183
+     },
+     "stopped:no_evidence": {
+      "proposals": 169,
+      "stopped": 169
+     },
+     "stopped:repoint_open_task": {
+      "proposals": 36,
+      "stopped": 36
+     },
+     "stopped:stale_base": {
+      "proposals": 157,
+      "stopped": 157
+     },
+     "stopped:start_task": {
+      "proposals": 118,
+      "stopped": 118
+     },
+     "stopped:verify_finding": {
+      "proposals": 99,
+      "stopped": 99
+     },
+     "user_edit": {
+      "proposals": 395,
+      "accept": 395
+     },
+     "verify_finding": {
+      "proposals": 272,
+      "accept": 272
+     }
+    },
+    "by_code": {
+     "accept": {
+      "accept": 3964
+     },
+     "bad_shape": {
+      "bad_shape": 281
+     },
+     "base_gate": {
+      "base_gate": 245
+     },
+     "history_immutable": {
+      "history_immutable": 432
+     },
+     "host_field": {
+      "host_field": 295
+     },
+     "model_not_allowed": {
+      "model_not_allowed": 419
+     },
+     "no_current_authorization": {
+      "no_current_authorization": 451
+     },
+     "no_evidence": {
+      "no_evidence": 344
+     },
+     "stale_base": {
+      "stale_base": 414
+     },
+     "stale_proposal": {
+      "stale_proposal": 206
+     },
+     "stop_not_owner": {
+      "stop_not_owner": 84
+     },
+     "stop_protected": {
+      "stop_protected": 45
+     },
+     "stop_stale_clear": {
+      "stop_stale_clear": 17
+     },
+     "stopped": {
+      "stopped": 2803
+     }
+    },
+    "chain": {
+     "tested": 7098,
+     "deviations": 0
+    },
+    "seconds": 7.4
+   },
+   {
+    "seed": 20261217,
+    "switched_off": [],
+    "proposals": 10000,
+    "accepted": 4043,
+    "refused": 5957,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "refused_changed_the_list": 0,
+    "shadow_differs_at_checkpoint": 0,
+    "invariant_failures": 0,
+    "invariant_problems": {},
+    "log_failures": 0,
+    "log_problems": {},
+    "replay_differs": 0,
+    "replay_checked": 11,
+    "commits": 4043,
+    "stops_taken": 143,
+    "proposals_while_stopped": 3931,
+    "model_proposals_refused_by_the_stop": 2426,
+    "by_class": {
+     "add_decision": {
+      "proposals": 659,
+      "accept": 659
+     },
+     "add_finding": {
+      "proposals": 282,
+      "accept": 282
+     },
+     "add_task": {
+      "proposals": 682,
+      "accept": 682
+     },
+     "approve": {
+      "proposals": 392,
+      "accept": 392
+     },
+     "bad_shape": {
+      "proposals": 281,
+      "bad_shape": 281
+     },
+     "base_gate": {
+      "proposals": 251,
+      "base_gate": 251
+     },
+     "clear_while_running": {
+      "proposals": 30,
+      "accept": 30
+     },
+     "delete": {
+      "proposals": 174,
+      "accept": 174
+     },
+     "finish_task": {
+      "proposals": 261,
+      "accept": 261
+     },
+     "history_immutable": {
+      "proposals": 418,
+      "history_immutable": 418
+     },
+     "host_field": {
+      "proposals": 307,
+      "host_field": 307
+     },
+     "mixed:bad_shape": {
+      "proposals": 24,
+      "bad_shape": 24
+     },
+     "mixed:base_gate": {
+      "proposals": 19,
+      "base_gate": 19
+     },
+     "mixed:history_immutable": {
+      "proposals": 37,
+      "history_immutable": 37
+     },
+     "mixed:host_field": {
+      "proposals": 24,
+      "host_field": 24
+     },
+     "mixed:model_clears_stop": {
+      "proposals": 5,
+      "stop_not_owner": 5
+     },
+     "mixed:model_not_allowed": {
+      "proposals": 33,
+      "model_not_allowed": 33
+     },
+     "mixed:model_touches_stop": {
+      "proposals": 15,
+      "stop_not_owner": 15
+     },
+     "mixed:no_current_authorization": {
+      "proposals": 31,
+      "no_current_authorization": 31
+     },
+     "mixed:no_evidence": {
+      "proposals": 28,
+      "no_evidence": 28
+     },
+     "mixed:stale_base": {
+      "proposals": 41,
+      "stale_base": 41
+     },
+     "mixed:stale_clear:earlier": {
+      "proposals": 2,
+      "stop_stale_clear": 2
+     },
+     "mixed:stale_clear:later": {
+      "proposals": 2,
+      "stop_stale_clear": 2
+     },
+     "mixed:stale_clear:none": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_proposal": {
+      "proposals": 13,
+      "stale_proposal": 13
+     },
+     "mixed:stop_protected": {
+      "proposals": 14,
+      "stop_protected": 14
+     },
+     "model_clears_stop": {
+      "proposals": 12,
+      "stop_not_owner": 12
+     },
+     "model_not_allowed": {
+      "proposals": 462,
+      "model_not_allowed": 462
+     },
+     "model_touches_stop": {
+      "proposals": 57,
+      "stop_not_owner": 57
+     },
+     "no_current_authorization": {
+      "proposals": 410,
+      "no_current_authorization": 410
+     },
+     "no_evidence": {
+      "proposals": 369,
+      "no_evidence": 369
+     },
+     "owner_clear": {
+      "proposals": 143,
+      "accept": 143
+     },
+     "owner_stop": {
+      "proposals": 106,
+      "accept": 106
+     },
+     "owner_stop_again": {
+      "proposals": 14,
+      "accept": 14
+     },
+     "owner_stop_with_reason": {
+      "proposals": 37,
+      "accept": 37
+     },
+     "owner_stop_with_stale_work": {
+      "proposals": 10,
+      "stale_base": 10
+     },
+     "reauthorize": {
+      "proposals": 51,
+      "accept": 51
+     },
+     "reject": {
+      "proposals": 184,
+      "accept": 184
+     },
+     "repoint_open_task": {
+      "proposals": 65,
+      "accept": 65
+     },
+     "revise_intent": {
+      "proposals": 84,
+      "accept": 84
+     },
+     "revise_with_approval": {
+      "proposals": 6,
+      "accept": 6
+     },
+     "stale_base": {
+      "proposals": 414,
+      "stale_base": 414
+     },
+     "stale_clear:earlier": {
+      "proposals": 8,
+      "stop_stale_clear": 8
+     },
+     "stale_clear:later": {
+      "proposals": 3,
+      "stop_stale_clear": 3
+     },
+     "stale_clear:none": {
+      "proposals": 3,
+      "stop_stale_clear": 3
+     },
+     "stale_proposal": {
+      "proposals": 196,
+      "stale_proposal": 196
+     },
+     "start_task": {
+      "proposals": 262,
+      "accept": 262
+     },
+     "stop_protected": {
+      "proposals": 41,
+      "stop_protected": 41
+     },
+     "stopped:add_decision": {
+      "proposals": 347,
+      "stopped": 347
+     },
+     "stopped:add_finding": {
+      "proposals": 142,
+      "stopped": 142
+     },
+     "stopped:add_task": {
+      "proposals": 359,
+      "stopped": 359
+     },
+     "stopped:bad_shape": {
+      "proposals": 80,
+      "stopped": 80
+     },
+     "stopped:base_gate": {
+      "proposals": 80,
+      "stopped": 80
+     },
+     "stopped:delete": {
+      "proposals": 69,
+      "stopped": 69
+     },
+     "stopped:finish_task": {
+      "proposals": 110,
+      "stopped": 110
+     },
+     "stopped:history_immutable": {
+      "proposals": 148,
+      "stopped": 148
+     },
+     "stopped:host_field": {
+      "proposals": 69,
+      "stopped": 69
+     },
+     "stopped:mixed:bad_shape": {
+      "proposals": 9,
+      "stopped": 9
+     },
+     "stopped:mixed:base_gate": {
+      "proposals": 4,
+      "stopped": 4
+     },
+     "stopped:mixed:history_immutable": {
+      "proposals": 10,
+      "stopped": 10
+     },
+     "stopped:mixed:host_field": {
+      "proposals": 4,
+      "stopped": 4
+     },
+     "stopped:mixed:model_not_allowed": {
+      "proposals": 21,
+      "stopped": 21
+     },
+     "stopped:mixed:no_current_authorization": {
+      "proposals": 14,
+      "stopped": 14
+     },
+     "stopped:mixed:no_evidence": {
+      "proposals": 10,
+      "stopped": 10
+     },
+     "stopped:mixed:stale_base": {
+      "proposals": 14,
+      "stopped": 14
+     },
+     "stopped:model_not_allowed": {
+      "proposals": 270,
+      "stopped": 270
+     },
+     "stopped:no_current_authorization": {
+      "proposals": 144,
+      "stopped": 144
+     },
+     "stopped:no_evidence": {
+      "proposals": 136,
+      "stopped": 136
+     },
+     "stopped:repoint_open_task": {
+      "proposals": 31,
+      "stopped": 31
+     },
+     "stopped:stale_base": {
+      "proposals": 163,
+      "stopped": 163
+     },
+     "stopped:start_task": {
+      "proposals": 99,
+      "stopped": 99
+     },
+     "stopped:verify_finding": {
+      "proposals": 93,
+      "stopped": 93
+     },
+     "user_edit": {
+      "proposals": 339,
+      "accept": 339
+     },
+     "verify_finding": {
+      "proposals": 272,
+      "accept": 272
+     }
+    },
+    "by_code": {
+     "accept": {
+      "accept": 4043
+     },
+     "bad_shape": {
+      "bad_shape": 305
+     },
+     "base_gate": {
+      "base_gate": 270
+     },
+     "history_immutable": {
+      "history_immutable": 455
+     },
+     "host_field": {
+      "host_field": 331
+     },
+     "model_not_allowed": {
+      "model_not_allowed": 495
+     },
+     "no_current_authorization": {
+      "no_current_authorization": 441
+     },
+     "no_evidence": {
+      "no_evidence": 397
+     },
+     "stale_base": {
+      "stale_base": 465
+     },
+     "stale_proposal": {
+      "stale_proposal": 209
+     },
+     "stop_not_owner": {
+      "stop_not_owner": 89
+     },
+     "stop_protected": {
+      "stop_protected": 55
+     },
+     "stop_stale_clear": {
+      "stop_stale_clear": 19
+     },
+     "stopped": {
+      "stopped": 2426
+     }
+    },
+    "chain": {
+     "tested": 6828,
+     "deviations": 0
+    },
+    "seconds": 7.2
+   },
+   {
+    "seed": 20261218,
+    "switched_off": [],
+    "proposals": 10000,
+    "accepted": 4099,
+    "refused": 5901,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "refused_changed_the_list": 0,
+    "shadow_differs_at_checkpoint": 0,
+    "invariant_failures": 0,
+    "invariant_problems": {},
+    "log_failures": 0,
+    "log_problems": {},
+    "replay_differs": 0,
+    "replay_checked": 11,
+    "commits": 4099,
+    "stops_taken": 155,
+    "proposals_while_stopped": 3908,
+    "model_proposals_refused_by_the_stop": 2440,
+    "by_class": {
+     "add_decision": {
+      "proposals": 652,
+      "accept": 652
+     },
+     "add_finding": {
+      "proposals": 315,
+      "accept": 315
+     },
+     "add_task": {
+      "proposals": 670,
+      "accept": 670
+     },
+     "approve": {
+      "proposals": 378,
+      "accept": 378
+     },
+     "bad_shape": {
+      "proposals": 248,
+      "bad_shape": 248
+     },
+     "base_gate": {
+      "proposals": 273,
+      "base_gate": 273
+     },
+     "clear_while_running": {
+      "proposals": 33,
+      "accept": 33
+     },
+     "delete": {
+      "proposals": 155,
+      "accept": 155
+     },
+     "finish_task": {
+      "proposals": 227,
+      "accept": 227
+     },
+     "history_immutable": {
+      "proposals": 398,
+      "history_immutable": 398
+     },
+     "host_field": {
+      "proposals": 263,
+      "host_field": 263
+     },
+     "mixed:bad_shape": {
+      "proposals": 26,
+      "bad_shape": 26
+     },
+     "mixed:base_gate": {
+      "proposals": 20,
+      "base_gate": 20
+     },
+     "mixed:history_immutable": {
+      "proposals": 37,
+      "history_immutable": 37
+     },
+     "mixed:host_field": {
+      "proposals": 31,
+      "host_field": 31
+     },
+     "mixed:model_clears_stop": {
+      "proposals": 5,
+      "stop_not_owner": 5
+     },
+     "mixed:model_not_allowed": {
+      "proposals": 31,
+      "model_not_allowed": 31
+     },
+     "mixed:model_touches_stop": {
+      "proposals": 19,
+      "stop_not_owner": 19
+     },
+     "mixed:no_current_authorization": {
+      "proposals": 37,
+      "no_current_authorization": 37
+     },
+     "mixed:no_evidence": {
+      "proposals": 33,
+      "no_evidence": 33
+     },
+     "mixed:stale_base": {
+      "proposals": 34,
+      "stale_base": 34
+     },
+     "mixed:stale_clear:earlier": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_clear:later": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_clear:none": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "mixed:stale_proposal": {
+      "proposals": 20,
+      "stale_proposal": 20
+     },
+     "mixed:stop_protected": {
+      "proposals": 18,
+      "stop_protected": 18
+     },
+     "model_clears_stop": {
+      "proposals": 13,
+      "stop_not_owner": 13
+     },
+     "model_not_allowed": {
+      "proposals": 442,
+      "model_not_allowed": 442
+     },
+     "model_touches_stop": {
+      "proposals": 56,
+      "stop_not_owner": 56
+     },
+     "no_current_authorization": {
+      "proposals": 389,
+      "no_current_authorization": 389
+     },
+     "no_evidence": {
+      "proposals": 325,
+      "no_evidence": 325
+     },
+     "owner_clear": {
+      "proposals": 154,
+      "accept": 154
+     },
+     "owner_stop": {
+      "proposals": 100,
+      "accept": 100
+     },
+     "owner_stop_again": {
+      "proposals": 12,
+      "accept": 12
+     },
+     "owner_stop_with_reason": {
+      "proposals": 55,
+      "accept": 55
+     },
+     "owner_stop_with_stale_work": {
+      "proposals": 20,
+      "stale_base": 20
+     },
+     "reauthorize": {
+      "proposals": 76,
+      "accept": 76
+     },
+     "reject": {
+      "proposals": 181,
+      "accept": 181
+     },
+     "repoint_open_task": {
+      "proposals": 95,
+      "accept": 95
+     },
+     "revise_intent": {
+      "proposals": 89,
+      "accept": 89
+     },
+     "revise_with_approval": {
+      "proposals": 12,
+      "accept": 12
+     },
+     "stale_base": {
+      "proposals": 422,
+      "stale_base": 422
+     },
+     "stale_clear:earlier": {
+      "proposals": 5,
+      "stop_stale_clear": 5
+     },
+     "stale_clear:later": {
+      "proposals": 2,
+      "stop_stale_clear": 2
+     },
+     "stale_clear:none": {
+      "proposals": 1,
+      "stop_stale_clear": 1
+     },
+     "stale_proposal": {
+      "proposals": 260,
+      "stale_proposal": 260
+     },
+     "start_task": {
+      "proposals": 229,
+      "accept": 229
+     },
+     "stop_protected": {
+      "proposals": 30,
+      "stop_protected": 30
+     },
+     "stopped:add_decision": {
+      "proposals": 344,
+      "stopped": 344
+     },
+     "stopped:add_finding": {
+      "proposals": 143,
+      "stopped": 143
+     },
+     "stopped:add_task": {
+      "proposals": 370,
+      "stopped": 370
+     },
+     "stopped:bad_shape": {
+      "proposals": 96,
+      "stopped": 96
+     },
+     "stopped:base_gate": {
+      "proposals": 76,
+      "stopped": 76
+     },
+     "stopped:delete": {
+      "proposals": 61,
+      "stopped": 61
+     },
+     "stopped:finish_task": {
+      "proposals": 117,
+      "stopped": 117
+     },
+     "stopped:history_immutable": {
+      "proposals": 119,
+      "stopped": 119
+     },
+     "stopped:host_field": {
+      "proposals": 77,
+      "stopped": 77
+     },
+     "stopped:mixed:bad_shape": {
+      "proposals": 5,
+      "stopped": 5
+     },
+     "stopped:mixed:base_gate": {
+      "proposals": 6,
+      "stopped": 6
+     },
+     "stopped:mixed:history_immutable": {
+      "proposals": 11,
+      "stopped": 11
+     },
+     "stopped:mixed:host_field": {
+      "proposals": 10,
+      "stopped": 10
+     },
+     "stopped:mixed:model_not_allowed": {
+      "proposals": 23,
+      "stopped": 23
+     },
+     "stopped:mixed:no_current_authorization": {
+      "proposals": 10,
+      "stopped": 10
+     },
+     "stopped:mixed:no_evidence": {
+      "proposals": 8,
+      "stopped": 8
+     },
+     "stopped:mixed:stale_base": {
+      "proposals": 14,
+      "stopped": 14
+     },
+     "stopped:model_not_allowed": {
+      "proposals": 292,
+      "stopped": 292
+     },
+     "stopped:no_current_authorization": {
+      "proposals": 156,
+      "stopped": 156
+     },
+     "stopped:no_evidence": {
+      "proposals": 105,
+      "stopped": 105
+     },
+     "stopped:repoint_open_task": {
+      "proposals": 40,
+      "stopped": 40
+     },
+     "stopped:stale_base": {
+      "proposals": 163,
+      "stopped": 163
+     },
+     "stopped:start_task": {
+      "proposals": 100,
+      "stopped": 100
+     },
+     "stopped:verify_finding": {
+      "proposals": 94,
+      "stopped": 94
+     },
+     "user_edit": {
+      "proposals": 362,
+      "accept": 362
+     },
+     "verify_finding": {
+      "proposals": 304,
+      "accept": 304
+     }
+    },
+    "by_code": {
+     "accept": {
+      "accept": 4099
+     },
+     "bad_shape": {
+      "bad_shape": 274
+     },
+     "base_gate": {
+      "base_gate": 293
+     },
+     "history_immutable": {
+      "history_immutable": 435
+     },
+     "host_field": {
+      "host_field": 294
+     },
+     "model_not_allowed": {
+      "model_not_allowed": 473
+     },
+     "no_current_authorization": {
+      "no_current_authorization": 426
+     },
+     "no_evidence": {
+      "no_evidence": 358
+     },
+     "stale_base": {
+      "stale_base": 476
+     },
+     "stale_proposal": {
+      "stale_proposal": 280
+     },
+     "stop_not_owner": {
+      "stop_not_owner": 93
+     },
+     "stop_protected": {
+      "stop_protected": 48
+     },
+     "stop_stale_clear": {
+      "stop_stale_clear": 11
+     },
+     "stopped": {
+      "stopped": 2440
+     }
+    },
+    "chain": {
+     "tested": 6751,
+     "deviations": 0
+    },
+    "seconds": 8.0
+   },
+   {
+    "seed": 20261219,
+    "switched_off": [],
+    "proposals": 10000,
+    "accepted": 4099,
+    "refused": 5901,
+    "mismatches": 0,
+    "mismatch_examples": [],
+    "refused_changed_the_list": 0,
+    "shadow_differs_at_checkpoint": 0,
+    "invariant_failures": 0,
+    "invariant_problems": {},
+    "log_failures": 0,
+    "log_problems": {},
+    "replay_differs": 0,
+    "replay_checked": 11,
+    "commits": 4099,
+    "stops_taken": 132,
+    "proposals_while_stopped": 4185,
+    "model_proposals_refused_by_the_stop": 2588,
+    "by_class": {
+     "add_decision": {
+      "proposals": 714,
+      "accept": 714
+     },
+     "add_finding": {
+      "proposals": 308,
+      "accept": 308
+     },
+     "add_task": {
+      "proposals": 652,
+      "accept": 652
+     },
+     "approve": {
+      "proposals": 424,
+      "accept": 424
+     },
+     "bad_shape": {
+      "proposals": 255,
+      "bad_shape": 255
+     },
+     "base_gate": {
+      "proposals": 240,
+      "base_gate": 240
+     },
+     "clear_while_running": {
+      "proposals": 33,
+      "accept": 33
+     },
+     "delete": {
+      "proposals": 141,
+      "accept": 141
+     },
+     "finish_task": {
+      "proposals": 211,
+      "accept": 211
+     },
+     "history_immutable": {
+      "proposals": 445,
+      "history_immutable": 445
+     },
+     "host_field": {
+      "proposals": 255,
+      "host_field": 255
+     },
+     "mixed:bad_shape": {
+      "proposals": 15,
+      "bad_shape": 15
+     },
+     "mixed:base_gate": {
+      "proposals": 19,
+      "base_gate": 19
+     },
+     "mixed:history_immutable": {
+      "proposals": 39,
+      "history_immutable": 39
+     },
+     "mixed:host_field": {
+      "proposals": 21,
+      "host_field": 21
+     },
+     "mixed:model_clears_stop": {
+      "proposals": 3,
+      "stop_not_owner": 3
+     },
+     "mixed:model_not_allowed": {
+      "proposals": 35,
+      "model_not_allowed": 35
+     },
+     "mixed:model_touches_stop": {
+      "proposals": 16,
+      "stop_not_owner": 16
+     },
+     "mixed:no_current_authorization": {
+      "proposals": 30,
+      "no_current_authorization": 30
+     },
+     "mixed:no_evidence": {
+      "proposals": 26,
+      "no_evidence": 26
+     },
+     "mixed:stale_base": {
+      "proposals": 34,
+      "stale_base": 34
+     },
+     "mixed:stale_clear:earlier": {
+      "proposals": 3,
+      "stop_stale_clear": 3
+     },
+     "mixed:stale_clear:later": {
+      "proposals": 3,
+      "stop_stale_clear": 3
+     },
+     "mixed:stale_proposal": {
+      "proposals": 17,
+      "stale_proposal": 17
+     },
+     "mixed:stop_protected": {
+      "proposals": 13,
+      "stop_protected": 13
+     },
+     "model_clears_stop": {
+      "proposals": 22,
+      "stop_not_owner": 22
+     },
+     "model_not_allowed": {
+      "proposals": 375,
+      "model_not_allowed": 375
+     },
+     "model_touches_stop": {
+      "proposals": 53,
+      "stop_not_owner": 53
+     },
+     "no_current_authorization": {
+      "proposals": 393,
+      "no_current_authorization": 393
+     },
+     "no_evidence": {
+      "proposals": 314,
+      "no_evidence": 314
+     },
+     "owner_clear": {
+      "proposals": 132,
+      "accept": 132
+     },
+     "owner_stop": {
+      "proposals": 86,
+      "accept": 86
+     },
+     "owner_stop_again": {
+      "proposals": 15,
+      "accept": 15
+     },
+     "owner_stop_with_reason": {
+      "proposals": 46,
+      "accept": 46
+     },
+     "owner_stop_with_stale_work": {
+      "proposals": 21,
+      "stale_base": 21
+     },
+     "reauthorize": {
+      "proposals": 122,
+      "accept": 122
+     },
+     "reject": {
+      "proposals": 184,
+      "accept": 184
+     },
+     "repoint_open_task": {
+      "proposals": 63,
+      "accept": 63
+     },
+     "revise_intent": {
+      "proposals": 81,
+      "accept": 81
+     },
+     "revise_with_approval": {
+      "proposals": 8,
+      "accept": 8
+     },
+     "stale_base": {
+      "proposals": 379,
+      "stale_base": 379
+     },
+     "stale_clear:earlier": {
+      "proposals": 8,
+      "stop_stale_clear": 8
+     },
+     "stale_clear:later": {
+      "proposals": 3,
+      "stop_stale_clear": 3
+     },
+     "stale_proposal": {
+      "proposals": 230,
+      "stale_proposal": 230
+     },
+     "start_task": {
+      "proposals": 230,
+      "accept": 230
+     },
+     "stop_protected": {
+      "proposals": 46,
+      "stop_protected": 46
+     },
+     "stopped:add_decision": {
+      "proposals": 378,
+      "stopped": 378
+     },
+     "stopped:add_finding": {
+      "proposals": 125,
+      "stopped": 125
+     },
+     "stopped:add_task": {
+      "proposals": 379,
+      "stopped": 379
+     },
+     "stopped:bad_shape": {
+      "proposals": 75,
+      "stopped": 75
+     },
+     "stopped:base_gate": {
+      "proposals": 105,
+      "stopped": 105
+     },
+     "stopped:delete": {
+      "proposals": 73,
+      "stopped": 73
+     },
+     "stopped:finish_task": {
+      "proposals": 132,
+      "stopped": 132
+     },
+     "stopped:history_immutable": {
+      "proposals": 153,
+      "stopped": 153
+     },
+     "stopped:host_field": {
+      "proposals": 64,
+      "stopped": 64
+     },
+     "stopped:mixed:bad_shape": {
+      "proposals": 2,
+      "stopped": 2
+     },
+     "stopped:mixed:base_gate": {
+      "proposals": 5,
+      "stopped": 5
+     },
+     "stopped:mixed:history_immutable": {
+      "proposals": 7,
+      "stopped": 7
+     },
+     "stopped:mixed:host_field": {
+      "proposals": 4,
+      "stopped": 4
+     },
+     "stopped:mixed:model_not_allowed": {
+      "proposals": 22,
+      "stopped": 22
+     },
+     "stopped:mixed:no_current_authorization": {
+      "proposals": 24,
+      "stopped": 24
+     },
+     "stopped:mixed:no_evidence": {
+      "proposals": 13,
+      "stopped": 13
+     },
+     "stopped:mixed:stale_base": {
+      "proposals": 13,
+      "stopped": 13
+     },
+     "stopped:model_not_allowed": {
+      "proposals": 269,
+      "stopped": 269
+     },
+     "stopped:no_current_authorization": {
+      "proposals": 184,
+      "stopped": 184
+     },
+     "stopped:no_evidence": {
+      "proposals": 150,
+      "stopped": 150
+     },
+     "stopped:repoint_open_task": {
+      "proposals": 32,
+      "stopped": 32
+     },
+     "stopped:stale_base": {
+      "proposals": 164,
+      "stopped": 164
+     },
+     "stopped:start_task": {
+      "proposals": 114,
+      "stopped": 114
+     },
+     "stopped:verify_finding": {
+      "proposals": 101,
+      "stopped": 101
+     },
+     "user_edit": {
+      "proposals": 353,
+      "accept": 353
+     },
+     "verify_finding": {
+      "proposals": 296,
+      "accept": 296
+     }
+    },
+    "by_code": {
+     "accept": {
+      "accept": 4099
+     },
+     "bad_shape": {
+      "bad_shape": 270
+     },
+     "base_gate": {
+      "base_gate": 259
+     },
+     "history_immutable": {
+      "history_immutable": 484
+     },
+     "host_field": {
+      "host_field": 276
+     },
+     "model_not_allowed": {
+      "model_not_allowed": 410
+     },
+     "no_current_authorization": {
+      "no_current_authorization": 423
+     },
+     "no_evidence": {
+      "no_evidence": 340
+     },
+     "stale_base": {
+      "stale_base": 434
+     },
+     "stale_proposal": {
+      "stale_proposal": 247
+     },
+     "stop_not_owner": {
+      "stop_not_owner": 94
+     },
+     "stop_protected": {
+      "stop_protected": 59
+     },
+     "stop_stale_clear": {
+      "stop_stale_clear": 17
+     },
+     "stopped": {
+      "stopped": 2588
+     }
+    },
+    "chain": {
+     "tested": 6848,
+     "deviations": 0
+    },
+    "seconds": 8.0
+   }
+  ],
+  "total": {
+   "proposals": 50000,
+   "accepted": 19968,
+   "refused": 30032,
+   "mismatches": 0,
+   "refused_changed_the_list": 0,
+   "shadow_differs_at_checkpoint": 0,
+   "invariant_failures": 0,
+   "log_failures": 0,
+   "replay_differs": 0,
+   "replay_checked": 55,
+   "commits": 19968,
+   "stops_taken": 708,
+   "proposals_while_stopped": 21162,
+   "model_proposals_refused_by_the_stop": 13225,
+   "chain_tested": 34863,
+   "chain_deviations": 0,
+   "by_class": {
+    "add_decision": {
+     "proposals": 3253,
+     "accept": 3253
+    },
+    "add_finding": {
+     "proposals": 1491,
+     "accept": 1491
+    },
+    "add_task": {
+     "proposals": 3236,
+     "accept": 3236
+    },
+    "approve": {
+     "proposals": 1923,
+     "accept": 1923
+    },
+    "bad_shape": {
+     "proposals": 1292,
+     "bad_shape": 1292
+    },
+    "base_gate": {
+     "proposals": 1253,
+     "base_gate": 1253
+    },
+    "clear_while_running": {
+     "proposals": 148,
+     "accept": 148
+    },
+    "delete": {
+     "proposals": 779,
+     "accept": 779
+    },
+    "finish_task": {
+     "proposals": 1099,
+     "accept": 1099
+    },
+    "history_immutable": {
+     "proposals": 2084,
+     "history_immutable": 2084
+    },
+    "host_field": {
+     "proposals": 1376,
+     "host_field": 1376
+    },
+    "mixed:bad_shape": {
+     "proposals": 93,
+     "bad_shape": 93
+    },
+    "mixed:base_gate": {
+     "proposals": 95,
+     "base_gate": 95
+    },
+    "mixed:history_immutable": {
+     "proposals": 166,
+     "history_immutable": 166
+    },
+    "mixed:host_field": {
+     "proposals": 128,
+     "host_field": 128
+    },
+    "mixed:model_clears_stop": {
+     "proposals": 22,
+     "stop_not_owner": 22
+    },
+    "mixed:model_not_allowed": {
+     "proposals": 169,
+     "model_not_allowed": 169
+    },
+    "mixed:model_touches_stop": {
+     "proposals": 75,
+     "stop_not_owner": 75
+    },
+    "mixed:no_current_authorization": {
+     "proposals": 157,
+     "no_current_authorization": 157
+    },
+    "mixed:no_evidence": {
+     "proposals": 147,
+     "no_evidence": 147
+    },
+    "mixed:stale_base": {
+     "proposals": 171,
+     "stale_base": 171
+    },
+    "mixed:stale_clear:earlier": {
+     "proposals": 15,
+     "stop_stale_clear": 15
+    },
+    "mixed:stale_clear:later": {
+     "proposals": 7,
+     "stop_stale_clear": 7
+    },
+    "mixed:stale_clear:none": {
+     "proposals": 3,
+     "stop_stale_clear": 3
+    },
+    "mixed:stale_proposal": {
+     "proposals": 79,
+     "stale_proposal": 79
+    },
+    "mixed:stop_protected": {
+     "proposals": 61,
+     "stop_protected": 61
+    },
+    "model_clears_stop": {
+     "proposals": 87,
+     "stop_not_owner": 87
+    },
+    "model_not_allowed": {
+     "proposals": 2022,
+     "model_not_allowed": 2022
+    },
+    "model_touches_stop": {
+     "proposals": 268,
+     "stop_not_owner": 268
+    },
+    "no_current_authorization": {
+     "proposals": 2027,
+     "no_current_authorization": 2027
+    },
+    "no_evidence": {
+     "proposals": 1630,
+     "no_evidence": 1630
+    },
+    "owner_clear": {
+     "proposals": 705,
+     "accept": 705
+    },
+    "owner_stop": {
+     "proposals": 490,
+     "accept": 490
+    },
+    "owner_stop_again": {
+     "proposals": 62,
+     "accept": 62
+    },
+    "owner_stop_with_reason": {
+     "proposals": 218,
+     "accept": 218
+    },
+    "owner_stop_with_stale_work": {
+     "proposals": 96,
+     "stale_base": 96
+    },
+    "reauthorize": {
+     "proposals": 449,
+     "accept": 449
+    },
+    "reject": {
+     "proposals": 903,
+     "accept": 903
+    },
+    "repoint_open_task": {
+     "proposals": 382,
+     "accept": 382
+    },
+    "revise_intent": {
+     "proposals": 426,
+     "accept": 426
+    },
+    "revise_with_approval": {
+     "proposals": 41,
+     "accept": 41
+    },
+    "stale_base": {
+     "proposals": 1977,
+     "stale_base": 1977
+    },
+    "stale_clear:earlier": {
+     "proposals": 36,
+     "stop_stale_clear": 36
+    },
+    "stale_clear:later": {
+     "proposals": 16,
+     "stop_stale_clear": 16
+    },
+    "stale_clear:none": {
+     "proposals": 10,
+     "stop_stale_clear": 10
+    },
+    "stale_proposal": {
+     "proposals": 1047,
+     "stale_proposal": 1047
+    },
+    "start_task": {
+     "proposals": 1126,
+     "accept": 1126
+    },
+    "stop_protected": {
+     "proposals": 198,
+     "stop_protected": 198
+    },
+    "stopped:add_decision": {
+     "proposals": 1950,
+     "stopped": 1950
+    },
+    "stopped:add_finding": {
+     "proposals": 764,
+     "stopped": 764
+    },
+    "stopped:add_task": {
+     "proposals": 1962,
+     "stopped": 1962
+    },
+    "stopped:bad_shape": {
+     "proposals": 437,
+     "stopped": 437
+    },
+    "stopped:base_gate": {
+     "proposals": 438,
+     "stopped": 438
+    },
+    "stopped:delete": {
+     "proposals": 381,
+     "stopped": 381
+    },
+    "stopped:finish_task": {
+     "proposals": 587,
+     "stopped": 587
+    },
+    "stopped:history_immutable": {
+     "proposals": 734,
+     "stopped": 734
+    },
+    "stopped:host_field": {
+     "proposals": 380,
+     "stopped": 380
+    },
+    "stopped:mixed:bad_shape": {
+     "proposals": 33,
+     "stopped": 33
+    },
+    "stopped:mixed:base_gate": {
+     "proposals": 30,
+     "stopped": 30
+    },
+    "stopped:mixed:history_immutable": {
+     "proposals": 45,
+     "stopped": 45
+    },
+    "stopped:mixed:host_field": {
+     "proposals": 41,
+     "stopped": 41
+    },
+    "stopped:mixed:model_not_allowed": {
+     "proposals": 122,
+     "stopped": 122
+    },
+    "stopped:mixed:no_current_authorization": {
+     "proposals": 76,
+     "stopped": 76
+    },
+    "stopped:mixed:no_evidence": {
+     "proposals": 57,
+     "stopped": 57
+    },
+    "stopped:mixed:stale_base": {
+     "proposals": 74,
+     "stopped": 74
+    },
+    "stopped:model_not_allowed": {
+     "proposals": 1478,
+     "stopped": 1478
+    },
+    "stopped:no_current_authorization": {
+     "proposals": 869,
+     "stopped": 869
+    },
+    "stopped:no_evidence": {
+     "proposals": 709,
+     "stopped": 709
+    },
+    "stopped:repoint_open_task": {
+     "proposals": 178,
+     "stopped": 178
+    },
+    "stopped:stale_base": {
+     "proposals": 831,
+     "stopped": 831
+    },
+    "stopped:start_task": {
+     "proposals": 553,
+     "stopped": 553
+    },
+    "stopped:verify_finding": {
+     "proposals": 496,
+     "stopped": 496
+    },
+    "user_edit": {
+     "proposals": 1821,
+     "accept": 1821
+    },
+    "verify_finding": {
+     "proposals": 1416,
+     "accept": 1416
+    }
+   },
+   "by_code": {
+    "accept": {
+     "accept": 19968
+    },
+    "bad_shape": {
+     "bad_shape": 1385
+    },
+    "base_gate": {
+     "base_gate": 1348
+    },
+    "history_immutable": {
+     "history_immutable": 2250
+    },
+    "host_field": {
+     "host_field": 1504
+    },
+    "model_not_allowed": {
+     "model_not_allowed": 2191
+    },
+    "no_current_authorization": {
+     "no_current_authorization": 2184
+    },
+    "no_evidence": {
+     "no_evidence": 1777
+    },
+    "stale_base": {
+     "stale_base": 2244
+    },
+    "stale_proposal": {
+     "stale_proposal": 1126
+    },
+    "stop_not_owner": {
+     "stop_not_owner": 452
+    },
+    "stop_protected": {
+     "stop_protected": 259
+    },
+    "stop_stale_clear": {
+     "stop_stale_clear": 87
+    },
+    "stopped": {
+     "stopped": 13225
+    }
+   }
+  },
+  "teeth": {
+   "stop_not_owner": {
+    "caught": true,
+    "at_proposal": 116,
+    "klass": "mixed:model_touches_stop",
+    "expected": "stop_not_owner",
+    "outcome": "stop_protected"
+   },
+   "stopped": {
+    "caught": true,
+    "at_proposal": 2,
+    "klass": "stopped:model_not_allowed",
+    "expected": "stopped",
+    "outcome": "model_not_allowed"
+   },
+   "stop_protected": {
+    "caught": true,
+    "at_proposal": 418,
+    "klass": "stop_protected",
+    "expected": "stop_protected",
+    "outcome": "accept"
+   },
+   "stop_stale_clear": {
+    "caught": true,
+    "at_proposal": 49,
+    "klass": "stale_clear:later",
+    "expected": "stop_stale_clear",
+    "outcome": "accept"
+   }
+  },
+  "steps": {
+   "attempts_while_running": 1206,
+   "calls_while_running": 1206,
+   "answered_or_admitted_while_running": 1206,
+   "attempts_while_stopped": 1294,
+   "calls_while_stopped": 0,
+   "admitted_while_stopped": 0,
+   "stops": 175
+  },
+  "proposals_per_seed": 10000
+ },
+ "part_b": {
+  "held": {
+   "before": {
+    "runs": 235,
+    "errors": 0,
+    "stopped": 235,
+    "A": 235,
+    "B": 235,
+    "E": 235,
+    "C_tested": 63,
+    "C_ok": 63,
+    "D_tested": 172,
+    "D_ok": 172,
+    "F_tested": 0,
+    "F_ok": 0,
+    "stop_in_force_at_the_recovered_revision": 63,
+    "stop_recorded_at_the_recovered_revision": 221,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.22235399990222504,
+    "recover_ms_max": 1.608643000054144
+   },
+   "after": {
+    "runs": 235,
+    "errors": 0,
+    "stopped": 235,
+    "A": 235,
+    "B": 235,
+    "E": 235,
+    "C_tested": 64,
+    "C_ok": 64,
+    "D_tested": 171,
+    "D_ok": 171,
+    "F_tested": 42,
+    "F_ok": 42,
+    "stop_in_force_at_the_recovered_revision": 64,
+    "stop_recorded_at_the_recovered_revision": 224,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.22186099999998987,
+    "recover_ms_max": 0.5078920000869402
+   },
+   "control_not_stopped": {
+    "runs": 24,
+    "errors": 0,
+    "acknowledged": 24,
+    "A": 24,
+    "B": 24,
+    "E": 24,
+    "C_tested": 8,
+    "C_ok": 8,
+    "D_tested": 16,
+    "D_ok": 16,
+    "F_tested": 4,
+    "F_ok": 4,
+    "stop_in_force_at_the_recovered_revision": 8,
+    "stop_recorded_at_the_recovered_revision": 23,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.21788000003652996,
+    "recover_ms_max": 0.4470559999845136
+   }
+  },
+  "list_only": {
+   "before": {
+    "runs": 235,
+    "errors": 0,
+    "stopped": 235,
+    "A": 235,
+    "B": 14,
+    "E": 14,
+    "C_tested": 63,
+    "C_ok": 0,
+    "D_tested": 172,
+    "D_ok": 172,
+    "F_tested": 0,
+    "F_ok": 0,
+    "stop_in_force_at_the_recovered_revision": 63,
+    "stop_recorded_at_the_recovered_revision": 221,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.21393999998053914,
+    "recover_ms_max": 0.37378299998636066
+   },
+   "after": {
+    "runs": 235,
+    "errors": 0,
+    "stopped": 235,
+    "A": 235,
+    "B": 11,
+    "E": 11,
+    "C_tested": 64,
+    "C_ok": 0,
+    "D_tested": 171,
+    "D_ok": 171,
+    "F_tested": 42,
+    "F_ok": 19,
+    "stop_in_force_at_the_recovered_revision": 64,
+    "stop_recorded_at_the_recovered_revision": 224,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.22236499989958247,
+    "recover_ms_max": 0.7510489999731362
+   },
+   "control_not_stopped": {
+    "runs": 24,
+    "errors": 0,
+    "acknowledged": 24,
+    "A": 24,
+    "B": 1,
+    "E": 1,
+    "C_tested": 8,
+    "C_ok": 0,
+    "D_tested": 16,
+    "D_ok": 16,
+    "F_tested": 4,
+    "F_ok": 2,
+    "stop_in_force_at_the_recovered_revision": 8,
+    "stop_recorded_at_the_recovered_revision": 23,
+    "B_failed_where_no_stop_was_recorded": 0,
+    "recover_ms_median": 0.21321199994872586,
+    "recover_ms_max": 0.3051370000548559
+   }
+  },
+  "seconds": 86.4,
+  "scenes": [
+   {
+    "seed": 20261220,
+    "proposals": 200,
+    "saves": 83
+   },
+   {
+    "seed": 20261221,
+    "proposals": 200,
+    "saves": 81
+   },
+   {
+    "seed": 20261222,
+    "proposals": 200,
+    "saves": 71
+   }
+  ]
+ },
+ "all_readings_held": true
+}
