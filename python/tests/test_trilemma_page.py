@@ -94,7 +94,8 @@ def test_the_files_the_page_names_exist_and_the_wording_rules_hold():
     assert "@" not in TEXT and "gen-lang-client" not in TEXT
     # nothing above the Result line is edited after a run: the text above it is pinned by hash, and the Result is the report of a real run (never a mock, never the placeholder)
     assert hashlib.sha256(HEAD.encode()).hexdigest() == HEAD_SHA256 and TEXT.count("\n## Result\n") == 1
-    result = TEXT.split("\n## Result\n")[1]
+    note, result = TEXT.split("\n## Result\n")[1].split("\n\n", 1)                # one line of note under the heading, then the report as the runner printed it
+    assert note.startswith("*Note, 15 Dec 2026: seed 20261213 has now been run;") and "\n" not in note and "preserved verbatim" in note
     assert "*Not run yet.*" not in TEXT and "MOCK" not in TEXT and result.startswith("Run: seed 20261213, model `Qwen/Qwen2.5-14B-Instruct-AWQ`, backend `vllm`") and "Trace SHA-256 `4f9df64d51a23aab`" in result
     assert result.rstrip().endswith("![Rows off the oracle and prompt tokens, by step](img/trilemma-sqlite.svg)")
     assert "Test 55" in TEXT.splitlines()[0] and "written before the run" in TEXT.splitlines()[0] and "model was changed after a pilot on 14 Dec 2026" in TEXT.splitlines()[0]

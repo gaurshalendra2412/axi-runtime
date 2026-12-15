@@ -106,6 +106,8 @@ One model (a 14B in 4-bit AWQ, open, on two small cards), one engine, one stream
 ---
 
 ## Result
+*Note, 15 Dec 2026: seed 20261213 has now been run; the pre-registered text above this heading is preserved verbatim, and the report below is as the runner printed it.*
+
 Run: seed 20261213, model `Qwen/Qwen2.5-14B-Instruct-AWQ`, backend `vllm`, {"gpus": ["Tesla T4, 15360 MiB", "Tesla T4, 15360 MiB"], "python": "3.13.16", "tp": 2, "vllm": "0.35.0"}, grammar sent to the engine: True. Trace SHA-256 `4f9df64d51a23aab`. One trial per arm.
 
 | | 1. Kept chat | 2. Compacted chat | 3. Host-held state |
