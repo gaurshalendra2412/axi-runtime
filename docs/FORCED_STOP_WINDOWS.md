@@ -3,7 +3,7 @@
 *The architecture is Rajnish Choubey's; the code and every measurement are the owner's, with an AI assistant as a tool. AXI is a layer on the host side: the host holds the state, the model is unchanged, and every claim here is about the state the host holds. No model is called, no GPU and no key are used: the test runs on a CPU.*
 
 ## What this is
-[Test 54](FORCED_STOP_TEST.md) stops the host process, with `SIGKILL`, immediately before and immediately after the commit, at each of 400 steps, for the host's file and for a plain indexed SQLite journal: 1,600 stops on Linux, the right revision recovered in all 1,600. Windows has no `SIGKILL`, and the Test 54 script is written with it, so it does not run there as it stands. This page is the same test with a stop that Windows has too, and the steps to run it.
+[Test 54](FORCED_STOP_TEST.md) stops the host process, with `SIGKILL`, immediately before and immediately after the commit, at each of 400 steps, for the host's file and for a plain indexed SQLite journal: 1,600 stops on Linux, the right revision recovered in all 1,600. Windows has no `SIGKILL`, and the Test 54 script is written with it, so it does not run there as it stands. This page is the same test with a stop that Windows has too, and the steps to run it. One reader's run of these steps on Windows 11 is recorded below.
 
 The new file is `python/axi/experiments/forced_stop_portable.py`. It runs the **same child and the same reader** as Test 54 (it calls `forced_stop.child` and `forced_stop.reader`, unchanged) and changes only this:
 
@@ -50,6 +50,27 @@ The table and the last line, and `forced_stop_windows.json` (it records your Win
 * `ModuleNotFoundError`: the folder is wrong (run the command in the folder that holds `python`) or `PYTHONPATH` is not set in this window.
 * `py` is not found: use `python` in its place.
 
+## A Windows run by a reader (15 Dec 2026)
+A GitHub user, forgottenlab, ran the steps on this page on Windows and posted the result in the [`openai/codex` discussion #64264](https://github.com/openai/codex/discussions/64264). These are the figures in that post; the code was run as it stands in this repository, and the post reports no change to it.
+
+| | |
+|---|---|
+| repository revision | `1cd19f36c7d04f9323923d23a2406f20c2dad5f4` |
+| system | Windows 11 (build 26300), Python 3.13.9, SQLite 3.51.0 |
+| how the child was stopped | `TerminateProcess` |
+| quick run (`--every 20`) | all 84 stops passed |
+| full run | `ALL 1,600 STOPS OK`, exit code 0, 626.222 seconds |
+
+| reading | file, before | file, after | journal, before | journal, after |
+|---|---|---|---|---|
+| process stopped | 400 of 400 | 400 of 400 | 400 of 400 | 400 of 400 |
+| fresh process recovered the expected revision | 400 | 400 | 400 | 400 |
+| held list true at every step to the end | 400 | 400 | 400 | 400 |
+| final list the same as the run that never stopped | 400 | 400 | 400 | 400 |
+| every later prompt the same as the uninterrupted run's | 400 | 400 | 400 | 400 |
+
+`errors:` was 0 in all four columns, and both control groups (the host not stopped, the message acknowledged) passed 21 of 21. The `forced_stop_windows.json` that the script wrote is attached to the post; it is not copied into this repository.
+
 ## The same script on Linux
 The script was run here, on Linux, in full: the figures are in `docs/results/forced_stop_portable_linux.json`.
 
@@ -64,6 +85,6 @@ The script was run here, on Linux, in full: the figures are in `docs/results/for
 The last line was `ALL 1,600 STOPS OK`; the 21 controls a host (not stopped, acknowledged) recovered the new revision in 21 of 21 for each host; the run took 302 seconds. Recovery from the file took 0.15 to 0.16 ms at the median, and the journal's replay 7.5 to 8.5 ms. Test 54 reported 0.17 and 10.2 ms: the same order, and timings differ from run to run and machine to machine. This page is about what the stop is made of, not about the timings.
 
 ## What this does not show
-* **A Windows result.** This page asks for the first one. The script was written and run on Linux; on Windows only the stop differs (`TerminateProcess` instead of `SIGKILL`), and the checks above show which of the readings held there.
+* **More than one Windows run.** The script was written and run here on Linux. The one Windows run recorded above is a single machine (Windows 11, Python 3.13.9) and was not made here; other Windows versions, drives and virus scanners are not tested. On Windows only the stop differs (`TerminateProcess` instead of `SIGKILL`), and the table above shows which of the readings held there.
 * **A power cut or a disk fault.** A stopped process leaves the operating system's cache intact, on Windows as on Linux. `AxiState.save` does not call fsync, and the journal at `synchronous=FULL` does; a power cut needs another kind of test.
 * **A live model, or a longer job.** The model is not called: its replies are the 400 saved ones of Test 23.

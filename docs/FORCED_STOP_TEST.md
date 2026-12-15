@@ -50,7 +50,7 @@ Both hosts recover the right revision at both points in all 1,600 kills, and fro
 
 ## What this does not show
 * **A power cut or a disk fault.** A killed process leaves the operating system's cache intact. `AxiState.save` does not call fsync; the journal at `synchronous=FULL` does. The write times above are this container's.
-* **Windows.** This ran on Linux with `SIGKILL`; RMANOV's runs were on Windows. The same test with a stop that Windows has too, and the exact steps to run it there, are in [FORCED_STOP_WINDOWS.md](FORCED_STOP_WINDOWS.md).
+* **Windows.** This ran on Linux with `SIGKILL`; RMANOV's runs were on Windows. The same test with a stop that Windows has too, the exact steps to run it there and one reader's Windows 11 run of them (1,600 of 1,600) are in [FORCED_STOP_WINDOWS.md](FORCED_STOP_WINDOWS.md).
 * **A live model.** The model is not called: its replies are the saved ones. After a restart with a live model the message delivered again may get a different reply; the gate admits or refuses whatever it is.
 * **Their journals.** The job is our 400-turn stream (a list of up to 27 items; at most 400 journal rows), not their 7,000- and 15,000-event journals, and the two sets of timings are not set against each other.
 
