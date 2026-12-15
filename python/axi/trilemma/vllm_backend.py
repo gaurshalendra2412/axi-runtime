@@ -1,6 +1,6 @@
 """The vLLM backend of docs/TRILEMMA_SQLITE_TEST.md: a client of vLLM's OpenAI-compatible server, and the code that starts that server. Standard library only.
 
-What it asks of the server (read from vLLM's documentation, not yet run against a real server: the first real call is the smoke run of the Kaggle script):
+What it asks of the server (read from vLLM's documentation, and run against a real vLLM 0.35.0 server on two Tesla T4 in Run 1 of the page, seed 20261213; the result is kept in docs/results/trilemma_sqlite_20261213.json):
   POST /v1/chat/completions   temperature 0, seed 0, `max_tokens`, `stream` with `stream_options.include_usage`; the grammar goes in as
                               `response_format = {"type": "json_schema", ...}` (the same schema for every arm; `oneOf` is sent as `anyOf`, which is the same here because
                               the `op` of every variant is a different constant); the compaction call sends no schema
