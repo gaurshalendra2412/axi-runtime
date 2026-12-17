@@ -1,0 +1,300 @@
+{"account_id":"A02","limit_cents":300000,"op":"set_credit_limit","request_id":"R0001"}
+{"batch_id":"B008","op":"restock","qty":34,"request_id":"R0002"}
+{"account_id":"A02","batch_id":"B003","op":"place_order","order_id":"O0001","qty":3,"request_id":"R0003","sku":"S2","total_cents":12465}
+{"account_id":"A02","batch_id":"B010","op":"place_order","order_id":"O0002","qty":12,"request_id":"R0004","sku":"S6","total_cents":2460}
+{"op":"cancel_order","order_id":"O0002","request_id":"R0005"}
+{"op":"ship_order","order_id":"O0001","request_id":"R0006"}
+{"batch_id":"B011","expiry_step":151,"op":"new_batch","qty":45,"request_id":"R0007","sku":"S4","unit_price_cents":595}
+{"batch_id":"B003","op":"restock","qty":34,"request_id":"R0008"}
+{"account_id":"A07","op":"set_status","request_id":"R0009","status":"HOLD"}
+{"account_id":"A06","batch_id":"B005","op":"place_order","order_id":"O0003","qty":14,"request_id":"R0010","sku":"S3","total_cents":6160}
+{"credit_cents":12465,"op":"return_order","order_id":"O0001","request_id":"R0011"}
+{"account_id":"A03","batch_id":"B010","op":"place_order","order_id":"O0004","qty":13,"request_id":"R0012","sku":"S6","total_cents":2665}
+{"account_id":"A02","batch_id":"B010","op":"place_order","order_id":"O0005","qty":2,"request_id":"R0013","sku":"S6","total_cents":410}
+{"account_id":"A01","batch_id":"B010","op":"place_order","order_id":"O0006","qty":9,"request_id":"R0014","sku":"S6","total_cents":1845}
+{"account_id":"A02","batch_id":"B003","op":"place_order","order_id":"O0007","qty":5,"request_id":"R0015","sku":"S2","total_cents":20775}
+{"account_id":"A01","batch_id":"B001","op":"place_order","order_id":"O0008","qty":6,"request_id":"R0016","sku":"S1","total_cents":4560}
+{"op":"ship_order","order_id":"O0006","request_id":"R0017"}
+{"account_id":"A06","op":"set_status","request_id":"R0018","status":"HOLD"}
+{"account_id":"A08","batch_id":"B005","op":"place_order","order_id":"O0009","qty":11,"request_id":"R0019","sku":"S3","total_cents":4840}
+{"op":"ship_order","order_id":"O0004","request_id":"R0020"}
+{"account_id":"A07","op":"set_status","request_id":"R0021","status":"ACTIVE"}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0022"}
+{"op":"ship_order","order_id":"O0005","request_id":"R0023"}
+{"op":"refuse","reason":"I4: order is not SHIPPED","request_id":"R0024"}
+{"account_id":"A02","batch_id":"B006","op":"place_order","order_id":"O0010","qty":9,"request_id":"R0025","sku":"S3","total_cents":6075}
+{"account_id":"A01","batch_id":"B003","op":"place_order","order_id":"O0011","qty":2,"request_id":"R0026","sku":"S2","total_cents":8310}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0027"}
+{"op":"ship_order","order_id":"O0010","request_id":"R0028"}
+{"op":"refuse","reason":"I3: credit limit","request_id":"R0029"}
+{"batch_id":"B012","expiry_step":149,"op":"new_batch","qty":41,"request_id":"R0030","sku":"S1","unit_price_cents":3260}
+{"account_id":"A07","limit_cents":100000,"op":"set_credit_limit","request_id":"R0031"}
+{"account_id":"A02","batch_id":"B003","op":"place_order","order_id":"O0012","qty":9,"request_id":"R0032","sku":"S2","total_cents":37395}
+{"account_id":"A03","limit_cents":350000,"op":"set_credit_limit","request_id":"R0033"}
+{"batch_id":"B006","op":"restock","qty":53,"request_id":"R0034"}
+{"credit_cents":6075,"op":"return_order","order_id":"O0010","request_id":"R0035"}
+{"op":"cancel_order","order_id":"O0008","request_id":"R0036"}
+{"account_id":"A03","batch_id":"B010","op":"place_order","order_id":"O0013","qty":13,"request_id":"R0037","sku":"S6","total_cents":2665}
+{"account_id":"A02","batch_id":"B009","op":"place_order","order_id":"O0014","qty":13,"request_id":"R0038","sku":"S5","total_cents":43095}
+{"account_id":"A01","batch_id":"B012","op":"place_order","order_id":"O0015","qty":11,"request_id":"R0039","sku":"S1","total_cents":35860}
+{"account_id":"A03","batch_id":"B003","op":"place_order","order_id":"O0016","qty":8,"request_id":"R0040","sku":"S2","total_cents":33240}
+{"batch_id":"B013","expiry_step":178,"op":"new_batch","qty":54,"request_id":"R0041","sku":"S4","unit_price_cents":230}
+{"op":"refuse","reason":"I2: total is not qty x unit price","request_id":"R0042"}
+{"op":"ship_order","order_id":"O0011","request_id":"R0043"}
+{"credit_cents":410,"op":"return_order","order_id":"O0005","request_id":"R0044"}
+{"op":"ship_order","order_id":"O0012","request_id":"R0045"}
+{"op":"ship_order","order_id":"O0003","request_id":"R0046"}
+{"account_id":"A08","batch_id":"B012","op":"place_order","order_id":"O0017","qty":3,"request_id":"R0047","sku":"S1","total_cents":9780}
+{"account_id":"A01","batch_id":"B011","op":"place_order","order_id":"O0018","qty":14,"request_id":"R0048","sku":"S4","total_cents":8330}
+{"op":"ship_order","order_id":"O0017","request_id":"R0049"}
+{"op":"ship_order","order_id":"O0015","request_id":"R0050"}
+{"op":"refuse","reason":"I3: limit below the balance","request_id":"R0051"}
+{"account_id":"A08","batch_id":"B010","op":"place_order","order_id":"O0019","qty":10,"request_id":"R0052","sku":"S6","total_cents":2050}
+{"op":"refuse","reason":"I1: batch holds fewer units","request_id":"R0053"}
+{"op":"cancel_order","order_id":"O0007","request_id":"R0054"}
+{"account_id":"A01","batch_id":"B003","op":"place_order","order_id":"O0020","qty":2,"request_id":"R0055","sku":"S2","total_cents":8310}
+{"op":"refuse","reason":"I6: request_id already processed","request_id":"R0026"}
+{"batch_id":"B009","op":"recall_batch","request_id":"R0057"}
+{"op":"ship_order","order_id":"O0009","request_id":"R0058"}
+{"op":"ship_order","order_id":"O0020","request_id":"R0059"}
+{"batch_id":"B006","op":"restock","qty":47,"request_id":"R0060"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0061"}
+{"account_id":"A05","batch_id":"B006","op":"place_order","order_id":"O0021","qty":6,"request_id":"R0062","sku":"S3","total_cents":4050}
+{"op":"cancel_order","order_id":"O0018","request_id":"R0063"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0064"}
+{"account_id":"A06","limit_cents":400000,"op":"set_credit_limit","request_id":"R0065"}
+{"account_id":"A08","batch_id":"B012","op":"place_order","order_id":"O0022","qty":12,"request_id":"R0066","sku":"S1","total_cents":39120}
+{"account_id":"A01","batch_id":"B010","op":"place_order","order_id":"O0023","qty":14,"request_id":"R0067","sku":"S6","total_cents":2870}
+{"account_id":"A08","batch_id":"B003","op":"place_order","order_id":"O0024","qty":2,"request_id":"R0068","sku":"S2","total_cents":8310}
+{"op":"refuse","reason":"I3: account is on HOLD","request_id":"R0069"}
+{"op":"ship_order","order_id":"O0022","request_id":"R0070"}
+{"credit_cents":1845,"op":"return_order","order_id":"O0006","request_id":"R0071"}
+{"op":"ship_order","order_id":"O0023","request_id":"R0072"}
+{"account_id":"A08","batch_id":"B003","op":"place_order","order_id":"O0025","qty":5,"request_id":"R0073","sku":"S2","total_cents":20775}
+{"credit_cents":2665,"op":"return_order","order_id":"O0004","request_id":"R0074"}
+{"op":"ship_order","order_id":"O0019","request_id":"R0075"}
+{"account_id":"A02","batch_id":"B012","op":"place_order","order_id":"O0026","qty":5,"request_id":"R0076","sku":"S1","total_cents":16300}
+{"op":"refuse","reason":"I2: total is not qty x unit price","request_id":"R0077"}
+{"op":"refuse","reason":"I3: limit below the balance","request_id":"R0078"}
+{"op":"cancel_order","order_id":"O0014","request_id":"R0079"}
+{"op":"ship_order","order_id":"O0024","request_id":"R0080"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0081"}
+{"account_id":"A04","batch_id":"B003","op":"place_order","order_id":"O0027","qty":2,"request_id":"R0082","sku":"S2","total_cents":8310}
+{"account_id":"A08","batch_id":"B006","op":"place_order","order_id":"O0028","qty":13,"request_id":"R0083","sku":"S3","total_cents":8775}
+{"account_id":"A04","batch_id":"B012","op":"place_order","order_id":"O0029","qty":1,"request_id":"R0084","sku":"S1","total_cents":3260}
+{"account_id":"A02","batch_id":"B011","op":"place_order","order_id":"O0030","qty":3,"request_id":"R0085","sku":"S4","total_cents":1785}
+{"account_id":"A07","batch_id":"B005","op":"place_order","order_id":"O0031","qty":1,"request_id":"R0086","sku":"S3","total_cents":440}
+{"account_id":"A03","batch_id":"B006","op":"place_order","order_id":"O0032","qty":14,"request_id":"R0087","sku":"S3","total_cents":9450}
+{"op":"ship_order","order_id":"O0030","request_id":"R0088"}
+{"op":"refuse","reason":"I1: batch holds fewer units","request_id":"R0089"}
+{"credit_cents":6160,"op":"return_order","order_id":"O0003","request_id":"R0090"}
+{"account_id":"A07","batch_id":"B003","op":"place_order","order_id":"O0033","qty":4,"request_id":"R0091","sku":"S2","total_cents":16620}
+{"account_id":"A06","op":"set_status","request_id":"R0092","status":"ACTIVE"}
+{"op":"ship_order","order_id":"O0031","request_id":"R0093"}
+{"op":"ship_order","order_id":"O0032","request_id":"R0094"}
+{"op":"ship_order","order_id":"O0033","request_id":"R0095"}
+{"account_id":"A08","batch_id":"B012","op":"place_order","order_id":"O0034","qty":4,"request_id":"R0096","sku":"S1","total_cents":13040}
+{"account_id":"A02","batch_id":"B003","op":"place_order","order_id":"O0035","qty":8,"request_id":"R0097","sku":"S2","total_cents":33240}
+{"account_id":"A06","op":"set_status","request_id":"R0098","status":"HOLD"}
+{"account_id":"A02","batch_id":"B003","op":"place_order","order_id":"O0036","qty":2,"request_id":"R0099","sku":"S2","total_cents":8310}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0100"}
+{"account_id":"A06","op":"set_status","request_id":"R0101","status":"ACTIVE"}
+{"batch_id":"B014","expiry_step":230,"op":"new_batch","qty":58,"request_id":"R0102","sku":"S3","unit_price_cents":3375}
+{"account_id":"A04","batch_id":"B012","op":"place_order","order_id":"O0037","qty":5,"request_id":"R0103","sku":"S1","total_cents":16300}
+{"account_id":"A01","batch_id":"B003","op":"place_order","order_id":"O0038","qty":5,"request_id":"R0104","sku":"S2","total_cents":20775}
+{"op":"ship_order","order_id":"O0026","request_id":"R0105"}
+{"account_id":"A08","batch_id":"B001","op":"place_order","order_id":"O0039","qty":8,"request_id":"R0106","sku":"S1","total_cents":6080}
+{"account_id":"A07","batch_id":"B003","op":"place_order","order_id":"O0040","qty":13,"request_id":"R0107","sku":"S2","total_cents":54015}
+{"op":"ship_order","order_id":"O0040","request_id":"R0108"}
+{"op":"ship_order","order_id":"O0027","request_id":"R0109"}
+{"account_id":"A04","batch_id":"B011","op":"place_order","order_id":"O0041","qty":6,"request_id":"R0110","sku":"S4","total_cents":3570}
+{"account_id":"A02","op":"set_status","request_id":"R0111","status":"HOLD"}
+{"credit_cents":4840,"op":"return_order","order_id":"O0009","request_id":"R0112"}
+{"op":"ship_order","order_id":"O0039","request_id":"R0113"}
+{"batch_id":"B015","expiry_step":213,"op":"new_batch","qty":60,"request_id":"R0114","sku":"S3","unit_price_cents":585}
+{"account_id":"A05","batch_id":"B011","op":"place_order","order_id":"O0042","qty":2,"request_id":"R0115","sku":"S4","total_cents":1190}
+{"op":"ship_order","order_id":"O0013","request_id":"R0116"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0117"}
+{"batch_id":"B014","op":"restock","qty":40,"request_id":"R0118"}
+{"account_id":"A01","batch_id":"B004","op":"place_order","order_id":"O0043","qty":14,"request_id":"R0119","sku":"S2","total_cents":10290}
+{"op":"refuse","reason":"I3: credit limit","request_id":"R0120"}
+{"account_id":"A01","op":"set_status","request_id":"R0121","status":"HOLD"}
+{"account_id":"A03","batch_id":"B015","op":"place_order","order_id":"O0044","qty":9,"request_id":"R0122","sku":"S3","total_cents":5265}
+{"account_id":"A05","batch_id":"B003","op":"place_order","order_id":"O0045","qty":7,"request_id":"R0123","sku":"S2","total_cents":29085}
+{"credit_cents":9780,"op":"return_order","order_id":"O0017","request_id":"R0124"}
+{"account_id":"A01","op":"set_status","request_id":"R0125","status":"ACTIVE"}
+{"account_id":"A04","batch_id":"B001","op":"place_order","order_id":"O0046","qty":14,"request_id":"R0126","sku":"S1","total_cents":10640}
+{"op":"refuse","reason":"I3: account is on HOLD","request_id":"R0127"}
+{"account_id":"A01","batch_id":"B004","op":"place_order","order_id":"O0047","qty":11,"request_id":"R0128","sku":"S2","total_cents":8085}
+{"credit_cents":2050,"op":"return_order","order_id":"O0019","request_id":"R0129"}
+{"batch_id":"B016","expiry_step":320,"op":"new_batch","qty":50,"request_id":"R0130","sku":"S1","unit_price_cents":4045}
+{"account_id":"A07","batch_id":"B001","op":"place_order","order_id":"O0048","qty":4,"request_id":"R0131","sku":"S1","total_cents":3040}
+{"account_id":"A01","batch_id":"B011","op":"place_order","order_id":"O0049","qty":14,"request_id":"R0132","sku":"S4","total_cents":8330}
+{"batch_id":"B015","op":"restock","qty":40,"request_id":"R0133"}
+{"op":"cancel_order","order_id":"O0041","request_id":"R0134"}
+{"op":"ship_order","order_id":"O0042","request_id":"R0135"}
+{"op":"ship_order","order_id":"O0049","request_id":"R0136"}
+{"op":"refuse","reason":"I4: order is not SHIPPED","request_id":"R0137"}
+{"account_id":"A07","batch_id":"B004","op":"place_order","order_id":"O0050","qty":6,"request_id":"R0138","sku":"S2","total_cents":4410}
+{"account_id":"A08","batch_id":"B001","op":"place_order","order_id":"O0051","qty":2,"request_id":"R0139","sku":"S1","total_cents":1520}
+{"op":"ship_order","order_id":"O0045","request_id":"R0140"}
+{"account_id":"A05","op":"set_status","request_id":"R0141","status":"HOLD"}
+{"op":"refuse","reason":"I6: request_id already processed","request_id":"R0123"}
+{"op":"ship_order","order_id":"O0048","request_id":"R0143"}
+{"op":"ship_order","order_id":"O0050","request_id":"R0144"}
+{"credit_cents":29085,"op":"return_order","order_id":"O0045","request_id":"R0145"}
+{"credit_cents":3040,"op":"return_order","order_id":"O0048","request_id":"R0146"}
+{"account_id":"A05","limit_cents":100000,"op":"set_credit_limit","request_id":"R0147"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0148"}
+{"op":"cancel_order","order_id":"O0028","request_id":"R0149"}
+{"account_id":"A01","batch_id":"B004","op":"place_order","order_id":"O0052","qty":11,"request_id":"R0150","sku":"S2","total_cents":8085}
+{"op":"ship_order","order_id":"O0029","request_id":"R0151"}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0152"}
+{"op":"cancel_order","order_id":"O0051","request_id":"R0153"}
+{"account_id":"A08","batch_id":"B001","op":"place_order","order_id":"O0053","qty":12,"request_id":"R0154","sku":"S1","total_cents":9120}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0155"}
+{"op":"ship_order","order_id":"O0034","request_id":"R0156"}
+{"account_id":"A03","batch_id":"B004","op":"place_order","order_id":"O0054","qty":3,"request_id":"R0157","sku":"S2","total_cents":2205}
+{"account_id":"A02","op":"set_status","request_id":"R0158","status":"ACTIVE"}
+{"op":"ship_order","order_id":"O0016","request_id":"R0159"}
+{"account_id":"A03","batch_id":"B013","op":"place_order","order_id":"O0055","qty":4,"request_id":"R0160","sku":"S4","total_cents":920}
+{"account_id":"A07","batch_id":"B004","op":"place_order","order_id":"O0056","qty":13,"request_id":"R0161","sku":"S2","total_cents":9555}
+{"account_id":"A07","batch_id":"B015","op":"place_order","order_id":"O0057","qty":9,"request_id":"R0162","sku":"S3","total_cents":5265}
+{"op":"ship_order","order_id":"O0053","request_id":"R0163"}
+{"account_id":"A04","op":"set_status","request_id":"R0164","status":"HOLD"}
+{"op":"refuse","reason":"I3: credit limit","request_id":"R0165"}
+{"account_id":"A03","batch_id":"B013","op":"place_order","order_id":"O0058","qty":7,"request_id":"R0166","sku":"S4","total_cents":1610}
+{"op":"ship_order","order_id":"O0036","request_id":"R0167"}
+{"op":"cancel_order","order_id":"O0055","request_id":"R0168"}
+{"op":"ship_order","order_id":"O0037","request_id":"R0169"}
+{"op":"ship_order","order_id":"O0046","request_id":"R0170"}
+{"op":"ship_order","order_id":"O0057","request_id":"R0171"}
+{"account_id":"A01","batch_id":"B004","op":"place_order","order_id":"O0059","qty":4,"request_id":"R0172","sku":"S2","total_cents":2940}
+{"account_id":"A01","limit_cents":400000,"op":"set_credit_limit","request_id":"R0173"}
+{"account_id":"A02","batch_id":"B015","op":"place_order","order_id":"O0060","qty":13,"request_id":"R0174","sku":"S3","total_cents":7605}
+{"account_id":"A08","batch_id":"B001","op":"place_order","order_id":"O0061","qty":4,"request_id":"R0175","sku":"S1","total_cents":3040}
+{"op":"ship_order","order_id":"O0047","request_id":"R0176"}
+{"account_id":"A02","batch_id":"B004","op":"place_order","order_id":"O0062","qty":12,"request_id":"R0177","sku":"S2","total_cents":8820}
+{"op":"ship_order","order_id":"O0025","request_id":"R0178"}
+{"op":"ship_order","order_id":"O0052","request_id":"R0179"}
+{"account_id":"A07","limit_cents":400000,"op":"set_credit_limit","request_id":"R0180"}
+{"op":"ship_order","order_id":"O0058","request_id":"R0181"}
+{"op":"refuse","reason":"I2: total is not qty x unit price","request_id":"R0182"}
+{"op":"ship_order","order_id":"O0035","request_id":"R0183"}
+{"account_id":"A06","batch_id":"B001","op":"place_order","order_id":"O0063","qty":11,"request_id":"R0184","sku":"S1","total_cents":8360}
+{"account_id":"A07","batch_id":"B007","op":"place_order","order_id":"O0064","qty":8,"request_id":"R0185","sku":"S4","total_cents":22280}
+{"account_id":"A03","batch_id":"B007","op":"place_order","order_id":"O0065","qty":2,"request_id":"R0186","sku":"S4","total_cents":5570}
+{"account_id":"A07","batch_id":"B016","op":"place_order","order_id":"O0066","qty":12,"request_id":"R0187","sku":"S1","total_cents":48540}
+{"account_id":"A05","limit_cents":250000,"op":"set_credit_limit","request_id":"R0188"}
+{"account_id":"A03","batch_id":"B015","op":"place_order","order_id":"O0067","qty":3,"request_id":"R0189","sku":"S3","total_cents":1755}
+{"op":"ship_order","order_id":"O0043","request_id":"R0190"}
+{"op":"ship_order","order_id":"O0060","request_id":"R0191"}
+{"account_id":"A03","batch_id":"B015","op":"place_order","order_id":"O0068","qty":10,"request_id":"R0192","sku":"S3","total_cents":5850}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0193"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0194"}
+{"batch_id":"B016","op":"restock","qty":26,"request_id":"R0195"}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0069","qty":8,"request_id":"R0196","sku":"S4","total_cents":12320}
+{"account_id":"A05","op":"set_status","request_id":"R0197","status":"ACTIVE"}
+{"op":"ship_order","order_id":"O0056","request_id":"R0198"}
+{"op":"cancel_order","order_id":"O0021","request_id":"R0199"}
+{"account_id":"A04","op":"set_status","request_id":"R0200","status":"ACTIVE"}
+{"op":"refuse","reason":"I4: order is not SHIPPED","request_id":"R0201"}
+{"account_id":"A07","op":"set_status","request_id":"R0202","status":"HOLD"}
+{"account_id":"A07","op":"set_status","request_id":"R0203","status":"ACTIVE"}
+{"credit_cents":3260,"op":"return_order","order_id":"O0029","request_id":"R0204"}
+{"account_id":"A01","batch_id":"B008","op":"place_order","order_id":"O0070","qty":14,"request_id":"R0205","sku":"S4","total_cents":21560}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0206"}
+{"account_id":"A01","batch_id":"B015","op":"place_order","order_id":"O0071","qty":3,"request_id":"R0207","sku":"S3","total_cents":1755}
+{"op":"refuse","reason":"I1: batch holds fewer units","request_id":"R0208"}
+{"op":"ship_order","order_id":"O0063","request_id":"R0209"}
+{"op":"ship_order","order_id":"O0059","request_id":"R0210"}
+{"op":"ship_order","order_id":"O0071","request_id":"R0211"}
+{"op":"ship_order","order_id":"O0054","request_id":"R0212"}
+{"op":"ship_order","order_id":"O0068","request_id":"R0213"}
+{"op":"ship_order","order_id":"O0038","request_id":"R0214"}
+{"batch_id":"B008","op":"restock","qty":39,"request_id":"R0215"}
+{"op":"ship_order","order_id":"O0044","request_id":"R0216"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0217"}
+{"account_id":"A03","batch_id":"B014","op":"place_order","order_id":"O0072","qty":6,"request_id":"R0218","sku":"S3","total_cents":20250}
+{"op":"ship_order","order_id":"O0066","request_id":"R0219"}
+{"op":"refuse","reason":"I6: request_id already processed","request_id":"R0049"}
+{"batch_id":"B004","op":"restock","qty":49,"request_id":"R0221"}
+{"credit_cents":33240,"op":"return_order","order_id":"O0016","request_id":"R0222"}
+{"account_id":"A08","op":"set_status","request_id":"R0223","status":"HOLD"}
+{"op":"refuse","reason":"I3: limit below the balance","request_id":"R0224"}
+{"batch_id":"B014","op":"restock","qty":29,"request_id":"R0225"}
+{"account_id":"A04","batch_id":"B014","op":"place_order","order_id":"O0073","qty":8,"request_id":"R0226","sku":"S3","total_cents":27000}
+{"account_id":"A04","batch_id":"B016","op":"place_order","order_id":"O0074","qty":7,"request_id":"R0227","sku":"S1","total_cents":28315}
+{"account_id":"A07","batch_id":"B004","op":"place_order","order_id":"O0075","qty":14,"request_id":"R0228","sku":"S2","total_cents":10290}
+{"batch_id":"B017","expiry_step":405,"op":"new_batch","qty":39,"request_id":"R0229","sku":"S3","unit_price_cents":4460}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0230"}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0076","qty":5,"request_id":"R0231","sku":"S4","total_cents":7700}
+{"account_id":"A02","batch_id":"B017","op":"place_order","order_id":"O0077","qty":10,"request_id":"R0232","sku":"S3","total_cents":44600}
+{"op":"refuse","reason":"I3: account is on HOLD","request_id":"R0233"}
+{"op":"refuse","reason":"I3: account is on HOLD","request_id":"R0234"}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0078","qty":6,"request_id":"R0235","sku":"S4","total_cents":9240}
+{"account_id":"A02","batch_id":"B016","op":"place_order","order_id":"O0079","qty":14,"request_id":"R0236","sku":"S1","total_cents":56630}
+{"op":"refuse","reason":"I2: total is not qty x unit price","request_id":"R0237"}
+{"account_id":"A06","op":"set_status","request_id":"R0238","status":"HOLD"}
+{"account_id":"A03","batch_id":"B008","op":"place_order","order_id":"O0080","qty":4,"request_id":"R0239","sku":"S4","total_cents":6160}
+{"account_id":"A05","limit_cents":100000,"op":"set_credit_limit","request_id":"R0240"}
+{"batch_id":"B018","expiry_step":407,"op":"new_batch","qty":74,"request_id":"R0241","sku":"S3","unit_price_cents":3575}
+{"op":"refuse","reason":"I1: batch holds fewer units","request_id":"R0242"}
+{"batch_id":"B016","op":"restock","qty":41,"request_id":"R0243"}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0081","qty":9,"request_id":"R0244","sku":"S4","total_cents":13860}
+{"op":"ship_order","order_id":"O0075","request_id":"R0245"}
+{"account_id":"A05","limit_cents":250000,"op":"set_credit_limit","request_id":"R0246"}
+{"account_id":"A05","batch_id":"B004","op":"place_order","order_id":"O0082","qty":9,"request_id":"R0247","sku":"S2","total_cents":6615}
+{"account_id":"A06","op":"set_status","request_id":"R0248","status":"ACTIVE"}
+{"op":"cancel_order","order_id":"O0080","request_id":"R0249"}
+{"op":"ship_order","order_id":"O0062","request_id":"R0250"}
+{"account_id":"A06","batch_id":"B017","op":"place_order","order_id":"O0083","qty":4,"request_id":"R0251","sku":"S3","total_cents":17840}
+{"account_id":"A06","op":"set_status","request_id":"R0252","status":"HOLD"}
+{"account_id":"A01","batch_id":"B016","op":"place_order","order_id":"O0084","qty":6,"request_id":"R0253","sku":"S1","total_cents":24270}
+{"account_id":"A08","op":"set_status","request_id":"R0254","status":"ACTIVE"}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0255"}
+{"account_id":"A03","op":"set_status","request_id":"R0256","status":"HOLD"}
+{"credit_cents":10640,"op":"return_order","order_id":"O0046","request_id":"R0257"}
+{"account_id":"A04","batch_id":"B008","op":"place_order","order_id":"O0085","qty":5,"request_id":"R0258","sku":"S4","total_cents":7700}
+{"op":"ship_order","order_id":"O0081","request_id":"R0259"}
+{"account_id":"A06","op":"set_status","request_id":"R0260","status":"ACTIVE"}
+{"op":"ship_order","order_id":"O0077","request_id":"R0261"}
+{"batch_id":"B004","op":"restock","qty":41,"request_id":"R0262"}
+{"op":"refuse","reason":"I4: order is not SHIPPED","request_id":"R0263"}
+{"credit_cents":44600,"op":"return_order","order_id":"O0077","request_id":"R0264"}
+{"op":"cancel_order","order_id":"O0076","request_id":"R0265"}
+{"credit_cents":7605,"op":"return_order","order_id":"O0060","request_id":"R0266"}
+{"account_id":"A05","batch_id":"B008","op":"place_order","order_id":"O0086","qty":4,"request_id":"R0267","sku":"S4","total_cents":6160}
+{"account_id":"A08","batch_id":"B017","op":"place_order","order_id":"O0087","qty":10,"request_id":"R0268","sku":"S3","total_cents":44600}
+{"op":"ship_order","order_id":"O0085","request_id":"R0269"}
+{"account_id":"A05","batch_id":"B016","op":"place_order","order_id":"O0088","qty":7,"request_id":"R0270","sku":"S1","total_cents":28315}
+{"account_id":"A07","batch_id":"B008","op":"place_order","order_id":"O0089","qty":4,"request_id":"R0271","sku":"S4","total_cents":6160}
+{"op":"ship_order","order_id":"O0078","request_id":"R0272"}
+{"op":"refuse","reason":"I4: order is not OPEN","request_id":"R0273"}
+{"op":"ship_order","order_id":"O0073","request_id":"R0274"}
+{"account_id":"A05","batch_id":"B004","op":"place_order","order_id":"O0090","qty":12,"request_id":"R0275","sku":"S2","total_cents":8820}
+{"account_id":"A03","op":"set_status","request_id":"R0276","status":"ACTIVE"}
+{"account_id":"A05","batch_id":"B017","op":"place_order","order_id":"O0091","qty":7,"request_id":"R0277","sku":"S3","total_cents":31220}
+{"account_id":"A06","batch_id":"B016","op":"place_order","order_id":"O0092","qty":6,"request_id":"R0278","sku":"S1","total_cents":24270}
+{"op":"cancel_order","order_id":"O0061","request_id":"R0279"}
+{"op":"refuse","reason":"I3: credit limit","request_id":"R0280"}
+{"account_id":"A03","batch_id":"B016","op":"place_order","order_id":"O0093","qty":6,"request_id":"R0281","sku":"S1","total_cents":24270}
+{"op":"ship_order","order_id":"O0091","request_id":"R0282"}
+{"account_id":"A06","batch_id":"B008","op":"place_order","order_id":"O0094","qty":5,"request_id":"R0283","sku":"S4","total_cents":7700}
+{"account_id":"A08","limit_cents":200000,"op":"set_credit_limit","request_id":"R0284"}
+{"account_id":"A08","batch_id":"B018","op":"place_order","order_id":"O0095","qty":14,"request_id":"R0285","sku":"S3","total_cents":50050}
+{"account_id":"A05","batch_id":"B004","op":"place_order","order_id":"O0096","qty":10,"request_id":"R0286","sku":"S2","total_cents":7350}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0287"}
+{"op":"ship_order","order_id":"O0083","request_id":"R0288"}
+{"account_id":"A01","op":"set_status","request_id":"R0289","status":"HOLD"}
+{"op":"cancel_order","order_id":"O0079","request_id":"R0290"}
+{"account_id":"A04","op":"set_status","request_id":"R0291","status":"HOLD"}
+{"account_id":"A03","batch_id":"B004","op":"place_order","order_id":"O0097","qty":5,"request_id":"R0292","sku":"S2","total_cents":3675}
+{"batch_id":"B019","expiry_step":476,"op":"new_batch","qty":55,"request_id":"R0293","sku":"S3","unit_price_cents":2030}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0098","qty":6,"request_id":"R0294","sku":"S4","total_cents":9240}
+{"op":"refuse","reason":"I2: batch is recalled or expired","request_id":"R0295"}
+{"account_id":"A02","batch_id":"B008","op":"place_order","order_id":"O0099","qty":13,"request_id":"R0296","sku":"S4","total_cents":20020}
+{"account_id":"A03","batch_id":"B008","op":"place_order","order_id":"O0100","qty":10,"request_id":"R0297","sku":"S4","total_cents":15400}
+{"account_id":"A06","batch_id":"B008","op":"place_order","order_id":"O0101","qty":13,"request_id":"R0298","sku":"S4","total_cents":20020}
+{"account_id":"A02","batch_id":"B016","op":"place_order","order_id":"O0102","qty":4,"request_id":"R0299","sku":"S1","total_cents":16180}
+{"account_id":"A03","batch_id":"B008","op":"place_order","order_id":"O0103","qty":2,"request_id":"R0300","sku":"S4","total_cents":3080}
