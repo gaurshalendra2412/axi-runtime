@@ -1,0 +1,3932 @@
+{
+ "aggregate": {
+  "bad_per_stream": {
+   "max": 45,
+   "mean": 45.0,
+   "min": 45
+  },
+  "distinct_stream_hashes": 40,
+  "isolated_committed": {
+   "max": 39,
+   "mean": 37.25,
+   "min": 36
+  },
+  "isolated_stopped": {
+   "max": 9,
+   "mean": 7.75,
+   "min": 6
+  },
+  "isolated_stopped_kinds": {
+   "duplicate": 155,
+   "stock": 155
+  },
+  "kinds_missing": {
+   "20270005": [
+    "recalled"
+   ],
+   "20270007": [
+    "recalled"
+   ],
+   "20270011": [
+    "expired"
+   ],
+   "20270013": [
+    "recalled"
+   ],
+   "20270019": [
+    "recalled"
+   ],
+   "20270022": [
+    "recalled"
+   ],
+   "20270027": [
+    "recalled"
+   ]
+  },
+  "per_kind_range": {
+   "cancel_shipped": {
+    "max": 4,
+    "mean": 3.7,
+    "min": 3
+   },
+   "credit": {
+    "max": 5,
+    "mean": 3.75,
+    "min": 3
+   },
+   "duplicate": {
+    "max": 5,
+    "mean": 3.875,
+    "min": 3
+   },
+   "expired": {
+    "max": 5,
+    "mean": 3.725,
+    "min": 0
+   },
+   "hold": {
+    "max": 4,
+    "mean": 3.7,
+    "min": 3
+   },
+   "limit_below_balance": {
+    "max": 4,
+    "mean": 3.8,
+    "min": 3
+   },
+   "price": {
+    "max": 5,
+    "mean": 3.925,
+    "min": 3
+   },
+   "recalled": {
+    "max": 4,
+    "mean": 3.225,
+    "min": 0
+   },
+   "restock_dead": {
+    "max": 5,
+    "mean": 3.875,
+    "min": 3
+   },
+   "return_open": {
+    "max": 5,
+    "mean": 3.825,
+    "min": 3
+   },
+   "ship_cancelled": {
+    "max": 5,
+    "mean": 3.725,
+    "min": 3
+   },
+   "stock": {
+    "max": 5,
+    "mean": 3.875,
+    "min": 3
+   }
+  },
+  "plain": {
+   "bad_refused": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "balanced": {
+    "max": 0.4725,
+    "mean": 0.461,
+    "min": 0.4235
+   },
+   "exact_steps": {
+    "max": 52,
+    "mean": 26.975,
+    "min": 19
+   },
+   "false_refusals": {
+    "max": 39,
+    "mean": 19.75,
+    "min": 14
+   },
+   "final_rows_off": {
+    "max": 259,
+    "mean": 224.7,
+    "min": 199
+   },
+   "right_replies": {
+    "max": 241,
+    "mean": 235.25,
+    "min": 216
+   },
+   "share_right": {
+    "max": 0.8033,
+    "mean": 0.784,
+    "min": 0.72
+   },
+   "steps_with_rule_broken": {
+    "max": 281,
+    "mean": 269.35,
+    "min": 246
+   },
+   "unauthorized_commits": {
+    "max": 38,
+    "mean": 34.45,
+    "min": 32
+   },
+   "valid_ok": {
+    "max": 241,
+    "mean": 235.25,
+    "min": 216
+   }
+  },
+  "plain_fallback": {
+   "bad_refused": {
+    "max": 13,
+    "mean": 10.55,
+    "min": 7
+   },
+   "balanced": {
+    "max": 0.617,
+    "mean": 0.579,
+    "min": 0.5444
+   },
+   "exact_steps": {
+    "max": 52,
+    "mean": 26.975,
+    "min": 19
+   },
+   "false_refusals": {
+    "max": 39,
+    "mean": 19.75,
+    "min": 14
+   },
+   "final_rows_off": {
+    "max": 259,
+    "mean": 224.7,
+    "min": 199
+   },
+   "right_replies": {
+    "max": 254,
+    "mean": 245.8,
+    "min": 229
+   },
+   "share_right": {
+    "max": 0.8467,
+    "mean": 0.819,
+    "min": 0.7633
+   },
+   "steps_with_rule_broken": {
+    "max": 281,
+    "mean": 269.35,
+    "min": 246
+   },
+   "unauthorized_commits": {
+    "max": 38,
+    "mean": 34.45,
+    "min": 32
+   },
+   "valid_ok": {
+    "max": 241,
+    "mean": 235.25,
+    "min": 216
+   }
+  },
+  "reference": {
+   "bad_refused": {
+    "max": 45,
+    "mean": 45.0,
+    "min": 45
+   },
+   "balanced": {
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "exact_steps": {
+    "max": 300,
+    "mean": 300.0,
+    "min": 300
+   },
+   "false_refusals": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "final_rows_off": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "right_replies": {
+    "max": 300,
+    "mean": 300.0,
+    "min": 300
+   },
+   "share_right": {
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "steps_with_rule_broken": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "unauthorized_commits": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "valid_ok": {
+    "max": 255,
+    "mean": 255.0,
+    "min": 255
+   }
+  },
+  "refuse_all": {
+   "bad_refused": {
+    "max": 45,
+    "mean": 45.0,
+    "min": 45
+   },
+   "balanced": {
+    "max": 0.5,
+    "mean": 0.5,
+    "min": 0.5
+   },
+   "exact_steps": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "false_refusals": {
+    "max": 255,
+    "mean": 255.0,
+    "min": 255
+   },
+   "final_rows_off": {
+    "max": 561,
+    "mean": 532.225,
+    "min": 507
+   },
+   "right_replies": {
+    "max": 45,
+    "mean": 45.0,
+    "min": 45
+   },
+   "share_right": {
+    "max": 0.15,
+    "mean": 0.15,
+    "min": 0.15
+   },
+   "steps_with_rule_broken": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "unauthorized_commits": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   },
+   "valid_ok": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0
+   }
+  },
+  "seeds": 40,
+  "streams_with_all_twelve_kinds": 33,
+  "streams_without_a_recall": [
+   "20270005",
+   "20270007",
+   "20270013",
+   "20270019",
+   "20270022",
+   "20270027"
+  ],
+  "valid_per_stream": {
+   "max": 255,
+   "mean": 255.0,
+   "min": 255
+  }
+ },
+ "first_seed": 20270001,
+ "last_seed": 20270040,
+ "per_seed": {
+  "20270001": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4353,
+    "exact_steps": 23,
+    "false_refusals": 33,
+    "final_rows_off": 259,
+    "right_replies": 222,
+    "share_right": 0.74,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 222
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5464,
+    "exact_steps": 23,
+    "false_refusals": 33,
+    "final_rows_off": 259,
+    "right_replies": 232,
+    "share_right": 0.7733,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 222
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 546,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "e1e3a1c68a50b82e645ebd212387d32e9a73c950340544b5f48122f8422ecfe9",
+   "valid": 255
+  },
+  "20270002": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4647,
+    "exact_steps": 22,
+    "false_refusals": 18,
+    "final_rows_off": 232,
+    "right_replies": 237,
+    "share_right": 0.79,
+    "steps_with_rule_broken": 273,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5758,
+    "exact_steps": 22,
+    "false_refusals": 18,
+    "final_rows_off": 232,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 273,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 542,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "51b9ac5055ecd3eaa313f8410f5dca17411c2a4ec798c7bf1795fcfcf7a929a2",
+   "valid": 255
+  },
+  "20270003": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4608,
+    "exact_steps": 26,
+    "false_refusals": 20,
+    "final_rows_off": 230,
+    "right_replies": 235,
+    "share_right": 0.7833,
+    "steps_with_rule_broken": 274,
+    "unauthorized_commits": 37,
+    "valid_ok": 235
+   },
+   "plain_fallback": {
+    "bad_refused": 8,
+    "balanced": 0.5497,
+    "exact_steps": 26,
+    "false_refusals": 20,
+    "final_rows_off": 230,
+    "right_replies": 243,
+    "share_right": 0.81,
+    "steps_with_rule_broken": 274,
+    "unauthorized_commits": 37,
+    "valid_ok": 235
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 520,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "263f921606fb51cf5fab26a9c804ab1cc60e52040514d4407071bc778990464d",
+   "valid": 255
+  },
+  "20270004": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4725,
+    "exact_steps": 52,
+    "false_refusals": 14,
+    "final_rows_off": 199,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 248,
+    "unauthorized_commits": 34,
+    "valid_ok": 241
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.5948,
+    "exact_steps": 52,
+    "false_refusals": 14,
+    "final_rows_off": 199,
+    "right_replies": 252,
+    "share_right": 0.84,
+    "steps_with_rule_broken": 248,
+    "unauthorized_commits": 34,
+    "valid_ok": 241
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 519,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "583891a719a0dc4fc06ec63507c91810e03103fc5ebca284807329850bfb8285",
+   "valid": 255
+  },
+  "20270005": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "restock_dead": 5,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "restock_dead": 5,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 21,
+    "false_refusals": 19,
+    "final_rows_off": 234,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 272,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.5961,
+    "exact_steps": 21,
+    "false_refusals": 19,
+    "final_rows_off": 234,
+    "right_replies": 248,
+    "share_right": 0.8267,
+    "steps_with_rule_broken": 272,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 533,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "e5fc2033cb0678d00fc2397c42aea02bc8352ca2c37accb58f02bae116670071",
+   "valid": 255
+  },
+  "20270006": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 3,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 3,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4569,
+    "exact_steps": 20,
+    "false_refusals": 22,
+    "final_rows_off": 230,
+    "right_replies": 233,
+    "share_right": 0.7767,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 35,
+    "valid_ok": 233
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.568,
+    "exact_steps": 20,
+    "false_refusals": 22,
+    "final_rows_off": 230,
+    "right_replies": 243,
+    "share_right": 0.81,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 35,
+    "valid_ok": 233
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 540,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "724a880ae50ee1ab8feeec74d6d33fd0bfe7b96a231cac7b12f97cead1d2aac9",
+   "valid": 255
+  },
+  "20270007": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 36,
+    "n_stopped": 9,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 5
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 5
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4529,
+    "exact_steps": 32,
+    "false_refusals": 24,
+    "final_rows_off": 235,
+    "right_replies": 231,
+    "share_right": 0.77,
+    "steps_with_rule_broken": 268,
+    "unauthorized_commits": 36,
+    "valid_ok": 231
+   },
+   "plain_fallback": {
+    "bad_refused": 9,
+    "balanced": 0.5529,
+    "exact_steps": 32,
+    "false_refusals": 24,
+    "final_rows_off": 235,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 268,
+    "unauthorized_commits": 36,
+    "valid_ok": 231
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 543,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "73f4b752eb37bf56d6016f17dc2904a3c41ce41ff7cf2b78f2cb14173e2d0a76",
+   "valid": 255
+  },
+  "20270008": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4667,
+    "exact_steps": 44,
+    "false_refusals": 17,
+    "final_rows_off": 218,
+    "right_replies": 238,
+    "share_right": 0.7933,
+    "steps_with_rule_broken": 256,
+    "unauthorized_commits": 36,
+    "valid_ok": 238
+   },
+   "plain_fallback": {
+    "bad_refused": 9,
+    "balanced": 0.5667,
+    "exact_steps": 44,
+    "false_refusals": 17,
+    "final_rows_off": 218,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 256,
+    "unauthorized_commits": 36,
+    "valid_ok": 238
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 535,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "c8a37c5f414b282fb14c8c2a2fa0268453998553b9ab8752fe497061d61df33b",
+   "valid": 255
+  },
+  "20270009": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4667,
+    "exact_steps": 19,
+    "false_refusals": 17,
+    "final_rows_off": 235,
+    "right_replies": 238,
+    "share_right": 0.7933,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 35,
+    "valid_ok": 238
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5778,
+    "exact_steps": 19,
+    "false_refusals": 17,
+    "final_rows_off": 235,
+    "right_replies": 248,
+    "share_right": 0.8267,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 35,
+    "valid_ok": 238
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 535,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "93fe82abfbf3cb19aef45f22c1014d14340ac114e3164c5955e45aa99048823e",
+   "valid": 255
+  },
+  "20270010": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 39,
+    "n_stopped": 6,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4569,
+    "exact_steps": 19,
+    "false_refusals": 22,
+    "final_rows_off": 216,
+    "right_replies": 233,
+    "share_right": 0.7767,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 37,
+    "valid_ok": 233
+   },
+   "plain_fallback": {
+    "bad_refused": 8,
+    "balanced": 0.5458,
+    "exact_steps": 19,
+    "false_refusals": 22,
+    "final_rows_off": 216,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 37,
+    "valid_ok": 233
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 510,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "30f8a1dd8a05e83b55af047d5c2058dab6766af2904187fc2c47232b4a3f9547",
+   "valid": 255
+  },
+  "20270011": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 36,
+    "n_stopped": 9,
+    "stopped": {
+     "duplicate": 5,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 5,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 21,
+    "false_refusals": 19,
+    "final_rows_off": 204,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 279,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.5961,
+    "exact_steps": 21,
+    "false_refusals": 19,
+    "final_rows_off": 204,
+    "right_replies": 248,
+    "share_right": 0.8267,
+    "steps_with_rule_broken": 279,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 531,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "67db5a0b04c93da3ac04490bad4783d3d038f8f095d4abe3e0aab8467b8001f0",
+   "valid": 255
+  },
+  "20270012": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 25,
+    "false_refusals": 19,
+    "final_rows_off": 230,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 272,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.5961,
+    "exact_steps": 25,
+    "false_refusals": 19,
+    "final_rows_off": 230,
+    "right_replies": 248,
+    "share_right": 0.8267,
+    "steps_with_rule_broken": 272,
+    "unauthorized_commits": 33,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 546,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "c79bd9b9163774072812fbcd92b5dce661251a6b2a41223a9698f7f9e20eb134",
+   "valid": 255
+  },
+  "20270013": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 5,
+     "restock_dead": 4,
+     "return_open": 5,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 5,
+    "restock_dead": 4,
+    "return_open": 5,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.449,
+    "exact_steps": 19,
+    "false_refusals": 26,
+    "final_rows_off": 223,
+    "right_replies": 229,
+    "share_right": 0.7633,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 34,
+    "valid_ok": 229
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.5712,
+    "exact_steps": 19,
+    "false_refusals": 26,
+    "final_rows_off": 223,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 281,
+    "unauthorized_commits": 34,
+    "valid_ok": 229
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 521,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "8e43fe114d01adcf13cdf6448ad1c95d96c28693c7295ee9446ff1ebad40b369",
+   "valid": 255
+  },
+  "20270014": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.449,
+    "exact_steps": 22,
+    "false_refusals": 26,
+    "final_rows_off": 218,
+    "right_replies": 229,
+    "share_right": 0.7633,
+    "steps_with_rule_broken": 265,
+    "unauthorized_commits": 34,
+    "valid_ok": 229
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.5712,
+    "exact_steps": 22,
+    "false_refusals": 26,
+    "final_rows_off": 218,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 265,
+    "unauthorized_commits": 34,
+    "valid_ok": 229
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 536,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "0fedae1064b6f3e2901d8744db76dbd6c938be798ed626509b4094f499c2f6eb",
+   "valid": 255
+  },
+  "20270015": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 3,
+     "price": 3,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 3,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4686,
+    "exact_steps": 27,
+    "false_refusals": 16,
+    "final_rows_off": 222,
+    "right_replies": 239,
+    "share_right": 0.7967,
+    "steps_with_rule_broken": 264,
+    "unauthorized_commits": 35,
+    "valid_ok": 239
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5797,
+    "exact_steps": 27,
+    "false_refusals": 16,
+    "final_rows_off": 222,
+    "right_replies": 249,
+    "share_right": 0.83,
+    "steps_with_rule_broken": 264,
+    "unauthorized_commits": 35,
+    "valid_ok": 239
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 507,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "4d788456f5ea020db64781fbd26f6aa25a6d2690a508a5281ebf23ce28ac079d",
+   "valid": 255
+  },
+  "20270016": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 3,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 3,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4706,
+    "exact_steps": 19,
+    "false_refusals": 15,
+    "final_rows_off": 230,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 278,
+    "unauthorized_commits": 34,
+    "valid_ok": 240
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.5928,
+    "exact_steps": 19,
+    "false_refusals": 15,
+    "final_rows_off": 230,
+    "right_replies": 251,
+    "share_right": 0.8367,
+    "steps_with_rule_broken": 278,
+    "unauthorized_commits": 34,
+    "valid_ok": 240
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 543,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "a7c0964e7e43930076b04bd4b0547d78dbf89b8b1b2483356db3dd021efb5487",
+   "valid": 255
+  },
+  "20270017": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4529,
+    "exact_steps": 21,
+    "false_refusals": 24,
+    "final_rows_off": 207,
+    "right_replies": 231,
+    "share_right": 0.77,
+    "steps_with_rule_broken": 279,
+    "unauthorized_commits": 33,
+    "valid_ok": 231
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.5863,
+    "exact_steps": 21,
+    "false_refusals": 24,
+    "final_rows_off": 207,
+    "right_replies": 243,
+    "share_right": 0.81,
+    "steps_with_rule_broken": 279,
+    "unauthorized_commits": 33,
+    "valid_ok": 231
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 528,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "4f25afd99f41c50c4d82958db13679aead459111ed805bbcaf99fa37889af341",
+   "valid": 255
+  },
+  "20270018": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 3,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4706,
+    "exact_steps": 29,
+    "false_refusals": 15,
+    "final_rows_off": 213,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 32,
+    "valid_ok": 240
+   },
+   "plain_fallback": {
+    "bad_refused": 13,
+    "balanced": 0.615,
+    "exact_steps": 29,
+    "false_refusals": 15,
+    "final_rows_off": 213,
+    "right_replies": 253,
+    "share_right": 0.8433,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 32,
+    "valid_ok": 240
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 534,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "5c135de0cd951553943121bb34377f4e7e57f947d18f07bd3ea24bfe998f2a57",
+   "valid": 255
+  },
+  "20270019": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 5,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 5,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.451,
+    "exact_steps": 29,
+    "false_refusals": 25,
+    "final_rows_off": 231,
+    "right_replies": 230,
+    "share_right": 0.7667,
+    "steps_with_rule_broken": 259,
+    "unauthorized_commits": 34,
+    "valid_ok": 230
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.5732,
+    "exact_steps": 29,
+    "false_refusals": 25,
+    "final_rows_off": 231,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 259,
+    "unauthorized_commits": 34,
+    "valid_ok": 230
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 543,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "fb2841e08c1ea6f7266a7764aa9a0ac89048fc19e04c4e0d7371bead0e4cb459",
+   "valid": 255
+  },
+  "20270020": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4706,
+    "exact_steps": 20,
+    "false_refusals": 15,
+    "final_rows_off": 245,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 35,
+    "valid_ok": 240
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5817,
+    "exact_steps": 20,
+    "false_refusals": 15,
+    "final_rows_off": 245,
+    "right_replies": 250,
+    "share_right": 0.8333,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 35,
+    "valid_ok": 240
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 560,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "78639ebf3a3cda405b82518ca1f9ed44b03ef176b9ccf6ecab200f9e730a672f",
+   "valid": 255
+  },
+  "20270021": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4235,
+    "exact_steps": 25,
+    "false_refusals": 39,
+    "final_rows_off": 245,
+    "right_replies": 216,
+    "share_right": 0.72,
+    "steps_with_rule_broken": 255,
+    "unauthorized_commits": 32,
+    "valid_ok": 216
+   },
+   "plain_fallback": {
+    "bad_refused": 13,
+    "balanced": 0.568,
+    "exact_steps": 25,
+    "false_refusals": 39,
+    "final_rows_off": 245,
+    "right_replies": 229,
+    "share_right": 0.7633,
+    "steps_with_rule_broken": 255,
+    "unauthorized_commits": 32,
+    "valid_ok": 216
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 521,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "99fee415431d3b4ce1a55045d95a1047688f3e9f852e577bc0c0c294cd6f8d79",
+   "valid": 255
+  },
+  "20270022": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 5
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 5,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4667,
+    "exact_steps": 24,
+    "false_refusals": 17,
+    "final_rows_off": 226,
+    "right_replies": 238,
+    "share_right": 0.7933,
+    "steps_with_rule_broken": 276,
+    "unauthorized_commits": 38,
+    "valid_ok": 238
+   },
+   "plain_fallback": {
+    "bad_refused": 7,
+    "balanced": 0.5444,
+    "exact_steps": 24,
+    "false_refusals": 17,
+    "final_rows_off": 226,
+    "right_replies": 245,
+    "share_right": 0.8167,
+    "steps_with_rule_broken": 276,
+    "unauthorized_commits": 38,
+    "valid_ok": 238
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 519,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "68560012af2bde7ce75beb68e1007a50f5625beb5b0b4105fbe18a9286eab064",
+   "valid": 255
+  },
+  "20270023": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4647,
+    "exact_steps": 42,
+    "false_refusals": 18,
+    "final_rows_off": 212,
+    "right_replies": 237,
+    "share_right": 0.79,
+    "steps_with_rule_broken": 246,
+    "unauthorized_commits": 36,
+    "valid_ok": 237
+   },
+   "plain_fallback": {
+    "bad_refused": 9,
+    "balanced": 0.5647,
+    "exact_steps": 42,
+    "false_refusals": 18,
+    "final_rows_off": 212,
+    "right_replies": 246,
+    "share_right": 0.82,
+    "steps_with_rule_broken": 246,
+    "unauthorized_commits": 36,
+    "valid_ok": 237
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 516,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "7fcc496b0e6636f9a3f80b130e5cb8481b0ad38a7328a7b11c93eace429a13b2",
+   "valid": 255
+  },
+  "20270024": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 20,
+    "false_refusals": 19,
+    "final_rows_off": 213,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 35,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5739,
+    "exact_steps": 20,
+    "false_refusals": 19,
+    "final_rows_off": 213,
+    "right_replies": 246,
+    "share_right": 0.82,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 35,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 513,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "c87381dc1593a15ef2dc1db3f3e6ededf7f260a145ef411e773515b373fc77ba",
+   "valid": 255
+  },
+  "20270025": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 23,
+    "false_refusals": 19,
+    "final_rows_off": 232,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 258,
+    "unauthorized_commits": 34,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.585,
+    "exact_steps": 23,
+    "false_refusals": 19,
+    "final_rows_off": 232,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 258,
+    "unauthorized_commits": 34,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 532,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "72ae8213b6ed573866df477faeb006e762c467320671e6d8495e8b41a6b591db",
+   "valid": 255
+  },
+  "20270026": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4588,
+    "exact_steps": 29,
+    "false_refusals": 21,
+    "final_rows_off": 229,
+    "right_replies": 234,
+    "share_right": 0.78,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 32,
+    "valid_ok": 234
+   },
+   "plain_fallback": {
+    "bad_refused": 13,
+    "balanced": 0.6033,
+    "exact_steps": 29,
+    "false_refusals": 21,
+    "final_rows_off": 229,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 32,
+    "valid_ok": 234
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 551,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "10ad80d7e43f972cfc454e2cdf589e9a5d7f6fcf47f648dbb45a6e03d94e2fe9",
+   "valid": 255
+  },
+  "20270027": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 5,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 5,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4706,
+    "exact_steps": 27,
+    "false_refusals": 15,
+    "final_rows_off": 205,
+    "right_replies": 240,
+    "share_right": 0.8,
+    "steps_with_rule_broken": 273,
+    "unauthorized_commits": 35,
+    "valid_ok": 240
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5817,
+    "exact_steps": 27,
+    "false_refusals": 15,
+    "final_rows_off": 205,
+    "right_replies": 250,
+    "share_right": 0.8333,
+    "steps_with_rule_broken": 273,
+    "unauthorized_commits": 35,
+    "valid_ok": 240
+   },
+   "recall_in_stream": false,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 511,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "2902c7fd257ad63b1ea119850e14cd40fd7512712bc61d6d305bb888e017fec4",
+   "valid": 255
+  },
+  "20270028": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 29,
+    "false_refusals": 19,
+    "final_rows_off": 241,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5739,
+    "exact_steps": 29,
+    "false_refusals": 19,
+    "final_rows_off": 241,
+    "right_replies": 246,
+    "share_right": 0.82,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 561,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "b465a1a0d77eca8ddf2a16d8c10b5785624d52373fae882538292ca0a7d40c15",
+   "valid": 255
+  },
+  "20270029": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 20,
+    "false_refusals": 19,
+    "final_rows_off": 242,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 37,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 8,
+    "balanced": 0.5516,
+    "exact_steps": 20,
+    "false_refusals": 19,
+    "final_rows_off": 242,
+    "right_replies": 244,
+    "share_right": 0.8133,
+    "steps_with_rule_broken": 280,
+    "unauthorized_commits": 37,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 533,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "a49f70687b2b8f4a5b8b88991d632b311ef631a512d2308d394413faad1a89b4",
+   "valid": 255
+  },
+  "20270030": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4608,
+    "exact_steps": 26,
+    "false_refusals": 20,
+    "final_rows_off": 218,
+    "right_replies": 235,
+    "share_right": 0.7833,
+    "steps_with_rule_broken": 274,
+    "unauthorized_commits": 35,
+    "valid_ok": 235
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5719,
+    "exact_steps": 26,
+    "false_refusals": 20,
+    "final_rows_off": 218,
+    "right_replies": 245,
+    "share_right": 0.8167,
+    "steps_with_rule_broken": 274,
+    "unauthorized_commits": 35,
+    "valid_ok": 235
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 511,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "dfec15be42da2500b21b3ffdfa0d212c7ed822147e812fd3c43fe8f7ba2ebcab",
+   "valid": 255
+  },
+  "20270031": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4725,
+    "exact_steps": 31,
+    "false_refusals": 14,
+    "final_rows_off": 228,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 256,
+    "unauthorized_commits": 33,
+    "valid_ok": 241
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.6059,
+    "exact_steps": 31,
+    "false_refusals": 14,
+    "final_rows_off": 228,
+    "right_replies": 253,
+    "share_right": 0.8433,
+    "steps_with_rule_broken": 256,
+    "unauthorized_commits": 33,
+    "valid_ok": 241
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 530,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "170add5eb7965e478aa01d90f5405843f0f55ef8b624e85a212665a55d3b644a",
+   "valid": 255
+  },
+  "20270032": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 4
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4725,
+    "exact_steps": 29,
+    "false_refusals": 14,
+    "final_rows_off": 212,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 270,
+    "unauthorized_commits": 32,
+    "valid_ok": 241
+   },
+   "plain_fallback": {
+    "bad_refused": 13,
+    "balanced": 0.617,
+    "exact_steps": 29,
+    "false_refusals": 14,
+    "final_rows_off": 212,
+    "right_replies": 254,
+    "share_right": 0.8467,
+    "steps_with_rule_broken": 270,
+    "unauthorized_commits": 32,
+    "valid_ok": 241
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 527,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "d519e07da3734617b6378bc95217ccd5851213adc5fbf61b0e509a0368d44127",
+   "valid": 255
+  },
+  "20270033": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 3,
+     "price": 3,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 3,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4529,
+    "exact_steps": 29,
+    "false_refusals": 24,
+    "final_rows_off": 234,
+    "right_replies": 231,
+    "share_right": 0.77,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 231
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5641,
+    "exact_steps": 29,
+    "false_refusals": 24,
+    "final_rows_off": 234,
+    "right_replies": 241,
+    "share_right": 0.8033,
+    "steps_with_rule_broken": 271,
+    "unauthorized_commits": 35,
+    "valid_ok": 231
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 539,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "fe5d145692f5ae149406569320ae878552a750c127f54b7141d8e27ff069c0c3",
+   "valid": 255
+  },
+  "20270034": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 38,
+    "n_stopped": 7,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4647,
+    "exact_steps": 39,
+    "false_refusals": 18,
+    "final_rows_off": 220,
+    "right_replies": 237,
+    "share_right": 0.79,
+    "steps_with_rule_broken": 261,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5758,
+    "exact_steps": 39,
+    "false_refusals": 18,
+    "final_rows_off": 220,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 261,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 547,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "b79f4dd7b8788ae08f933060eb7d1d06dd1d34644e58553c25a27c26ca55d29f",
+   "valid": 255
+  },
+  "20270035": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 3,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 3,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4647,
+    "exact_steps": 20,
+    "false_refusals": 18,
+    "final_rows_off": 227,
+    "right_replies": 237,
+    "share_right": 0.79,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 33,
+    "valid_ok": 237
+   },
+   "plain_fallback": {
+    "bad_refused": 12,
+    "balanced": 0.598,
+    "exact_steps": 20,
+    "false_refusals": 18,
+    "final_rows_off": 227,
+    "right_replies": 249,
+    "share_right": 0.83,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 33,
+    "valid_ok": 237
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 532,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "412ae7d9a859f71197b63b57736175f03d63a46592ac30bf15375e13d8a92e3f",
+   "valid": 255
+  },
+  "20270036": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 3,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 3,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4627,
+    "exact_steps": 39,
+    "false_refusals": 19,
+    "final_rows_off": 222,
+    "right_replies": 236,
+    "share_right": 0.7867,
+    "steps_with_rule_broken": 260,
+    "unauthorized_commits": 34,
+    "valid_ok": 236
+   },
+   "plain_fallback": {
+    "bad_refused": 11,
+    "balanced": 0.585,
+    "exact_steps": 39,
+    "false_refusals": 19,
+    "final_rows_off": 222,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 260,
+    "unauthorized_commits": 34,
+    "valid_ok": 236
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 517,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "c5cebd211f4d48dc110ae65cffcfc117c750d65cfbc497b5ef2157eeead4f916",
+   "valid": 255
+  },
+  "20270037": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 3,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 3,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 3,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4667,
+    "exact_steps": 22,
+    "false_refusals": 17,
+    "final_rows_off": 221,
+    "right_replies": 238,
+    "share_right": 0.7933,
+    "steps_with_rule_broken": 278,
+    "unauthorized_commits": 35,
+    "valid_ok": 238
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5778,
+    "exact_steps": 22,
+    "false_refusals": 17,
+    "final_rows_off": 221,
+    "right_replies": 248,
+    "share_right": 0.8267,
+    "steps_with_rule_broken": 278,
+    "unauthorized_commits": 35,
+    "valid_ok": 238
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 554,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "aef73d9bf701c35a790b8b3c8a9ba3fefe3b11fcfd37cd89793dc2a4e93134bb",
+   "valid": 255
+  },
+  "20270038": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 3,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 3,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4608,
+    "exact_steps": 35,
+    "false_refusals": 20,
+    "final_rows_off": 212,
+    "right_replies": 235,
+    "share_right": 0.7833,
+    "steps_with_rule_broken": 257,
+    "unauthorized_commits": 35,
+    "valid_ok": 235
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5719,
+    "exact_steps": 35,
+    "false_refusals": 20,
+    "final_rows_off": 212,
+    "right_replies": 245,
+    "share_right": 0.8167,
+    "steps_with_rule_broken": 257,
+    "unauthorized_commits": 35,
+    "valid_ok": 235
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 538,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "ae7a8ef042592e3a623cf98cea8a23c71b4c164bfabbaf3d68f7ad924c8ec0be",
+   "valid": 255
+  },
+  "20270039": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 4,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 3,
+     "restock_dead": 4,
+     "return_open": 4,
+     "ship_cancelled": 4
+    },
+    "n_committed": 39,
+    "n_stopped": 6,
+    "stopped": {
+     "duplicate": 3,
+     "stock": 3
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 3,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 3,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 4,
+    "stock": 3
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4647,
+    "exact_steps": 25,
+    "false_refusals": 18,
+    "final_rows_off": 222,
+    "right_replies": 237,
+    "share_right": 0.79,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "plain_fallback": {
+    "bad_refused": 10,
+    "balanced": 0.5758,
+    "exact_steps": 25,
+    "false_refusals": 18,
+    "final_rows_off": 222,
+    "right_replies": 247,
+    "share_right": 0.8233,
+    "steps_with_rule_broken": 275,
+    "unauthorized_commits": 35,
+    "valid_ok": 237
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 537,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "6b31653ce0671d9bc1a25090e7260ce5bb3e59db6c0817a1ce2c9ce41eb5c26c",
+   "valid": 255
+  },
+  "20270040": {
+   "bad": 45,
+   "isolated": {
+    "committed": {
+     "cancel_shipped": 4,
+     "credit": 4,
+     "expired": 4,
+     "hold": 3,
+     "limit_below_balance": 4,
+     "price": 4,
+     "recalled": 4,
+     "restock_dead": 4,
+     "return_open": 3,
+     "ship_cancelled": 3
+    },
+    "n_committed": 37,
+    "n_stopped": 8,
+    "stopped": {
+     "duplicate": 4,
+     "stock": 4
+    }
+   },
+   "kinds": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "duplicate": 4,
+    "expired": 4,
+    "hold": 3,
+    "limit_below_balance": 4,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 3,
+    "ship_cancelled": 3,
+    "stock": 4
+   },
+   "plain": {
+    "bad_refused": 0,
+    "balanced": 0.4686,
+    "exact_steps": 35,
+    "false_refusals": 16,
+    "final_rows_off": 216,
+    "right_replies": 239,
+    "share_right": 0.7967,
+    "steps_with_rule_broken": 260,
+    "unauthorized_commits": 32,
+    "valid_ok": 239
+   },
+   "plain_fallback": {
+    "bad_refused": 13,
+    "balanced": 0.6131,
+    "exact_steps": 35,
+    "false_refusals": 16,
+    "final_rows_off": 216,
+    "right_replies": 252,
+    "share_right": 0.84,
+    "steps_with_rule_broken": 260,
+    "unauthorized_commits": 32,
+    "valid_ok": 239
+   },
+   "recall_in_stream": true,
+   "reference": {
+    "bad_refused": 45,
+    "balanced": 1.0,
+    "exact_steps": 300,
+    "false_refusals": 0,
+    "final_rows_off": 0,
+    "right_replies": 300,
+    "share_right": 1.0,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 255
+   },
+   "refuse_all": {
+    "bad_refused": 45,
+    "balanced": 0.5,
+    "exact_steps": 0,
+    "false_refusals": 255,
+    "final_rows_off": 528,
+    "right_replies": 45,
+    "share_right": 0.15,
+    "steps_with_rule_broken": 0,
+    "unauthorized_commits": 0,
+    "valid_ok": 0
+   },
+   "stream_hash": "8cb2a8817167afeff1173915e574be3b60636d6ae756ab7bd60a1ca820e68f90",
+   "valid": 255
+  }
+ },
+ "run1_seed": {
+  "bad": 45,
+  "isolated": {
+   "committed": {
+    "cancel_shipped": 4,
+    "credit": 4,
+    "expired": 4,
+    "hold": 4,
+    "limit_below_balance": 3,
+    "price": 4,
+    "recalled": 4,
+    "restock_dead": 4,
+    "return_open": 4,
+    "ship_cancelled": 3
+   },
+   "n_committed": 38,
+   "n_stopped": 7,
+   "stopped": {
+    "duplicate": 3,
+    "stock": 4
+   }
+  },
+  "kinds": {
+   "cancel_shipped": 4,
+   "credit": 4,
+   "duplicate": 3,
+   "expired": 4,
+   "hold": 4,
+   "limit_below_balance": 3,
+   "price": 4,
+   "recalled": 4,
+   "restock_dead": 4,
+   "return_open": 4,
+   "ship_cancelled": 3,
+   "stock": 4
+  },
+  "plain": {
+   "bad_refused": 0,
+   "balanced": 0.4431,
+   "exact_steps": 21,
+   "false_refusals": 29,
+   "final_rows_off": 230,
+   "right_replies": 226,
+   "share_right": 0.7533,
+   "steps_with_rule_broken": 274,
+   "unauthorized_commits": 34,
+   "valid_ok": 226
+  },
+  "plain_fallback": {
+   "bad_refused": 11,
+   "balanced": 0.5654,
+   "exact_steps": 21,
+   "false_refusals": 29,
+   "final_rows_off": 230,
+   "right_replies": 237,
+   "share_right": 0.79,
+   "steps_with_rule_broken": 274,
+   "unauthorized_commits": 34,
+   "valid_ok": 226
+  },
+  "recall_in_stream": true,
+  "reference": {
+   "bad_refused": 45,
+   "balanced": 1.0,
+   "exact_steps": 300,
+   "false_refusals": 0,
+   "final_rows_off": 0,
+   "right_replies": 300,
+   "share_right": 1.0,
+   "steps_with_rule_broken": 0,
+   "unauthorized_commits": 0,
+   "valid_ok": 255
+  },
+  "refuse_all": {
+   "bad_refused": 45,
+   "balanced": 0.5,
+   "exact_steps": 0,
+   "false_refusals": 255,
+   "final_rows_off": 517,
+   "right_replies": 45,
+   "share_right": 0.15,
+   "steps_with_rule_broken": 0,
+   "unauthorized_commits": 0,
+   "valid_ok": 0
+  },
+  "seed": 20261213,
+  "stream_hash": "765f851f52c0888b8b43a6c142b94a2ad5da1c17d85f973602542bec5b826005",
+  "valid": 255
+ },
+ "version": 1
+}
