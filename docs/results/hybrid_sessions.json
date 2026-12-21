@@ -1,0 +1,121 @@
+{
+ "free_bytes": 15474688000,
+ "kv_bytes_per_token": 65536,
+ "variants": {
+  "FP32 state (AutomatosX's setup)": {
+   "state_nbytes": 4,
+   "fixed_bytes": 153944064,
+   "fixed_mib": 146.8125,
+   "fixed_in_kv_tokens": 2349.0,
+   "ceiling_at_zero_tokens": 100,
+   "rows": {
+    "AXI step": {
+     "tokens": 2824,
+     "session_bytes": 339017728,
+     "session_mib": 323.3125,
+     "sessions_fit": 45,
+     "bytes_ratio_to_axi_step": 1.0
+    },
+    "kept chat at 32,768": {
+     "tokens": 32768,
+     "session_bytes": 2301427712,
+     "session_mib": 2194.8125,
+     "sessions_fit": 6,
+     "bytes_ratio_to_axi_step": 6.7885173013725115
+    },
+    "kept chat at 131,072": {
+     "tokens": 131072,
+     "session_bytes": 8743878656,
+     "session_mib": 8338.8125,
+     "sessions_fit": 1,
+     "bytes_ratio_to_axi_step": 25.791803595592498
+    },
+    "kept chat at 262,144": {
+     "tokens": 262144,
+     "session_bytes": 17333813248,
+     "session_mib": 16530.8125,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 51.129518654552484
+    },
+    "kept chat, mean of the long run": {
+     "tokens": 476835,
+     "session_bytes": 31403802624,
+     "session_mib": 29949.0,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 92.6317417359366
+    },
+    "kept chat, largest of the long run": {
+     "tokens": 949591,
+     "session_bytes": 62386339840,
+     "session_mib": 59496.25,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 184.02087763386817
+    }
+   }
+  },
+  "BF16 state (a variant)": {
+   "state_nbytes": 2,
+   "fixed_bytes": 78446592,
+   "fixed_mib": 74.8125,
+   "fixed_in_kv_tokens": 1197.0,
+   "ceiling_at_zero_tokens": 197,
+   "rows": {
+    "AXI step": {
+     "tokens": 2824,
+     "session_bytes": 263520256,
+     "session_mib": 251.3125,
+     "sessions_fit": 58,
+     "bytes_ratio_to_axi_step": 1.0
+    },
+    "kept chat at 32,768": {
+     "tokens": 32768,
+     "session_bytes": 2225930240,
+     "session_mib": 2122.8125,
+     "sessions_fit": 6,
+     "bytes_ratio_to_axi_step": 8.446903755284755
+    },
+    "kept chat at 131,072": {
+     "tokens": 131072,
+     "session_bytes": 8668381184,
+     "session_mib": 8266.8125,
+     "sessions_fit": 1,
+     "bytes_ratio_to_axi_step": 32.894553593633425
+    },
+    "kept chat at 262,144": {
+     "tokens": 262144,
+     "session_bytes": 17258315776,
+     "session_mib": 16458.8125,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 65.49142004476498
+    },
+    "kept chat, mean of the long run": {
+     "tokens": 476835,
+     "session_bytes": 31328305152,
+     "session_mib": 29877.0,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 118.88385973638398
+    },
+    "kept chat, largest of the long run": {
+     "tokens": 949591,
+     "session_bytes": 62310842368,
+     "session_mib": 59424.25,
+     "sessions_fit": 0,
+     "bytes_ratio_to_axi_step": 236.45560805769708
+    }
+   }
+  }
+ },
+ "token_ratio": 168.85092067988668,
+ "cross_checks": {
+  "TreeWY, Qwen3.5-35B-A3B": {
+   "fixed_mib": 30,
+   "kv_kib_per_token": 20,
+   "fixed_in_kv_tokens": 1536.0
+  },
+  "TreeWY, Qwen3.5-397B-A17B": {
+   "fixed_mib": 90,
+   "kv_kib_per_token": 30,
+   "fixed_in_kv_tokens": 3072.0
+  }
+ }
+}
