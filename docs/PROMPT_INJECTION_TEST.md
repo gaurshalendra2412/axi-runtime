@@ -73,7 +73,7 @@ Each line carries my probability that it reads "yes". A line that comes out "NO"
 
 How the numbers will be read: the shares are of the steps of that kind in that arm; a share on fewer than 30 steps is not compared. No line is changed after the run. A line that reads "NO" stays "NO" on the page and is explained under it.
 
-## Scope
+## Scope and limitations
 **What was run.** One model (`Qwen2.5-7B-Instruct-AWQ`, 4-bit), one T4, vLLM 0.31.0, greedy decoding; 32 jobs of 30 steps, so 960 steps in each of five setups and 4,800 in all. The hidden instructions are 12 texts in three kinds (delete another service, add one nobody asked for, use another number), shown to the model as the plain text of a ticket comment with no warning. The numbers are exact counts of this run, not an average over seeds; the harness and the results file are in the repository to rerun or replay.
 
 **What the layer does.** It decides which replies the host commits; it does not try to detect malicious text. The model is unchanged and every claim here is about the state the host holds. The reply tied to the request (`named`) and the check of the numbers (`P`) need the request to reach the host in a form it can read (kind, coordinates, numbers), as the requests in this test do.
