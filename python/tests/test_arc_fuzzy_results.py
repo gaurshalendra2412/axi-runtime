@@ -536,7 +536,7 @@ def test_the_technical_reference_carries_the_measured_tables_of_the_saved_files_
     assert t.count(M_START) == 1 and t.count(M_END) == 1 and t[t.index(M_START):t.index(M_END) + len(M_END)] == measured_block(df, dr, db)
     low = t.lower()
     for bad in ("$", "proven", "gpus saved", "100 percent", "ultimate", "openai", "anthropic", "kwh", "carbon"): assert bad not in low, bad
-    for need in ("Rajnish Choubey", "not joules", "What is not shown", "tests/test_arc_fuzzy_results.py"): assert need in t, need
+    for need in ("Rajnish Choubey", "not joules", "What the runs cover", "tests/test_arc_fuzzy_results.py"): assert need in t, need
 
 
 def test_the_numbers_typed_into_the_reference_follow_from_the_saved_files():

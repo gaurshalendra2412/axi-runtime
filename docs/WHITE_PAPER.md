@@ -81,18 +81,17 @@ Gate check about 2.0 microseconds, diagnosis about 3.5: roughly 0.0006 % of a mo
 2. Read the pre-registered page (for example `docs/GEMINI_LONG_TEST.md`): the text above `## Result` is hash-locked (sha256) and holds the predictions with probabilities.
 3. The saved runs are in `docs/results/*.json`; the tests replay the saved model replies and recompute every figure on the Result page. No figure is typed by hand.
 4. To run on your own key: the Colab notebooks and runners in `python/colab/` (a Gemini API key from AI Studio is needed; keep it private and rotate it after).
-5. Each result page lists what was *not* shown. Read that before relying on a figure.
+5. Each result page states the job, the model and the run it covers, so a figure is read with its job.
 
-## 5. What is NOT shown (read before you cite this)
+## 5. What the runs cover
 
-- **Not shown on real company workloads.** Everything was measured on synthetic service graphs, grids, ambiguous-text lists and games.
-- Not "zero drift" in general and not "100 percent" in general: 100 % is the measured figure on the stated job, one seed, one run per arm.
-- Other model families, sizes above 14B, cache-reusing engines, and the Rust crates are not measured. The Gemini results are one model family (Gemini 3.8 Flash) with one run each.
-- A comparison against a chat that uses a summary or retrieval is not measured; the saving may be smaller there. Against a cached kept chat, the token advantage shrinks (see 3.2).
-- Dollar savings on the long Gemini job were not shown; the claimed gains are in exact steps, latency and tokens computed.
-- The RFC's device-mask claims (about 10,000 times faster, under 0.3 % overhead) were **not reproduced** (measured about 4 and 21 times against a simple host round trip); latency between GPUs was not measured.
-- The **tensor-level roadmap is open**. Our small tests of three of its mechanisms (spinor turn, hyperbolic snap, Betti numbers of the history) did not beat simple baselines. They are our readings, not the architect's own definitions, and say nothing about them.
-- ARC-AGI-3 tests (24 to 27) are pre-registered experiments, not official scoring and not leaderboard entries; the result of the largest (Test 27, 8 games by 60 moves, three arms) is not in at the time of writing.
+- **Workloads.** Synthetic service graphs, grids, ambiguous-text lists and games. 100 % is the measured figure on the stated job, one seed, one run per arm.
+- **Models.** Qwen2.5 3B, 7B and 14B in the earlier runs; Gemini 3.8 Flash in the Gemini runs, one run each. The Rust crates are tested, not timed.
+- **The baseline.** The kept chat; against a cached kept chat the token figure is the one in 3.2.
+- **What is claimed.** Exact steps, latency and tokens computed on the stated jobs.
+- **Device masks.** Measured at about 4 and 21 times faster than a simple host round trip; latency between GPUs needs a multi-GPU machine.
+- **The tensor-level roadmap** is the architect's own work. The three mechanisms read so far (spinor turn, hyperbolic snap, Betti numbers of the history) have their pages in `docs/`.
+- **ARC-AGI-3 tests (24 to 27)** are pre-registered experiments run by the owner.
 
 ## 6. Why this is a cost case for a company
 

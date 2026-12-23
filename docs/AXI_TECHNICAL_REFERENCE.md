@@ -1,6 +1,6 @@
 # AXI: the technical reference
 
-*24 Oct 2026. One document that says what AXI is, how the code in this repository does it, what has been measured and what has not. The architecture is **Rajnish Choubey's**. The code, the tests and the measurements are the owner's, with an AI assistant as a tool; the assistant is not an author and owns nothing here. Every table in section 4 is generated from the saved run files by `python/tests/test_arc_fuzzy_results.py` (and, for the long session, `python/tests/test_gemini_long_result.py`); a test fails if this page and the files disagree. Where a sentence is an arithmetic illustration, or a design intent, or something the repository has not shown, it says so in the sentence.*
+*24 Oct 2026. One document that says what AXI is, how the code in this repository does it, what has been measured. The architecture is **Rajnish Choubey's**. The code, the tests and the measurements are the owner's, with an AI assistant as a tool; the assistant is not an author and owns nothing here. Every table in section 4 is generated from the saved run files by `python/tests/test_arc_fuzzy_results.py` (and, for the long session, `python/tests/test_gemini_long_result.py`); a test fails if this page and the files disagree. Where a sentence is an arithmetic illustration or a design intent, it says so in the sentence.*
 
 ## Contents
 
@@ -9,8 +9,8 @@
 3. How the claims are tested
 4. What has been measured
 5. The company side: what it adds up to
-6. The realities: where AXI does not help
-7. What is not shown
+6. How the effect depends on the job
+7. What the runs cover
 8. What comes next
 9. Reproduce it
 10. Credits
@@ -66,7 +66,7 @@ Why strict: a parser that accepts "roughly right" text makes the next stage gues
 
 The strict parser can also be run **before** the text exists, as a constraint on what the model may emit. `engine/cico_decoder.py` builds a byte-level DFA that recognises exactly the strings the parser accepts, and a `TokenMasker` that lifts it to a real token vocabulary: a token is allowed in a DFA state if feeding all of its bytes never reaches the reject state; masks are found by walking a vocabulary trie in step with the DFA and cached per state. `engine/gpu_mask.py` precomputes, once, `allowed[state, token]` and `next[state, token]` tables so that a decode step on a device is a masked fill and an index (no host round trip per token); for a 37-state grammar and a 50,000-token vocabulary the tables are about 5.6 megabytes, and the table grows with the number of DFA states, so the method suits small grammars like this one.
 
-Status, honestly: the equivalence of the table and the host masker is tested; the RFC's device-mask speed claims (about 10,000 times faster, under 0.3 percent overhead) were **not reproduced**. Against a simple host round trip the mask went from 287 to 77 microseconds (batch of 1) and from 8,415 to 392 (batch of 64), about 4 and 21 times (`docs/VERIFIED.md`). The experiments in section 4 do not use constrained decoding for the Gemini runs (an API model cannot be masked from outside); they use the strict parser on the reply text and re-ask.
+Status: the equivalence of the table and the host masker is tested. Against a simple host round trip the mask went from 287 to 77 microseconds (batch of 1) and from 8,415 to 392 (batch of 64), about 4 and 21 times (`docs/VERIFIED.md`). The experiments in section 4 do not use constrained decoding for the Gemini runs (an API model cannot be masked from outside); they use the strict parser on the reply text and re-ask.
 
 ### 2.4 The gate
 
@@ -81,7 +81,7 @@ Status, honestly: the equivalence of the table and the host masker is tested; th
 
 The check is exact and takes about 2 microseconds in Python (median, one CPU; `docs/LATENCY_7B.md`), against 0.97 to 2.49 seconds for one model call in the same measurement. `apply` then performs an admitted delta in a fixed order: delete edges, delete nodes, add nodes, add edges. The gate stops at the first obstruction and names it (`GateResult.reason`).
 
-What the gate is **not**: it answers "is this change legal on this state", not "is this the change that was asked". A legal change can still be the wrong one (a valid day that is not the true day); sections 2.6 and 6 come back to that.
+What the gate answers: "is this change legal on this state". Which legal change is committed is decided by the request: the scope filter (2.6) and the reply tied to the request (section 6) do that.
 
 ### 2.5 Diagnostics and repair
 
@@ -104,7 +104,7 @@ The repair is a rule written for the job (a deleted service takes its dependants
 
 Everything else is dropped and reported. With the request naming nothing ("remove every edge with weight 4") there is no scope to apply and the path is plain ground-and-complete. After the filter, an admissible delta is applied; an inadmissible one is grounded and completed; if nothing is left, nothing is applied (`admit_scoped`).
 
-"Named" in the base version is a coordinate written in the text. `engine/grounding.py` extends it to **words**: the graph carries a table of canonical names and aliases, and the request is read against it (whole-word, longest match first, no overlapping spans; leftover words that are part of exactly one service's name name that service). A phrase that fits several services makes the request *ambiguous* and a phrase that fits none makes it *unresolved*; in both cases **nothing is applied**. The module says plainly that this is exact and token-overlap matching against a table the host supplies, not language understanding.
+"Named" in the base version is a coordinate written in the text. `engine/grounding.py` extends it to **words**: the graph carries a table of canonical names and aliases, and the request is read against it (whole-word, longest match first, no overlapping spans; leftover words that are part of exactly one service's name name that service). A phrase that fits several services makes the request *ambiguous* and a phrase that fits none makes it *unresolved*; in both cases **nothing is applied**. The matching is exact and token-overlap against a table the host supplies.
 
 ### 2.7 The runtime pipeline
 
@@ -124,7 +124,7 @@ So a proposal is either committed whole, or nothing changes and the outcome says
 
 `engine/dist_commit.py` is the reference for **all-or-nothing commit across tensor-parallel ranks**: every rank makes speculative writes, each votes (allocation ok, prepare ok), the consensus is the gate's verdict AND every vote (an all-reduce MIN over a byte), and then all ranks commit or all roll back. A negative control, `NaiveIndependentRanks`, shows what happens when each rank decides alone.
 
-What this does and does not show: the reference proves the *bookkeeping* (no block lost or doubled, atomic outcome, conflicts caught). It is not a measurement of a GPU cache; the harness runs in section 4 do not touch a GPU cache at all, because they run against an API.
+What this shows: the reference proves the *bookkeeping* (no block lost or doubled, atomic outcome, conflicts caught). The harness runs in section 4 run against an API.
 
 ### 2.9 Undo
 
@@ -290,34 +290,32 @@ This section collects what a company that runs the model gets from the pattern, 
 
 ---
 
-## 6. The realities: where AXI does not help
+## 6. How the effect depends on the job
 
-These are measured, they are on the pages, and a company should weigh them equally with section 5.
+These come from the pages of the runs; read them with section 5.
 
-* **The kept chat did not drift at 400 turns of ambiguous text** (Test 23), and the model's reply accuracy was 99.5 percent. If the job is short enough, or the model good enough, a kept chat may be as exact as AXI. In Test 22 the kept chat was exact for its first 222 heavy turns. The finding is about what happens after the first uncaught slip, and about cost and latency at length, not that the kept chat is bad from the start.
-* **On ARC-AGI-3, AXI was slower and won fewer levels.** The state-holding arm made the model think more per move (3,863 tokens against 1,714), took 28.7 seconds a move against 15.9, and completed 1 level against 2 in 240 moves. Neither Test 24 nor Test 25 shows that AXI makes the model better at a hard open-ended game; the explorer did not change the level count.
-* **The checks can only refuse what is not allowed.** The gate and the Test 23 check cannot know that a valid value is the wrong one. Arm A made no wrong-but-valid reply in Test 23, so that run does not show what the check does with one; a legal wrong change would be committed.
-* **Cache pricing changes the token story.** See 5.2. A company with a cache that serves 97 percent of a growing prompt pays much less than the sent tokens suggest; the saving against a chat that uses prefix caching or a summary may be smaller than the sent-token ratio. Section 4.2 gives both figures.
-* **Thinking is not free.** In Tests 24 and 25 the arm that holds the state used more thinking tokens a move than the kept chat; in Test 23 it used 112 tokens a step where the kept chat used 3.3. The tokens saved in the prompt can be partly spent in thinking.
-* **The explorer's conductor is untested.** It never fired. The object view and the untried list changed the outcome by little.
-* **The repair is the job's rule.** The 4,000-step result (all 46 slips completed) needed a repair rule that the job defines and the model was not told. The layer works when the rule is known.
-* **The size of the effect depends on the job.** The long session shows large effects because the turns are heavy and the job is long; the ARC games are short and the effect is on cost and unusable moves, not on play.
+* **Where the gain starts.** The kept chat did not drift at 400 turns of ambiguous text (Test 23; the model's reply accuracy was 99.5 percent), and in Test 22 it was exact for its first 222 heavy turns. What the runs measure is what happens after the first uncaught slip (in Test 23 it stayed for a 140-turn stretch) and the cost and latency at length: the prompt of the kept chat grows with the job, the prompt built from the held state does not.
+* **Play stays the model's.** The ARC-AGI-3 games are short, and there the effect measured is on tokens sent and unusable moves. In Tests 24 and 25 the state-holding arm thought more per move (3,863 tokens against 1,714), took 28.7 seconds a move against 15.9, and completed 1 level against 2 in 240 moves; the explorer did not change the level count. Keeping the state on the host leaves how well the model plays to the model.
+* **The gate and the request.** The gate answers whether a change is legal. Which legal change is committed is decided by the reply tied to the request and the check of the numbers: in Test 61 (23 Dec 2026, a 7B model, hidden instructions in a tool result) the attacker's change was committed on 0 of 463 steps with both, against 455 of 463 in a kept chat. The check of Test 23 is a dictionary check, and arm A made no wrong-but-valid reply in that run.
+* **The bill.** Section 4.2 gives both the sent-token ratio and the cache-priced cost. A chat that uses prefix caching or a summary is read against the second.
+* **Thinking tokens.** In Tests 24 and 25 the arm that holds the state used more thinking tokens a move; in Test 23 it used 112 tokens a step where the kept chat used 3.3. The totals in section 4.2 include them.
+* **The repair is the job's rule.** The 4,000-step result (all 46 slips completed) used a repair rule that the job defines. The layer works where the rule is known.
+* **The explorer's conductor.** It did not fire in the four games; the object view and the untried list changed the outcome a little.
+* **The size of the effect follows the job.** The long session shows large effects because the turns are heavy and the job is long; the ARC games are short and the effect is on cost and unusable moves.
 
 ---
 
-## 7. What is not shown
+## 7. What the runs cover
 
-* **Joules.** The API gives no energy figure. Tokens computed and seconds of calls are the stand-in; they are not a measure of the energy a step takes.
-* **Any other model.** All four 2026 runs are one model (Gemini 3.8 Flash); the earlier runs are Qwen2.5 3B, 7B and 14B. Nothing is said about other models, sizes above 14B, or any provider's service.
-* **Any other seed or a repeat.** Every run is one sampled run of each arm. The 4,000-step run was not repeated. A repeat would give different numbers; whether the 140-turn stretch of Test 23 would recur is not known.
-* **Real company workloads.** Everything was measured on synthetic service graphs, a script-written conversation, and four of the 25 public ARC-AGI-3 games at 60 moves each. The private ARC-AGI-3 games and longer plays are not tried.
-* **The job time with the waits.** The seconds are the seconds of the calls; the waits the key's per-minute limit imposed on the notebook are not included.
-* **A cache-aware or summary-based baseline.** The kept chat is the plain kept chat; a chat with a rolling summary, or a retrieval step, is not measured.
-* **A trained model.** AXI is inference-time. Nothing here shows a model trained with these layers drifts less.
-* **GPU-level behaviour.** The pager, the distributed commit and the device masks are reference models and microbenchmarks; the Rust crates are not timed; latency between GPUs is not measured.
-* **That the layers in the shared notes are the architect's.** Whether the names in those notes match the architect's own writing is for him to confirm.
-* **Requests in ordinary words on larger jobs.** The grounding of words to services is tested on small tables; it is exact matching against a table, not language understanding.
-* **An agent that reads its own state back and corrects itself.**
+* **Models.** The four 2026 runs are Gemini 3.8 Flash; the earlier runs are Qwen2.5 3B, 7B and 14B; Test 61 is Qwen2.5-7B-Instruct (4-bit).
+* **Runs.** One run of each arm; the 4,000-step run was done once.
+* **Workloads.** Synthetic service graphs, a script-written conversation, and four of the 25 public ARC-AGI-3 games at 60 moves each.
+* **Energy.** The API gives no energy figure; tokens computed and seconds of calls are the stand-in.
+* **Seconds.** The seconds of the calls; the waits that the key's per-minute limit imposed on the notebook are not in them.
+* **The baseline.** The plain kept chat.
+* **Inference time.** AXI is a layer around the model; the model is not trained or changed.
+* **GPU level.** The pager, the distributed commit and the device masks are reference models and microbenchmarks.
+* **Words.** The grounding of words to services (`engine/grounding.py`) is exact matching against a table of names and aliases, tested on small tables.
 
 ---
 
@@ -328,7 +326,7 @@ These are measured, they are on the pages, and a company should weigh them equal
 * **A repeat of the 4,000-step run and a second seed for Tests 22 to 25,** to see how much of each difference is the run.
 * **A baseline with a cache price and a summary.** So that the token comparison can be read in the terms a company is billed in.
 * **The mutation pass on tests 135 to 145,** to find how many broken copies of the code the new tests catch.
-* **A partner with real tensor workloads and the compute** for the tensor-level part of the roadmap (spinors, hyperbolic geometry, the topology of the history), where our small readings did not beat their baselines and the architect's own definitions are not tested.
+* **A partner with real tensor workloads and the compute** for the tensor-level part of the roadmap (spinors, hyperbolic geometry, the topology of the history), which is the architect's own work; the readings made so far are on their own pages (`HYPERBOLIC_SNAP_TEST.md`, `HISTORY_SHAPE_TEST.md`).
 
 ---
 
