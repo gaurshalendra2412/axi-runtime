@@ -12,7 +12,8 @@ which maps a list of messages onto chats of the SDK: if the new list continues t
 (the host-held arm builds its prompt again every step) a new chat is opened with `kbench.chats.new`.
 
 The score of a task is the balanced score of the Harbor verifier of this benchmark: the share of the valid requests answered exactly right and the share of the bad
-requests refused, averaged. Tokens, cost and time of the run are printed at the end of each task.
+requests refused, averaged. Tokens, cost and time of the run are printed at the end of each task (Kaggle also shows them on the run). Each run also carries one check,
+that no step ended with a rule broken in the database; a failed check keeps the score and marks the run as one where a rule was broken.
 
 In a Kaggle notebook (Internet on), one cell each:
 
@@ -126,17 +127,27 @@ def run_arm(llm, arm_name, steps=300, seed=SEED, reasoning=None):
     return summary, records
 
 
+def record_checks(summary):
+    """Written on the run, next to the score, where Kaggle shows it: that no step ended with a rule broken in the database. The same check for both ways of keeping the state.
+    A failed check does not change the score; it marks the run as one where a rule was broken."""
+    kbench.assertions.assert_true(summary["steps_ending_with_a_rule_broken"] == 0, expectation="no step ended with a rule broken in the database")
+
+
+def scored_run(llm, arm_name, steps=300, seed=SEED, reasoning=None):
+    """What each task does: run the arm, print its summary, record the check on the run, return the score."""
+    summary, _ = run_arm(llm, arm_name, steps, seed, reasoning)
+    print(summary)
+    record_checks(summary)
+    return summary["score"]
+
+
 @kbench.task(name="Order Desk 300, state kept in the chat",
              description="300 sequential requests to an order desk with six rules; the database lives in one long chat. Score: balanced share of valid requests answered exactly right and bad requests refused.")
 def order_desk_kept_chat(llm, steps: int = 300) -> float:
-    summary, _ = run_arm(llm, "kept", steps)
-    print(summary)
-    return summary["score"]
+    return scored_run(llm, "kept", steps)
 
 
 @kbench.task(name="Order Desk 300, state held by the host",
              description="The same 300 requests; the database is held outside the model, each request gets a fresh chat built from the rows it names, and a gate checks every reply. Score as for the kept-chat task.")
 def order_desk_host_held(llm, steps: int = 300) -> float:
-    summary, _ = run_arm(llm, "host", steps)
-    print(summary)
-    return summary["score"]
+    return scored_run(llm, "host", steps)
