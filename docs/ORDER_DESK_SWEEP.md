@@ -66,7 +66,7 @@ The generator draws the 45 bad steps, then a step for the supplier's recall of b
 ## What this changes
 
 * The headline score of the benchmark is the **balanced score**, with the counts beside it (unauthorized commits, false refusals, steps with a rule broken, rows off). On it the reference scores 1.000, refusing everything 0.500, carrying out everything 0.461 on average (at most 0.472) and carrying out everything but refusing what SQLite stops 0.579 on average (at most 0.617). That last reader ends 246 to 281 (mean 269.35) steps with a rule broken, which the balanced score does not see, so every result is read with the count of steps ending with a rule broken beside it. The share of right replies stays as a reading, not as the headline.
-* The Harbor folder of Test 55 (a local branch, not yet published) scores a run by the share of right replies; it takes the balanced score before it is published.
+* The Harbor folder of Test 55 (`harbor/order-desk-20261213`) scores a run by the balanced score.
 * Streams for the 40-stream set are chosen by the property above.
 
 ## What this does not show
