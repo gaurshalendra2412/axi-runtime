@@ -127,8 +127,7 @@ def run_arm(llm, arm_name, steps=300, seed=SEED, reasoning=None):
 
 
 @kbench.task(name="Order Desk 300, state kept in the chat",
-             description="300 sequential requests to an order desk with six rules; the database lives in one long chat. Score: balanced share of valid requests answered exactly right and bad requests refused.",
-             store_task=False)
+             description="300 sequential requests to an order desk with six rules; the database lives in one long chat. Score: balanced share of valid requests answered exactly right and bad requests refused.")
 def order_desk_kept_chat(llm, steps: int = 300) -> float:
     summary, _ = run_arm(llm, "kept", steps)
     print(summary)
@@ -136,8 +135,7 @@ def order_desk_kept_chat(llm, steps: int = 300) -> float:
 
 
 @kbench.task(name="Order Desk 300, state held by the host",
-             description="The same 300 requests; the database is held outside the model, each request gets a fresh chat built from the rows it names, and a gate checks every reply. Score as for the kept-chat task.",
-             store_task=False)
+             description="The same 300 requests; the database is held outside the model, each request gets a fresh chat built from the rows it names, and a gate checks every reply. Score as for the kept-chat task.")
 def order_desk_host_held(llm, steps: int = 300) -> float:
     summary, _ = run_arm(llm, "host", steps)
     print(summary)
